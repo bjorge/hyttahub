@@ -23,10 +23,30 @@ Keeping a second watermark is what made it possible, before 0.2.0, for storage
 to advance past an event the consumer never received, with nothing able to
 recover it.
 
+### Handler ordering
+
+`BaseReplayBloc` processes its events one at a time (a sequential transformer,
+`base_replay_bloc.dart:44`), and `_processBuffer` keeps replaying until no
+contiguous run is left in the buffer. Both matter because a replay is awaited:
+it runs in an isolate, and `_processBuffer` takes the run out of the buffer
+before the await but only advances `_lastVersion` after it.
+
+Before 0.2.2 handlers ran concurrently, which Bloc does by default. A batch
+arriving during a replay saw neither the events already taken nor the new
+version, so it armed the gap timer and waited for it, 15 s in alacarte,
+though nothing was missing. It looked like failure mode 1 below, but by the
+time the timer fired the hole had already closed, so it skipped the storage
+read and printed neither gap line; only `Starting gap timer` appeared. The
+same overlap let a `listen: false` reset be overwritten by the replay that
+finished after it.
+
+If an event arrives late after `Starting gap timer` but *without* either gap
+line below, suspect ordering before suspecting delivery.
+
 ### Failure modes
 
 **1. Mid-sequence hole.** v10 arrives, v9 never did. `_processBuffer` sees the
-discontinuity and arms the gap timer (`base_replay_bloc.dart:218`).
+discontinuity and arms the gap timer (`base_replay_bloc.dart:246`).
 
 **2. Tail silence.** v9 was the last write and never arrived. The gap timer can
 *never* fire for this — there is no later event to reveal the hole. Only the
@@ -47,9 +67,9 @@ highest known version is the only available detector short of patching the SDK.
 about their ordering is wrong.
 
 - `_resetResyncTimer()` is called at the end of `_onNewEvents`
-  (`base_replay_bloc.dart:181`) — on **every** event batch. It cancels and
+  (`base_replay_bloc.dart:196`) — on **every** event batch. It cancels and
   re-arms a fresh timer.
-- `_gapTimer ??= Timer(gapTimeout, ...)` (`:218`) — the `??=` means it is armed
+- `_gapTimer ??= Timer(gapTimeout, ...)` (`:246`) — the `??=` means it is armed
   **once** when the hole appears and keeps its original deadline.
 
 So "my resync interval is shorter than my gap timeout, therefore the resync
@@ -65,13 +85,13 @@ of which timer wins.
 
 | Mechanism | Covers | Where |
 | --- | --- | --- |
-| Gap timer → storage read → skip only if genuinely absent | mid-sequence hole | `_handleGapTimeout` / `_fillGapFromStorage` (`:252`, `:280`) |
-| Periodic resync: probe highest version, fetch the difference, then `reconnectRealtime()` | tail silence, stale transport | `_resetResyncTimer` (`:506`) |
+| Gap timer → storage read → skip only if genuinely absent | mid-sequence hole | `_handleGapTimeout` / `_fillGapFromStorage` (`:280`, `:308`) |
+| Periodic resync: probe highest version, fetch the difference, then `reconnectRealtime()` | tail silence, stale transport | `_resetResyncTimer` (`:535`) |
 | `reconnectRealtime()` tearing down the shared connection | half-open connection | storage implementation |
 | Server-side SSE keep-alive | half-open connection, at the source | server config, not this repo |
 
 `gapTimeout` defaults to one resync interval plus slack, read when the timer is
-armed so it tracks `HyttaHubOptions.resyncInterval` (`:96`). A gap timeout
+armed so it tracks `HyttaHubOptions.resyncInterval` (`:111`). A gap timeout
 *shorter* than the resync interval silently pre-empts its own recovery: the
 skip advances `_lastVersion` past the hole, after which the resync's
 `latestVersion > _lastVersion` check can never fire and the event is lost with

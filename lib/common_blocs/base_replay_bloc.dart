@@ -37,10 +37,25 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
       _storageOverride = storage;
     }
 
-    on<CommonReplayBlocEvent>(_onEvent);
+    // Handlers must run one at a time. `_processBuffer` takes a contiguous run
+    // out of `_eventBuffer` before awaiting the replay and only advances
+    // `_lastVersion` after it, so a handler running alongside it sees neither
+    // the taken events nor the new version. Bloc's default is concurrent.
+    on<CommonReplayBlocEvent>(_onEvent, transformer: _sequential());
   }
 
+  /// Processes events one at a time, each handler finishing before the next
+  /// starts. Equivalent to `sequential()` from `bloc_concurrency`, without the
+  /// dependency.
+  static EventTransformer<E> _sequential<E>() =>
+      (events, mapper) => events.asyncExpand(mapper);
+
   final Map<int, String> _eventBuffer = {};
+
+  /// Incremented whenever listening starts or stops. A replay that completes
+  /// under an older generation belongs to a stream that has since been reset,
+  /// and must not emit or move `_lastVersion`.
+  int _generation = 0;
   Timer? _gapTimer;
   Timer? _resyncTimer;
   Map<int, String> _hydratedEvents = {};
@@ -181,22 +196,35 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
     _resetResyncTimer();
   }
 
+  /// Replays every contiguous run in the buffer, then arms or clears the gap
+  /// timer for whatever is left.
+  ///
+  /// Loops until no run remains rather than replaying once, so correctness
+  /// does not rest on the sequential transformer alone: anything that reaches
+  /// the buffer while a replay is in flight is picked up before returning.
   Future<void> _processBuffer(Emitter<S> emit) async {
-    final Map<int, String> contiguousEvents = {};
-    int nextVersion = _lastVersion + 1;
+    final generation = _generation;
 
-    while (_eventBuffer.containsKey(nextVersion)) {
-      contiguousEvents[nextVersion] = _eventBuffer.remove(nextVersion)!;
-      nextVersion++;
-    }
+    while (true) {
+      final Map<int, String> contiguousEvents = {};
+      int nextVersion = _lastVersion + 1;
 
-    if (contiguousEvents.isNotEmpty) {
+      while (_eventBuffer.containsKey(nextVersion)) {
+        contiguousEvents[nextVersion] = _eventBuffer.remove(nextVersion)!;
+        nextVersion++;
+      }
+
+      if (contiguousEvents.isEmpty) {
+        break;
+      }
+
       final S newState = await _runReplay(state, contiguousEvents);
-      _lastVersion = nextVersion - 1;
 
-      if (isClosed) {
+      if (isClosed || generation != _generation) {
         return;
       }
+
+      _lastVersion = nextVersion - 1;
 
       // still listening if we got a new event
       emit(
@@ -323,6 +351,7 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
   }
 
   Future<void> _onListenForEvents(bool listen, Emitter<S> emit) async {
+    _generation++;
     try {
       await _subscription?.cancel();
       _subscription = null;

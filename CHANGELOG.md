@@ -1,3 +1,13 @@
+## 0.2.2
+
+*   **Replay Ordering Fix**:
+    *   `BaseReplayBloc` now handles its events one at a time. Handlers used to run concurrently (Bloc's default), and `_processBuffer` takes a contiguous run out of the buffer before awaiting the replay but only advances `_lastVersion` after it. A batch arriving during a replay therefore saw neither, armed the gap timer and waited for it to fire (one resync interval plus slack) although nothing was missing. In an app this showed up as an opponent's move appearing seconds late, with no gap logged.
+    *   The same overlap let a `listen: false` reset be overwritten by a replay that finished after it, leaving the bloc listening on stale state.
+    *   `_processBuffer` now keeps replaying until no contiguous run remains, and a replay that completes after listening was restarted or stopped is discarded rather than emitted.
+    *   Events queue behind a handler that is still awaiting the network, such as the first-event check when listening starts. Nothing was subscribed at that point anyway, so no deliveries are delayed.
+*   **Documentation**:
+    *   Added "Handler ordering" to `REALTIME.md`, including how to tell this stall from a delivery gap, and refreshed its line references.
+
 ## 0.2.1
 
 *   **Flutter 3.50.0 & Material UI Migration**:

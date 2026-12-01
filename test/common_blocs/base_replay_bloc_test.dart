@@ -113,6 +113,7 @@ class TestReplayBloc extends BaseReplayBloc<ServiceReplayBlocState> {
     super.storage,
     Duration? gapTimeout = const Duration(milliseconds: 100),
     super.resyncInterval,
+    super.useIsolates,
   }) : super(
          ServiceReplayBlocState(),
          gapTimeout: gapTimeout,
@@ -649,6 +650,77 @@ void main() {
       });
     });
 
+    group('Replay ordering', () {
+      // A replay held mid-flight (as a slow isolate replay would be) must not
+      // let later deliveries strand events or overwrite a reset. Handlers
+      // used to run concurrently: a batch arriving during a replay found its
+      // predecessor already taken from the buffer, armed the gap timer, and
+      // then sat there until it fired, though nothing was missing.
+      late _HeldReplay held;
+
+      TestReplayBloc buildHeldBloc() => TestReplayBloc(
+            collectionPath,
+            storage: inMemoryStorage,
+            // Long enough that only a stall could wait for it.
+            gapTimeout: const Duration(seconds: 30),
+            replayIsolateHandlerOverride: held.call,
+            // A held replay captures a Completer, which cannot cross an
+            // isolate boundary.
+            useIsolates: false,
+          );
+
+      CommonReplayBlocEvent newEvents(Map<int, String> events) =>
+          CommonReplayBlocEvent(
+            newEvents: CommonReplayBlocEvent_NewEvents(events: events.entries),
+          );
+
+      setUp(() => held = _HeldReplay());
+
+      test('a batch arriving during a replay is not stranded', () async {
+        final bloc = buildHeldBloc();
+
+        bloc.add(newEvents({1: 'event1'}));
+        await held.firstStarted;
+        bloc.add(newEvents({2: 'event2'}));
+        await pumpEventQueue();
+        held.release();
+        await pumpEventQueue();
+
+        expect(bloc.state.events, {1: 'event1', 2: 'event2'});
+        await bloc.close();
+      });
+
+      test('out-of-order batches during a replay drain in one pass', () async {
+        final bloc = buildHeldBloc();
+
+        bloc.add(newEvents({1: 'event1'}));
+        await held.firstStarted;
+        bloc.add(newEvents({3: 'event3'}));
+        bloc.add(newEvents({2: 'event2'}));
+        await pumpEventQueue();
+        held.release();
+        await pumpEventQueue();
+
+        expect(bloc.state.events, {1: 'event1', 2: 'event2', 3: 'event3'});
+        await bloc.close();
+      });
+
+      test('listen: false during a replay is not overwritten by it', () async {
+        final bloc = buildHeldBloc();
+
+        bloc.add(newEvents({1: 'event1'}));
+        await held.firstStarted;
+        bloc.add(CommonReplayBlocEvent(listen: false));
+        await pumpEventQueue();
+        held.release();
+        await pumpEventQueue();
+
+        expect(bloc.state.state, CommonReplayStateEnum.hydrating);
+        expect(bloc.state.events, isEmpty);
+        await bloc.close();
+      });
+    });
+
     group('Resync Interval', () {
       test('auto-resync polls highest version and fetches missing events', () async {
         await inMemoryStorage.setDocument(
@@ -723,6 +795,30 @@ void main() {
       });
     });
   });
+}
+
+/// A replay handler whose first call blocks until [release], standing in for
+/// a slow isolate replay. Later calls run straight through.
+class _HeldReplay {
+  final Completer<void> _gate = Completer<void>();
+  final Completer<void> _started = Completer<void>();
+
+  /// Completes once the first replay is in flight and holding.
+  Future<void> get firstStarted => _started.future;
+
+  void release() => _gate.complete();
+
+  Future<Uint8List> call(Map<String, dynamic> payload) async {
+    if (!_started.isCompleted) {
+      _started.complete();
+      await _gate.future;
+    }
+    final state = ServiceReplayBlocState.fromBuffer(
+      payload['serialized_state'] as Uint8List,
+    );
+    final events = payload['events'] as Map<int, String>;
+    return (state.deepCopy()..events.addAll(events)).writeToBuffer();
+  }
 }
 
 /// Counts the calls the resync path depends on, over real in-memory storage.
