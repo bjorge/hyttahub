@@ -65,8 +65,11 @@ Password: Admin1234!
 ## Build
 
 ### Podman (ChromeOS / Linux)
+
+Run Podman rootless (without `sudo`). Rootless and root Podman keep separate image stores, so an image built with `sudo` is not visible to `podman run` / `start_podman.sh` without `sudo`, and vice versa.
+
 ```
-sudo podman build -t localhost/hyttahub-pocketbase-emulator -f Podmanfile .
+podman build -t localhost/hyttahub-pocketbase-emulator -f Podmanfile .
 ```
 
 ### Docker (macOS M1/M2 or Linux)
@@ -101,7 +104,7 @@ Collection API access rules are declaratively defined in `rules.json` side-by-si
 
 ### Podman (ChromeOS / Linux)
 ```
-sudo podman run --rm -it \
+podman run --rm -it \
   -e ALLOW_SELF_JOIN=1 \
   -e ALLOW_ANONYMOUS=1 \
   -e SEED_APPS=tictactoe,template \
@@ -173,7 +176,7 @@ Log in with the dev superuser created by the startup migration (`admin@dev.local
 
 ### Podman
 ```
-sudo podman exec -it hyttahub-pocketbase-emulator-container /bin/sh
+podman exec -it hyttahub-pocketbase-emulator-container /bin/sh
 ```
 
 ### Docker
