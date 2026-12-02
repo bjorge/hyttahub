@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 	"sync"
 	"time"
 
@@ -20,6 +21,7 @@ import (
 	"github.com/pocketbase/pocketbase/core"
 	"github.com/pocketbase/pocketbase/plugins/migratecmd"
 	"github.com/pocketbase/pocketbase/tools/hook"
+	"github.com/google/uuid"
 	"google.golang.org/protobuf/proto"
 
 	_ "pocketbase_emulator/migrations"
@@ -29,6 +31,34 @@ import (
 var allowSelfJoin = false
 var allowAnonymous = false
 var rulesFilePath = ""
+var seedApps []string
+var seedUser = ""
+
+func parseSeedAppsEnv(val string) []string {
+	if strings.TrimSpace(val) == "" {
+		return nil
+	}
+	return normalizeSeedApps(strings.Split(val, ","))
+}
+
+func normalizeSeedApps(raw []string) []string {
+	seen := make(map[string]struct{}, len(raw))
+	var result []string
+	for _, entry := range raw {
+		for _, part := range strings.Split(entry, ",") {
+			appId := strings.TrimSpace(part)
+			if appId == "" {
+				continue
+			}
+			if _, exists := seen[appId]; exists {
+				continue
+			}
+			seen[appId] = struct{}{}
+			result = append(result, appId)
+		}
+	}
+	return result
+}
 
 type CollectionRules map[string]struct {
 	ListRule   *string `json:"listRule"`
@@ -125,6 +155,19 @@ func main() {
 		"Path to custom JSON collection rules file (defaults to rules.json)",
 	)
 
+	app.RootCmd.PersistentFlags().StringSliceVar(
+		&seedApps,
+		"seed-apps",
+		parseSeedAppsEnv(os.Getenv("SEED_APPS")),
+		"Comma-separated list of app IDs to seed with initial service data (or set SEED_APPS env var)",
+	)
+	app.RootCmd.PersistentFlags().StringVar(
+		&seedUser,
+		"seed-user",
+		os.Getenv("SEED_USER"),
+		"Email of the initial service admin user to seed (or set SEED_USER env var)",
+	)
+
 	log.Printf("[hyttahub] Starting PocketBase Emulator (Flat Schema)...")
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
@@ -132,6 +175,16 @@ func main() {
 	})
 
 	registerAppHooks(app)
+
+	app.OnServe().Bind(&hook.Handler[*core.ServeEvent]{
+		Func: func(se *core.ServeEvent) error {
+			if err := seedInitialServiceData(app, seedApps, seedUser); err != nil {
+				log.Printf("[hyttahub] Warning: failed to seed initial service data: %v", err)
+			}
+			return se.Next()
+		},
+		Priority: 99999,
+	})
 
 	if err := app.Start(); err != nil {
 		log.Fatal(err)
@@ -212,6 +265,127 @@ func migrate(app core.App) error {
 			return err
 		}
 	}
+	return nil
+}
+
+func seedInitialServiceData(app core.App, appIds []string, adminEmail string) error {
+	const serviceId = "status"
+
+	normalizedApps := normalizeSeedApps(appIds)
+	if len(normalizedApps) == 0 {
+		log.Printf("[hyttahub] No seed apps configured (set --seed-apps or SEED_APPS); skipping initial service data seeding")
+		return nil
+	}
+
+	adminEmail = strings.TrimSpace(adminEmail)
+	if adminEmail == "" {
+		log.Printf("[hyttahub] No seed user configured (set --seed-user or SEED_USER); skipping initial service data seeding")
+		return nil
+	}
+
+	// 1. Ensure user exists in "users" auth collection
+	usersCol, err := app.FindCollectionByNameOrId("users")
+	if err == nil && usersCol != nil {
+		user, _ := app.FindAuthRecordByEmail("users", adminEmail)
+		if user == nil {
+			newUser := core.NewRecord(usersCol)
+			newUser.SetEmail(adminEmail)
+			newUser.SetPassword("Admin1234!")
+			if err := app.Save(newUser); err != nil {
+				log.Printf("[hyttahub] Warning: failed to seed user %s: %v", adminEmail, err)
+			} else {
+				log.Printf("[hyttahub] Seeded initial user: %s", adminEmail)
+			}
+		}
+	}
+
+	serviceUsersCol, err := app.FindCollectionByNameOrId(ColServiceUsers)
+	if err != nil {
+		return fmt.Errorf("service users collection not found: %w", err)
+	}
+
+	serviceEventsCol, err := app.FindCollectionByNameOrId(ColServiceEvents)
+	if err != nil {
+		return fmt.Errorf("service events collection not found: %w", err)
+	}
+
+	for _, appId := range normalizedApps {
+		// 2. Ensure initial service user exists in hyttahub_service_users
+		existingServiceUsers, err := app.FindRecordsByFilter(
+			ColServiceUsers,
+			"app = {:app} && serviceId = {:serviceId} && doc_id = {:doc_id}",
+			"",
+			1,
+			0,
+			dbx.Params{
+				"app":       appId,
+				"serviceId": serviceId,
+				"doc_id":    adminEmail,
+			},
+		)
+		if err == nil && len(existingServiceUsers) == 0 {
+			rec := core.NewRecord(serviceUsersCol)
+			rec.Set(FieldApp, appId)
+			rec.Set(FieldServiceId, serviceId)
+			rec.Set(FieldDocId, adminEmail)
+			rec.Set(FieldUserId, 1)
+			rec.Set(FieldTimeStamp, time.Now().UTC().Format("2006-01-02 15:04:05.000Z"))
+			if err := app.Save(rec); err != nil {
+				log.Printf("[hyttahub] Error seeding service user %s for %s: %v", adminEmail, appId, err)
+				return err
+			}
+			log.Printf("[hyttahub] Seeded initial service user: %s for %s/%s", adminEmail, appId, serviceId)
+		}
+
+		// 3. Ensure initial service event (v1) exists in hyttahub_service_events
+		existingEvents, err := app.FindRecordsByFilter(
+			ColServiceEvents,
+			"app = {:app} && serviceId = {:serviceId} && doc_id = {:doc_id}",
+			"",
+			1,
+			0,
+			dbx.Params{
+				"app":       appId,
+				"serviceId": serviceId,
+				"doc_id":    "1",
+			},
+		)
+		if err == nil && len(existingEvents) == 0 {
+			initialEvent := &models.ServiceEvent{
+				Version: 1,
+				Author:  1,
+				EventType: &models.ServiceEvent_InitialEvent_{
+					InitialEvent: &models.ServiceEvent_InitialEvent{
+						Instance: uuid.NewString(),
+						Alias:    "Admin",
+						Filter:   &models.BloomFilter{},
+						AppName:  appId,
+						AppId:    appId,
+					},
+				},
+			}
+
+			eBytes, err := proto.Marshal(initialEvent)
+			if err != nil {
+				return fmt.Errorf("failed to marshal initial service event for %s: %w", appId, err)
+			}
+			encoded := base64.StdEncoding.EncodeToString(eBytes)
+
+			eventRec := core.NewRecord(serviceEventsCol)
+			eventRec.Set(FieldApp, appId)
+			eventRec.Set(FieldServiceId, serviceId)
+			eventRec.Set(FieldDocId, "1")
+			eventRec.Set(FieldVersion, 1)
+			eventRec.Set(FieldPayload, encoded)
+			eventRec.Set(FieldTimeStamp, time.Now().UTC().Format("2006-01-02 15:04:05.000Z"))
+			if err := app.Save(eventRec); err != nil {
+				log.Printf("[hyttahub] Error seeding initial service event for %s: %v", appId, err)
+				return err
+			}
+			log.Printf("[hyttahub] Seeded initial service event v1 for %s/%s", appId, serviceId)
+		}
+	}
+
 	return nil
 }
 

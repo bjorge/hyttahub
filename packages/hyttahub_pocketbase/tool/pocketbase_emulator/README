@@ -17,6 +17,8 @@ docker build -t hyttahub-pocketbase-emulator -f Podmanfile .
 docker run --rm -it \
   -e ALLOW_SELF_JOIN=1 \
   -e ALLOW_ANONYMOUS=1 \
+  -e SEED_APPS=tictactoe,template \
+  -e SEED_USER=admin@example.com \
   --name hyttahub-pocketbase-emulator-container \
   -p 8090:8090 \
   -v "$(pwd)/pb_data":/app/pb_data \
@@ -38,31 +40,25 @@ Password: Admin1234!
 
 ## What happens on startup
 
-1. **Migrations** (`pb_migrations/`) run automatically at startup via
-   PocketBase's built-in migration system:
+1. **Migrations** (`migrations/`) run automatically at startup via
+   PocketBase's migration system:
+   - Creates the default dev superuser (`admin@dev.local` / `Admin1234!`) for the Admin UI (`/_/`)
    - Creates the `users` auth collection (required by `PocketbaseHyttaHubAuth`)
-   - Creates the known static tictactoe service collections:
-     - `hyttahub/tictactoe/services/status/service_events`
-     - `hyttahub/tictactoe/services/status/service_users`
-     - `hyttahub/tictactoe/services`
+   - Enables PocketBase Batch API mode (`settings.Batch.Enabled = true`, max 50 requests, 3s timeout)
 
-2. **Auto-collection middleware** (`main.go`) registers a global
-   Go route interceptor using `app.OnServe().BindFunc()`. Every request to
-   `/api/collections/<name>/*` is intercepted before PocketBase resolves
-   the collection. If the collection does not exist it is created on the fly
-   with the correct field schema for its path suffix:
+2. **Schema setup** (`main.go` -> `migrate()`) ensures the 7 flat collections and their indexes/rules exist:
+   - `hyttahub_site_events`, `hyttahub_site_users`, `hyttahub_site_files`
+   - `hyttahub_account_events`
+   - `hyttahub_service_events`, `hyttahub_service_users`, `hyttahub_beta_users`
 
-   | Path suffix          | Fields created                          |
-   |----------------------|-----------------------------------------|
-   | `**/site_events`     | `p` (text), `v` (number), `t` (text)   |
-   | `**/account_events`  | `p` (text), `v` (number), `t` (text)   |
-   | `**/service_events`  | `p` (text), `v` (number), `t` (text)   |
-   | `**/site_users`      | `u` (number), `t` (text), `m` (text)   |
-   | `**/service_users`   | `u` (number), `t` (text), `m` (text)   |
-   | anything else        | no fields (open schema)                 |
+3. **Service bootstrapping** (`main.go` -> `seedInitialServiceData()`):
+   When both `--seed-apps` / `SEED_APPS` and `--seed-user` / `SEED_USER` are configured:
+   - Creates the `--seed-user` / `SEED_USER` account in `users` (if missing, password `Admin1234!`)
+   - For each app ID in `--seed-apps` / `SEED_APPS`:
+     - Creates initial service user (`u: 1`) in `hyttahub_service_users` for `<app>/status`
+     - Creates initial ServiceEvent (`v: 1`, `author: 1`, alias `'Admin'`) in `hyttahub_service_events` for `<app>/status`
 
-   This means a developer never has to manually create collections in the
-   Admin UI — they appear automatically the first time the app writes to them.
+   This means an empty database is fully initialized and operational immediately upon container startup without requiring any client-side setup logic. Seeding is idempotent, so adding a new app to `SEED_APPS` / `--seed-apps` later initializes only the new app without modifying existing ones. If either `SEED_APPS` or `SEED_USER` is omitted, bootstrapping is skipped.
 
 ---
 
@@ -82,7 +78,7 @@ docker build -t hyttahub-pocketbase-emulator -f Podmanfile .
 
 ## Run
 
-To enable anonymous users and self-joining (required for the TicTacToe anonymous flow), you should set the `ALLOW_SELF_JOIN` and `ALLOW_ANONYMOUS` environment variables to `1`.
+To enable anonymous users and self-joining (required for the TicTacToe anonymous flow), set the `ALLOW_SELF_JOIN` and `ALLOW_ANONYMOUS` environment variables to `1`. To initialize service user and event records for one or more apps on startup, pass a comma-separated list of app IDs via `SEED_APPS` (or the `--seed-apps` CLI flag, which may also be repeated) and the initial admin user email via `SEED_USER` (or `--seed-user`).
 
 ### Configuration Flags
 
@@ -91,6 +87,8 @@ To enable anonymous users and self-joining (required for the TicTacToe anonymous
 | `--allow-self-join` | `ALLOW_SELF_JOIN`  | Allows authenticated users to see site events and join sites anonymously. |
 | `--allow-anonymous` | `ALLOW_ANONYMOUS`  | Enables experimental support for virtual users via the `X-Auth-Email` header.           |
 | `--rules-file`      | `RULES_FILE`       | Path to custom JSON collection API rules file (defaults to `rules.json`).   |
+| `--seed-apps`       | `SEED_APPS`        | Comma-separated list of app IDs to initialize with service user and event records on startup. |
+| `--seed-user`       | `SEED_USER`        | Email of the initial user/service admin to create and assign (`u: 1`) for each seeded app.    |
 
 ### Security Rules Configuration (`rules.json`)
 
@@ -106,6 +104,8 @@ Collection API access rules are declaratively defined in `rules.json` side-by-si
 sudo podman run --rm -it \
   -e ALLOW_SELF_JOIN=1 \
   -e ALLOW_ANONYMOUS=1 \
+  -e SEED_APPS=tictactoe,template \
+  -e SEED_USER=admin@example.com \
   --name hyttahub-pocketbase-emulator-container \
   -p 8090:8090 \
   -v "$(pwd)/pb_data":/app/pb_data \
@@ -118,6 +118,8 @@ sudo podman run --rm -it \
 docker run --rm -it \
   -e ALLOW_SELF_JOIN=1 \
   -e ALLOW_ANONYMOUS=1 \
+  -e SEED_APPS=tictactoe,template \
+  -e SEED_USER=admin@example.com \
   --name hyttahub-pocketbase-emulator-container \
   -p 8090:8090 \
   -v "$(pwd)/pb_data":/app/pb_data \
@@ -163,7 +165,7 @@ To deploy this custom PocketBase emulator to a Hetzner Cloud VPS:
 ## Admin UI
 
 Open http://localhost:8090/_/ in a browser after starting the container.
-On first run you will be prompted to create a superuser account.
+Log in with the dev superuser created by the startup migration (`admin@dev.local` / `Admin1234!`).
 
 ---
 
