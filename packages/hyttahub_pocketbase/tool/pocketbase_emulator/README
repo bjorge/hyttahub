@@ -2,9 +2,9 @@
 
 Runs a local PocketBase instance in a container for development and testing.
 
-PocketBase v0.39 uses a custom Go-based implementation (`main.go`) extending the 
+PocketBase v0.43 uses a custom Go-based implementation (`main.go`) extending the 
 core framework. The container builds the customized binary on the fly using
-`golang:1.25-alpine`.
+`golang:1.27-alpine`.
 
 The Admin UI is available at http://localhost:8090/_/ once the container starts.
 
@@ -207,4 +207,6 @@ Use `http://10.0.2.2:8090` for Android emulator, `http://localhost:8090` for web
 
 ## Note on PocketBase version
 
-To upgrade the PocketBase version (e.g. from v0.36 to newer), update the `go.mod` file to require the newer version of `github.com/pocketbase/pocketbase` and rebuild.
+PocketBase moved off GitHub in October 2026; the Go module is now `ganigeorgiev.com/pocketbase/pocketbase` (with `dbx` at `ganigeorgiev.com/pocketbase/dbx`), starting with v0.41.0. Releases and changelog: https://ganigeorgiev.com/pocketbase/pocketbase
+
+To upgrade, bump both modules in `go.mod` (e.g. `go get ganigeorgiev.com/pocketbase/pocketbase@vX.Y.Z ganigeorgiev.com/pocketbase/dbx@vA.B.C && go mod tidy`), check the changelog for breaking changes and the minimum Go version (currently 1.27, matching the `golang:1.27-alpine` base image in `Podmanfile`), and rebuild — the build runs the Go tests.
