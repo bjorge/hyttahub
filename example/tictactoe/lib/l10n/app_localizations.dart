@@ -300,6 +300,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Platform'**
   String get app_platformLabel;
+
+  /// No description provided for @app_playerWinsOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wins on time!'**
+  String app_playerWinsOnTime(String name);
+
+  /// No description provided for @app_eventClaimTimeoutWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed the win on time after {seconds}s'**
+  String app_eventClaimTimeoutWin(int seconds);
+
+  /// No description provided for @app_fastTurnTimerOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast turn timer (debug)'**
+  String get app_fastTurnTimerOption;
 }
 
 class _AppLocalizationsDelegate

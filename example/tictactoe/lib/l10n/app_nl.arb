@@ -89,5 +89,8 @@
     "app_appSpecificEvent": "App-specifiek evenement",
     "app_appEventsTitle": "App Gebeurtenissen",
     "app_appStateTitle": "App Status",
-    "app_platformLabel": "Platform"
+    "app_platformLabel": "Platform",
+  "app_playerWinsOnTime": "{name} wint op tijd!",
+  "app_eventClaimTimeoutWin": "Overwinning op tijd opgeëist na {seconds}s",
+  "app_fastTurnTimerOption": "Snelle beurttimer (debug)"
 }

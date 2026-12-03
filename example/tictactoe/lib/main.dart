@@ -29,7 +29,10 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 
 String appVersion = "2.0.5";
-int appBuildNumber = 79;
+// 80: AppReplayBlocState moved its game fields into TicTacToeGame. Hydrated
+// state is keyed by build number, so the bump discards the old layout and
+// rebuilds it from the cached events.
+int appBuildNumber = 80;
 
 
 /// Returns the base URL for the local PocketBase emulator,
@@ -124,6 +127,10 @@ Future<void> main() async {
   HyttaHubOptions.appTitle = "Tic-Tac-Toe";
   HyttaHubOptions.appVersion = appVersion;
   HyttaHubOptions.appBuildNumber = appBuildNumber;
+  // Every replay bloc probes storage this often while idle and catches up
+  // on events the realtime stream dropped. The optimistic bloc's pending
+  // timeout derives from it (13 s + 2 s), as in alacarte.
+  HyttaHubOptions.resyncInterval = const Duration(seconds: 13);
 
   HyttaHubOptions.appEventDescriptionBuilder = (context, siteEvent) {
     if (!siteEvent.hasAppEvent()) return AppLocalizations.of(context)?.app_appSpecificEvent ?? "App specific event";
@@ -135,6 +142,11 @@ Future<void> main() async {
     if (appEvent.hasMove()) return localizations.app_eventMove(appEvent.move.player, appEvent.move.x, appEvent.move.y);
     if (appEvent.hasStartGame()) return localizations.app_eventStartGame(appEvent.startGame.vsBot.toString());
     if (appEvent.hasPlayAgain()) return localizations.app_eventPlayAgain;
+    if (appEvent.hasClaimTimeoutWin()) {
+      return localizations.app_eventClaimTimeoutWin(
+        appEvent.claimTimeoutWin.waitedMs.toInt() ~/ 1000,
+      );
+    }
     
     return localizations.app_appSpecificEvent;
   };

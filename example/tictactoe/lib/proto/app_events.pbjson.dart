@@ -46,8 +46,22 @@ const AppEvent$json = {
       '9': 0,
       '10': 'playAgain'
     },
+    {
+      '1': 'claimTimeoutWin',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.hyttahub.example.tictactoe.AppEvent.ClaimTimeoutWin',
+      '9': 0,
+      '10': 'claimTimeoutWin'
+    },
   ],
-  '3': [AppEvent_Move$json, AppEvent_StartGame$json, AppEvent_PlayAgain$json],
+  '3': [
+    AppEvent_Move$json,
+    AppEvent_StartGame$json,
+    AppEvent_PlayAgain$json,
+    AppEvent_ClaimTimeoutWin$json
+  ],
   '8': [
     {'1': 'event'},
   ],
@@ -76,15 +90,26 @@ const AppEvent_PlayAgain$json = {
   '1': 'PlayAgain',
 };
 
+@$core.Deprecated('Use appEventDescriptor instead')
+const AppEvent_ClaimTimeoutWin$json = {
+  '1': 'ClaimTimeoutWin',
+  '2': [
+    {'1': 'waited_ms', '3': 1, '4': 1, '5': 3, '10': 'waitedMs'},
+  ],
+};
+
 /// Descriptor for `AppEvent`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List appEventDescriptor = $convert.base64Decode(
     'CghBcHBFdmVudBI/CgRtb3ZlGAEgASgLMikuaHl0dGFodWIuZXhhbXBsZS50aWN0YWN0b2UuQX'
     'BwRXZlbnQuTW92ZUgAUgRtb3ZlEk4KCXN0YXJ0R2FtZRgCIAEoCzIuLmh5dHRhaHViLmV4YW1w'
     'bGUudGljdGFjdG9lLkFwcEV2ZW50LlN0YXJ0R2FtZUgAUglzdGFydEdhbWUSTgoJcGxheUFnYW'
     'luGAMgASgLMi4uaHl0dGFodWIuZXhhbXBsZS50aWN0YWN0b2UuQXBwRXZlbnQuUGxheUFnYWlu'
-    'SABSCXBsYXlBZ2Fpbho6CgRNb3ZlEgwKAXgYASABKAVSAXgSDAoBeRgCIAEoBVIBeRIWCgZwbG'
-    'F5ZXIYAyABKAVSBnBsYXllchoiCglTdGFydEdhbWUSFQoGdnNfYm90GAEgASgIUgV2c0JvdBoL'
-    'CglQbGF5QWdhaW5CBwoFZXZlbnQ=');
+    'SABSCXBsYXlBZ2FpbhJgCg9jbGFpbVRpbWVvdXRXaW4YBCABKAsyNC5oeXR0YWh1Yi5leGFtcG'
+    'xlLnRpY3RhY3RvZS5BcHBFdmVudC5DbGFpbVRpbWVvdXRXaW5IAFIPY2xhaW1UaW1lb3V0V2lu'
+    'GjoKBE1vdmUSDAoBeBgBIAEoBVIBeBIMCgF5GAIgASgFUgF5EhYKBnBsYXllchgDIAEoBVIGcG'
+    'xheWVyGiIKCVN0YXJ0R2FtZRIVCgZ2c19ib3QYASABKAhSBXZzQm90GgsKCVBsYXlBZ2Fpbhou'
+    'Cg9DbGFpbVRpbWVvdXRXaW4SGwoJd2FpdGVkX21zGAEgASgDUgh3YWl0ZWRNc0IHCgVldmVudA'
+    '==');
 
 @$core.Deprecated('Use submitAppEventDescriptor instead')
 const SubmitAppEvent$json = {

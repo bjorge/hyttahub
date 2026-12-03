@@ -121,4 +121,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get app_platformLabel => 'Platform';
+
+  @override
+  String app_playerWinsOnTime(String name) {
+    return '$name wins on time!';
+  }
+
+  @override
+  String app_eventClaimTimeoutWin(int seconds) {
+    return 'Claimed the win on time after ${seconds}s';
+  }
+
+  @override
+  String get app_fastTurnTimerOption => 'Fast turn timer (debug)';
 }

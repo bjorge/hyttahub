@@ -89,5 +89,8 @@
   "app_appSpecificEvent": "Esdeveniment específic de l'aplicació",
   "app_appEventsTitle": "Esdeveniments de l'aplicació",
   "app_appStateTitle": "Estat de l'aplicació",
-  "app_platformLabel": "Plataforma"
+  "app_platformLabel": "Plataforma",
+  "app_playerWinsOnTime": "{name} guanya per temps!",
+  "app_eventClaimTimeoutWin": "Victòria per temps reclamada després de {seconds}s",
+  "app_fastTurnTimerOption": "Temporitzador de torn ràpid (depuració)"
 }

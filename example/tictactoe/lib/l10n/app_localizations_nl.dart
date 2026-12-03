@@ -121,4 +121,17 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get app_platformLabel => 'Platform';
+
+  @override
+  String app_playerWinsOnTime(String name) {
+    return '$name wint op tijd!';
+  }
+
+  @override
+  String app_eventClaimTimeoutWin(int seconds) {
+    return 'Overwinning op tijd opgeëist na ${seconds}s';
+  }
+
+  @override
+  String get app_fastTurnTimerOption => 'Snelle beurttimer (debug)';
 }

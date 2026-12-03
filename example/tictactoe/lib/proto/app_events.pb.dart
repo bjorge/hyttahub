@@ -12,6 +12,7 @@
 
 import 'dart:core' as $core;
 
+import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
@@ -198,18 +199,83 @@ class AppEvent_PlayAgain extends $pb.GeneratedMessage {
   static AppEvent_PlayAgain? _defaultInstance;
 }
 
-enum AppEvent_Event { move, startGame, playAgain, notSet }
+/// The waiting player claims the win after the opponent's turn timer ran
+/// out. Only the player who is not on turn may claim.
+class AppEvent_ClaimTimeoutWin extends $pb.GeneratedMessage {
+  factory AppEvent_ClaimTimeoutWin({
+    $fixnum.Int64? waitedMs,
+  }) {
+    final result = AppEvent_ClaimTimeoutWin._();
+    if (waitedMs != null) result.waitedMs = waitedMs;
+    return result;
+  }
+
+  AppEvent_ClaimTimeoutWin._();
+
+  factory AppEvent_ClaimTimeoutWin.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AppEvent_ClaimTimeoutWin()..mergeFromBuffer(data, registry);
+  factory AppEvent_ClaimTimeoutWin.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AppEvent_ClaimTimeoutWin()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AppEvent.ClaimTimeoutWin',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
+      createEmptyInstance: AppEvent_ClaimTimeoutWin.$_createMessage)
+    ..aInt64(1, _omitFieldNames ? '' : 'waitedMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AppEvent_ClaimTimeoutWin clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AppEvent_ClaimTimeoutWin copyWith(
+          void Function(AppEvent_ClaimTimeoutWin) updates) =>
+      super.copyWith((message) => updates(message as AppEvent_ClaimTimeoutWin))
+          as AppEvent_ClaimTimeoutWin;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AppEvent_ClaimTimeoutWin() / AppEvent_ClaimTimeoutWin.new instead')
+  static AppEvent_ClaimTimeoutWin create() => AppEvent_ClaimTimeoutWin._();
+  static $pb.GeneratedMessage $_createMessage() => AppEvent_ClaimTimeoutWin._();
+  @$core.override
+  AppEvent_ClaimTimeoutWin createEmptyInstance() =>
+      AppEvent_ClaimTimeoutWin._();
+  @$core.pragma('dart2js:noInline')
+  static AppEvent_ClaimTimeoutWin getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AppEvent_ClaimTimeoutWin>(
+          AppEvent_ClaimTimeoutWin.$_createMessage);
+  static AppEvent_ClaimTimeoutWin? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get waitedMs => $_getI64(0);
+  @$pb.TagNumber(1)
+  set waitedMs($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWaitedMs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWaitedMs() => $_clearField(1);
+}
+
+enum AppEvent_Event { move, startGame, playAgain, claimTimeoutWin, notSet }
 
 class AppEvent extends $pb.GeneratedMessage {
   factory AppEvent({
     AppEvent_Move? move,
     AppEvent_StartGame? startGame,
     AppEvent_PlayAgain? playAgain,
+    AppEvent_ClaimTimeoutWin? claimTimeoutWin,
   }) {
     final result = AppEvent._();
     if (move != null) result.move = move;
     if (startGame != null) result.startGame = startGame;
     if (playAgain != null) result.playAgain = playAgain;
+    if (claimTimeoutWin != null) result.claimTimeoutWin = claimTimeoutWin;
     return result;
   }
 
@@ -226,6 +292,7 @@ class AppEvent extends $pb.GeneratedMessage {
     1: AppEvent_Event.move,
     2: AppEvent_Event.startGame,
     3: AppEvent_Event.playAgain,
+    4: AppEvent_Event.claimTimeoutWin,
     0: AppEvent_Event.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -233,13 +300,16 @@ class AppEvent extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
       createEmptyInstance: AppEvent.$_createMessage)
-    ..oo(0, [1, 2, 3])
+    ..oo(0, [1, 2, 3, 4])
     ..aOM<AppEvent_Move>(1, _omitFieldNames ? '' : 'move',
         subBuilder: AppEvent_Move.$_createMessage)
     ..aOM<AppEvent_StartGame>(2, _omitFieldNames ? '' : 'startGame',
         protoName: 'startGame', subBuilder: AppEvent_StartGame.$_createMessage)
     ..aOM<AppEvent_PlayAgain>(3, _omitFieldNames ? '' : 'playAgain',
         protoName: 'playAgain', subBuilder: AppEvent_PlayAgain.$_createMessage)
+    ..aOM<AppEvent_ClaimTimeoutWin>(4, _omitFieldNames ? '' : 'claimTimeoutWin',
+        protoName: 'claimTimeoutWin',
+        subBuilder: AppEvent_ClaimTimeoutWin.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -265,10 +335,12 @@ class AppEvent extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
+  @$pb.TagNumber(4)
   AppEvent_Event whichEvent() => _AppEvent_EventByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
+  @$pb.TagNumber(4)
   void clearEvent() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -303,6 +375,17 @@ class AppEvent extends $pb.GeneratedMessage {
   void clearPlayAgain() => $_clearField(3);
   @$pb.TagNumber(3)
   AppEvent_PlayAgain ensurePlayAgain() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  AppEvent_ClaimTimeoutWin get claimTimeoutWin => $_getN(3);
+  @$pb.TagNumber(4)
+  set claimTimeoutWin(AppEvent_ClaimTimeoutWin value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasClaimTimeoutWin() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearClaimTimeoutWin() => $_clearField(4);
+  @$pb.TagNumber(4)
+  AppEvent_ClaimTimeoutWin ensureClaimTimeoutWin() => $_ensure(3);
 }
 
 /// the final site event will contain this app event

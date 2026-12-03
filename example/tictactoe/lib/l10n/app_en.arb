@@ -89,5 +89,22 @@
   "app_appSpecificEvent": "App specific event",
   "app_appEventsTitle": "App Events",
   "app_appStateTitle": "App State",
-  "app_platformLabel": "Platform"
+  "app_platformLabel": "Platform",
+  "app_playerWinsOnTime": "{name} wins on time!",
+  "@app_playerWinsOnTime": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "app_eventClaimTimeoutWin": "Claimed the win on time after {seconds}s",
+  "@app_eventClaimTimeoutWin": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "app_fastTurnTimerOption": "Fast turn timer (debug)"
 }

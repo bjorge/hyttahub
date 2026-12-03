@@ -14,21 +14,21 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import 'app_replay_bloc.pb.dart' as $1;
 import 'package:hyttahub/proto/optimistic_replay.pb.dart' as $0;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
-/// State emitted by TicTacToe's optimistic bloc.
-///
-/// Phase 1 stub: only the generic meta, to prove the cross-package import.
-/// Phase 2 adds `TicTacToeGame effective = 2;` once the game fields move out of
-/// AppReplayBlocState into their own message.
+/// State emitted by TicTacToe's optimistic bloc: the submission bookkeeping and
+/// the game as the board should show it (authoritative + pending moves).
 class AppOptimisticState extends $pb.GeneratedMessage {
   factory AppOptimisticState({
     $0.OptimisticSubmissionMeta? meta,
+    $1.TicTacToeGame? effective,
   }) {
     final result = AppOptimisticState._();
     if (meta != null) result.meta = meta;
+    if (effective != null) result.effective = effective;
     return result;
   }
 
@@ -48,6 +48,8 @@ class AppOptimisticState extends $pb.GeneratedMessage {
       createEmptyInstance: AppOptimisticState.$_createMessage)
     ..aOM<$0.OptimisticSubmissionMeta>(1, _omitFieldNames ? '' : 'meta',
         subBuilder: $0.OptimisticSubmissionMeta.$_createMessage)
+    ..aOM<$1.TicTacToeGame>(2, _omitFieldNames ? '' : 'effective',
+        subBuilder: $1.TicTacToeGame.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -82,6 +84,17 @@ class AppOptimisticState extends $pb.GeneratedMessage {
   void clearMeta() => $_clearField(1);
   @$pb.TagNumber(1)
   $0.OptimisticSubmissionMeta ensureMeta() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $1.TicTacToeGame get effective => $_getN(1);
+  @$pb.TagNumber(2)
+  set effective($1.TicTacToeGame value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasEffective() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearEffective() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $1.TicTacToeGame ensureEffective() => $_ensure(1);
 }
 
 const $core.bool _omitFieldNames =

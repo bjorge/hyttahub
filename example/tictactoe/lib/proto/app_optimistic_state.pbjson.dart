@@ -27,10 +27,19 @@ const AppOptimisticState$json = {
       '6': '.OptimisticSubmissionMeta',
       '10': 'meta'
     },
+    {
+      '1': 'effective',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.hyttahub.example.tictactoe.TicTacToeGame',
+      '10': 'effective'
+    },
   ],
 };
 
 /// Descriptor for `AppOptimisticState`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List appOptimisticStateDescriptor = $convert.base64Decode(
     'ChJBcHBPcHRpbWlzdGljU3RhdGUSLQoEbWV0YRgBIAEoCzIZLk9wdGltaXN0aWNTdWJtaXNzaW'
-    '9uTWV0YVIEbWV0YQ==');
+    '9uTWV0YVIEbWV0YRJHCgllZmZlY3RpdmUYAiABKAsyKS5oeXR0YWh1Yi5leGFtcGxlLnRpY3Rh'
+    'Y3RvZS5UaWNUYWNUb2VHYW1lUgllZmZlY3RpdmU=');

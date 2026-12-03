@@ -121,4 +121,18 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get app_platformLabel => 'Plataforma';
+
+  @override
+  String app_playerWinsOnTime(String name) {
+    return '$name ganha por tempo!';
+  }
+
+  @override
+  String app_eventClaimTimeoutWin(int seconds) {
+    return 'Vitória por tempo reclamada após ${seconds}s';
+  }
+
+  @override
+  String get app_fastTurnTimerOption =>
+      'Temporizador de turno rápido (depuração)';
 }

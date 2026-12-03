@@ -89,5 +89,8 @@
     "app_appSpecificEvent": "Evento específico de la app",
     "app_appEventsTitle": "Eventos de la App",
     "app_appStateTitle": "Estado de la App",
-    "app_platformLabel": "Plataforma"
+    "app_platformLabel": "Plataforma",
+  "app_playerWinsOnTime": "¡{name} gana por tiempo!",
+  "app_eventClaimTimeoutWin": "Victoria por tiempo reclamada tras {seconds}s",
+  "app_fastTurnTimerOption": "Temporizador de turno rápido (depuración)"
 }

@@ -89,5 +89,8 @@
   "app_appSpecificEvent": "App-spesifikk hendelse",
   "app_appEventsTitle": "App-hendelser",
   "app_appStateTitle": "App-tilstand",
-  "app_platformLabel": "Plattform"
+  "app_platformLabel": "Plattform",
+  "app_playerWinsOnTime": "{name} vinner på tid!",
+  "app_eventClaimTimeoutWin": "Krevde seier på tid etter {seconds}s",
+  "app_fastTurnTimerOption": "Rask turtidtaker (feilsøking)"
 }

@@ -6,12 +6,11 @@ package hyttahub.example.tictactoe;
 // proto path and rewrites the generated import to
 // package:hyttahub/proto/optimistic_replay.pb.dart.
 import "optimistic_replay.proto";
+import "app_replay_bloc.proto";
 
-// State emitted by TicTacToe's optimistic bloc.
-//
-// Phase 1 stub: only the generic meta, to prove the cross-package import.
-// Phase 2 adds `TicTacToeGame effective = 2;` once the game fields move out of
-// AppReplayBlocState into their own message.
+// State emitted by TicTacToe's optimistic bloc: the submission bookkeeping and
+// the game as the board should show it (authoritative + pending moves).
 message AppOptimisticState {
   OptimisticSubmissionMeta meta = 1;
+  TicTacToeGame effective = 2;
 }

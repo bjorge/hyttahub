@@ -14,10 +14,17 @@ message AppEvent {
   }
   message PlayAgain {}
 
+  // The waiting player claims the win after the opponent's turn timer ran
+  // out. Only the player who is not on turn may claim.
+  message ClaimTimeoutWin {
+    int64 waited_ms = 1; // how long the claimer waited, for the record
+  }
+
   oneof event {
     Move move = 1;
     StartGame startGame = 2;
     PlayAgain playAgain = 3;
+    ClaimTimeoutWin claimTimeoutWin = 4;
   }
 }
 
