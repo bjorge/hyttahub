@@ -11,6 +11,7 @@ import {
 } from "../ts/site_util";
 import { SiteEvent_ImportEvent } from "../ts/site_events";
 import { getArchiveBucketName } from "../shared/config";
+import { appendEventAtLatest } from "../shared/append_event";
 import {
   firebaseAccountEventsPath,
   firebaseSiteEventsPath,
@@ -89,36 +90,21 @@ export const processMarkForDeleteRecords = onDocumentUpdated(
             .firestore()
             .collection(firebaseSiteEventsPath(appPathSegment, siteId));
 
-          const lastSiteEventSnapshot = await siteEventsRef
-            .orderBy(docVersion, "desc")
-            .limit(1)
-            .get();
-          let newVersion = 1;
-          if (!lastSiteEventSnapshot.empty) {
-            const lastEventData = lastSiteEventSnapshot.docs[0].data();
-            if (lastEventData[docVersion] && typeof lastEventData[docVersion] === "number") {
-              newVersion = lastEventData[docVersion] + 1;
-            }
-          }
-
-          if (newVersion > 1) {
-            const siteEvent: SiteEvent = {
-              version: newVersion,
-              author: markForDeletionInfo.author || memberId,
-              leaveSite: {
-                memberId: memberId,
-              },
-            };
-
-            const siteBuffer = SiteEvent.encode(siteEvent).finish();
-            const base64SiteEvent = Buffer.from(siteBuffer).toString("base64");
-
-            await siteEventsRef.doc(String(newVersion)).set({
-              [docPayload]: base64SiteEvent,
-              [docVersion]: newVersion,
-              [docTimeStamp]: FieldValue.serverTimestamp(),
-            });
-
+          const newVersion = await appendEventAtLatest(
+            siteEventsRef,
+            "LeaveSite site event",
+            (version) => {
+              const event: SiteEvent = {
+                version,
+                author: markForDeletionInfo.author || memberId,
+                leaveSite: {
+                  memberId: memberId,
+                },
+              };
+              return Buffer.from(SiteEvent.encode(event).finish()).toString("base64");
+            },
+          );
+          if (newVersion !== null) {
             logger.info(
               `Added LeaveSite site event for member ${memberId} in site ${siteId} with version ${newVersion}.`
             );
@@ -129,33 +115,18 @@ export const processMarkForDeleteRecords = onDocumentUpdated(
             .firestore()
             .collection(firebaseAccountEventsPath(appPathSegment, email));
 
-          const lastAccEventSnapshot = await accountEventsRef
-            .orderBy(docVersion, "desc")
-            .limit(1)
-            .get();
-          let newAccVersion = 1;
-          if (!lastAccEventSnapshot.empty) {
-            const lastAccEventData = lastAccEventSnapshot.docs[0].data();
-            if (lastAccEventData[docVersion] && typeof lastAccEventData[docVersion] === "number") {
-              newAccVersion = lastAccEventData[docVersion] + 1;
-            }
-          }
-
-          if (newAccVersion > 1) {
-            const accountEvent: AccountEvent = {
-              version: newAccVersion,
-              leaveSite: siteId,
-            };
-
-            const accBuffer = AccountEvent.encode(accountEvent).finish();
-            const base64AccEvent = Buffer.from(accBuffer).toString("base64");
-
-            await accountEventsRef.doc(String(newAccVersion)).set({
-              [docPayload]: base64AccEvent,
-              [docVersion]: newAccVersion,
-              [docTimeStamp]: FieldValue.serverTimestamp(),
-            });
-
+          const newAccVersion = await appendEventAtLatest(
+            accountEventsRef,
+            "LeaveSite account event",
+            (version) => {
+              const event: AccountEvent = {
+                version,
+                leaveSite: siteId,
+              };
+              return Buffer.from(AccountEvent.encode(event).finish()).toString("base64");
+            },
+          );
+          if (newAccVersion !== null) {
             logger.info(
               `Added LeaveSite account event for user ${email} in site ${siteId} with version ${newAccVersion}.`
             );
@@ -185,36 +156,21 @@ export const processMarkForDeleteRecords = onDocumentUpdated(
             .firestore()
             .collection(firebaseSiteEventsPath(appPathSegment, siteId));
 
-          const lastSiteEventSnapshot = await siteEventsRef
-            .orderBy(docVersion, "desc")
-            .limit(1)
-            .get();
-          let newVersion = 1;
-          if (!lastSiteEventSnapshot.empty) {
-            const lastEventData = lastSiteEventSnapshot.docs[0].data();
-            if (lastEventData[docVersion] && typeof lastEventData[docVersion] === "number") {
-              newVersion = lastEventData[docVersion] + 1;
-            }
-          }
-
-          if (newVersion > 1) {
-            const siteEvent: SiteEvent = {
-              version: newVersion,
-              author: markForDeletionInfo.author,
-              removeMember: {
-                memberId: memberId,
-              },
-            };
-
-            const siteBuffer = SiteEvent.encode(siteEvent).finish();
-            const base64SiteEvent = Buffer.from(siteBuffer).toString("base64");
-
-            await siteEventsRef.doc(String(newVersion)).set({
-              [docPayload]: base64SiteEvent,
-              [docVersion]: newVersion,
-              [docTimeStamp]: FieldValue.serverTimestamp(),
-            });
-
+          const newVersion = await appendEventAtLatest(
+            siteEventsRef,
+            "RemoveMember site event",
+            (version) => {
+              const event: SiteEvent = {
+                version,
+                author: markForDeletionInfo.author,
+                removeMember: {
+                  memberId: memberId,
+                },
+              };
+              return Buffer.from(SiteEvent.encode(event).finish()).toString("base64");
+            },
+          );
+          if (newVersion !== null) {
             logger.info(
               `Added RemoveMember site event for member ${memberId} in site ${siteId} with version ${newVersion}.`
             );
@@ -225,33 +181,18 @@ export const processMarkForDeleteRecords = onDocumentUpdated(
             .firestore()
             .collection(firebaseAccountEventsPath(appPathSegment, email));
 
-          const lastAccEventSnapshot = await accountEventsRef
-            .orderBy(docVersion, "desc")
-            .limit(1)
-            .get();
-          let newAccVersion = 1;
-          if (!lastAccEventSnapshot.empty) {
-            const lastAccEventData = lastAccEventSnapshot.docs[0].data();
-            if (lastAccEventData[docVersion] && typeof lastAccEventData[docVersion] === "number") {
-              newAccVersion = lastAccEventData[docVersion] + 1;
-            }
-          }
-
-          if (newAccVersion > 1) {
-            const accountEvent: AccountEvent = {
-              version: newAccVersion,
-              removeSite: siteId,
-            };
-
-            const accBuffer = AccountEvent.encode(accountEvent).finish();
-            const base64AccEvent = Buffer.from(accBuffer).toString("base64");
-
-            await accountEventsRef.doc(String(newAccVersion)).set({
-              [docPayload]: base64AccEvent,
-              [docVersion]: newAccVersion,
-              [docTimeStamp]: FieldValue.serverTimestamp(),
-            });
-
+          const newAccVersion = await appendEventAtLatest(
+            accountEventsRef,
+            "removeSite account event",
+            (version) => {
+              const event: AccountEvent = {
+                version,
+                removeSite: siteId,
+              };
+              return Buffer.from(AccountEvent.encode(event).finish()).toString("base64");
+            },
+          );
+          if (newAccVersion !== null) {
             logger.info(
               `Added removeSite account event for user ${email} from site ${siteId} with version ${newAccVersion}.`
             );
