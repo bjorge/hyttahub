@@ -22,7 +22,7 @@ class AppEvent_Move extends $pb.GeneratedMessage {
     $core.int? y,
     $core.int? player,
   }) {
-    final result = create();
+    final result = AppEvent_Move._();
     if (x != null) result.x = x;
     if (y != null) result.y = y;
     if (player != null) result.player = player;
@@ -33,16 +33,16 @@ class AppEvent_Move extends $pb.GeneratedMessage {
 
   factory AppEvent_Move.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppEvent_Move()..mergeFromBuffer(data, registry);
   factory AppEvent_Move.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppEvent_Move()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AppEvent.Move',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
-      createEmptyInstance: create)
+      createEmptyInstance: AppEvent_Move.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'x')
     ..aI(2, _omitFieldNames ? '' : 'y')
     ..aI(3, _omitFieldNames ? '' : 'player')
@@ -59,12 +59,15 @@ class AppEvent_Move extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AppEvent_Move() / AppEvent_Move.new instead')
   static AppEvent_Move create() => AppEvent_Move._();
+  static $pb.GeneratedMessage $_createMessage() => AppEvent_Move._();
   @$core.override
-  AppEvent_Move createEmptyInstance() => create();
+  AppEvent_Move createEmptyInstance() => AppEvent_Move._();
   @$core.pragma('dart2js:noInline')
-  static AppEvent_Move getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AppEvent_Move>(create);
+  static AppEvent_Move getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AppEvent_Move>(
+          AppEvent_Move.$_createMessage);
   static AppEvent_Move? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -99,7 +102,7 @@ class AppEvent_StartGame extends $pb.GeneratedMessage {
   factory AppEvent_StartGame({
     $core.bool? vsBot,
   }) {
-    final result = create();
+    final result = AppEvent_StartGame._();
     if (vsBot != null) result.vsBot = vsBot;
     return result;
   }
@@ -108,16 +111,16 @@ class AppEvent_StartGame extends $pb.GeneratedMessage {
 
   factory AppEvent_StartGame.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppEvent_StartGame()..mergeFromBuffer(data, registry);
   factory AppEvent_StartGame.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppEvent_StartGame()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AppEvent.StartGame',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
-      createEmptyInstance: create)
+      createEmptyInstance: AppEvent_StartGame.$_createMessage)
     ..aOB(1, _omitFieldNames ? '' : 'vsBot')
     ..hasRequiredFields = false;
 
@@ -132,12 +135,15 @@ class AppEvent_StartGame extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AppEvent_StartGame() / AppEvent_StartGame.new instead')
   static AppEvent_StartGame create() => AppEvent_StartGame._();
+  static $pb.GeneratedMessage $_createMessage() => AppEvent_StartGame._();
   @$core.override
-  AppEvent_StartGame createEmptyInstance() => create();
+  AppEvent_StartGame createEmptyInstance() => AppEvent_StartGame._();
   @$core.pragma('dart2js:noInline')
   static AppEvent_StartGame getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AppEvent_StartGame>(create);
+      $pb.GeneratedMessage.$_defaultFor<AppEvent_StartGame>(
+          AppEvent_StartGame.$_createMessage);
   static AppEvent_StartGame? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -151,22 +157,22 @@ class AppEvent_StartGame extends $pb.GeneratedMessage {
 }
 
 class AppEvent_PlayAgain extends $pb.GeneratedMessage {
-  factory AppEvent_PlayAgain() => create();
+  factory AppEvent_PlayAgain() => AppEvent_PlayAgain._();
 
   AppEvent_PlayAgain._();
 
   factory AppEvent_PlayAgain.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppEvent_PlayAgain()..mergeFromBuffer(data, registry);
   factory AppEvent_PlayAgain.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppEvent_PlayAgain()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AppEvent.PlayAgain',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
-      createEmptyInstance: create)
+      createEmptyInstance: AppEvent_PlayAgain.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -180,12 +186,15 @@ class AppEvent_PlayAgain extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AppEvent_PlayAgain() / AppEvent_PlayAgain.new instead')
   static AppEvent_PlayAgain create() => AppEvent_PlayAgain._();
+  static $pb.GeneratedMessage $_createMessage() => AppEvent_PlayAgain._();
   @$core.override
-  AppEvent_PlayAgain createEmptyInstance() => create();
+  AppEvent_PlayAgain createEmptyInstance() => AppEvent_PlayAgain._();
   @$core.pragma('dart2js:noInline')
   static AppEvent_PlayAgain getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AppEvent_PlayAgain>(create);
+      $pb.GeneratedMessage.$_defaultFor<AppEvent_PlayAgain>(
+          AppEvent_PlayAgain.$_createMessage);
   static AppEvent_PlayAgain? _defaultInstance;
 }
 
@@ -197,7 +206,7 @@ class AppEvent extends $pb.GeneratedMessage {
     AppEvent_StartGame? startGame,
     AppEvent_PlayAgain? playAgain,
   }) {
-    final result = create();
+    final result = AppEvent._();
     if (move != null) result.move = move;
     if (startGame != null) result.startGame = startGame;
     if (playAgain != null) result.playAgain = playAgain;
@@ -208,10 +217,10 @@ class AppEvent extends $pb.GeneratedMessage {
 
   factory AppEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppEvent()..mergeFromBuffer(data, registry);
   factory AppEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, AppEvent_Event> _AppEvent_EventByTag = {
     1: AppEvent_Event.move,
@@ -223,14 +232,14 @@ class AppEvent extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'AppEvent',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
-      createEmptyInstance: create)
+      createEmptyInstance: AppEvent.$_createMessage)
     ..oo(0, [1, 2, 3])
     ..aOM<AppEvent_Move>(1, _omitFieldNames ? '' : 'move',
-        subBuilder: AppEvent_Move.create)
+        subBuilder: AppEvent_Move.$_createMessage)
     ..aOM<AppEvent_StartGame>(2, _omitFieldNames ? '' : 'startGame',
-        protoName: 'startGame', subBuilder: AppEvent_StartGame.create)
+        protoName: 'startGame', subBuilder: AppEvent_StartGame.$_createMessage)
     ..aOM<AppEvent_PlayAgain>(3, _omitFieldNames ? '' : 'playAgain',
-        protoName: 'playAgain', subBuilder: AppEvent_PlayAgain.create)
+        protoName: 'playAgain', subBuilder: AppEvent_PlayAgain.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -243,12 +252,14 @@ class AppEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AppEvent() / AppEvent.new instead')
   static AppEvent create() => AppEvent._();
+  static $pb.GeneratedMessage $_createMessage() => AppEvent._();
   @$core.override
-  AppEvent createEmptyInstance() => create();
+  AppEvent createEmptyInstance() => AppEvent._();
   @$core.pragma('dart2js:noInline')
-  static AppEvent getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AppEvent>(create);
+  static AppEvent getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AppEvent>(AppEvent.$_createMessage);
   static AppEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -300,7 +311,7 @@ class SubmitAppEvent_SiteEvent extends $pb.GeneratedMessage {
     $core.int? version,
     $core.int? author,
   }) {
-    final result = create();
+    final result = SubmitAppEvent_SiteEvent._();
     if (version != null) result.version = version;
     if (author != null) result.author = author;
     return result;
@@ -310,16 +321,16 @@ class SubmitAppEvent_SiteEvent extends $pb.GeneratedMessage {
 
   factory SubmitAppEvent_SiteEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SubmitAppEvent_SiteEvent()..mergeFromBuffer(data, registry);
   factory SubmitAppEvent_SiteEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SubmitAppEvent_SiteEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SubmitAppEvent.SiteEvent',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
-      createEmptyInstance: create)
+      createEmptyInstance: SubmitAppEvent_SiteEvent.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'version')
     ..aI(2, _omitFieldNames ? '' : 'author')
     ..hasRequiredFields = false;
@@ -336,12 +347,17 @@ class SubmitAppEvent_SiteEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SubmitAppEvent_SiteEvent() / SubmitAppEvent_SiteEvent.new instead')
   static SubmitAppEvent_SiteEvent create() => SubmitAppEvent_SiteEvent._();
+  static $pb.GeneratedMessage $_createMessage() => SubmitAppEvent_SiteEvent._();
   @$core.override
-  SubmitAppEvent_SiteEvent createEmptyInstance() => create();
+  SubmitAppEvent_SiteEvent createEmptyInstance() =>
+      SubmitAppEvent_SiteEvent._();
   @$core.pragma('dart2js:noInline')
   static SubmitAppEvent_SiteEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SubmitAppEvent_SiteEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<SubmitAppEvent_SiteEvent>(
+          SubmitAppEvent_SiteEvent.$_createMessage);
   static SubmitAppEvent_SiteEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -372,7 +388,7 @@ class SubmitAppEvent extends $pb.GeneratedMessage {
     SubmitAppEvent_SiteEvent? siteEvent,
     $core.String? authorEmail,
   }) {
-    final result = create();
+    final result = SubmitAppEvent._();
     if (appEvent != null) result.appEvent = appEvent;
     if (siteEvent != null) result.siteEvent = siteEvent;
     if (authorEmail != null) result.authorEmail = authorEmail;
@@ -383,20 +399,21 @@ class SubmitAppEvent extends $pb.GeneratedMessage {
 
   factory SubmitAppEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SubmitAppEvent()..mergeFromBuffer(data, registry);
   factory SubmitAppEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SubmitAppEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SubmitAppEvent',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
-      createEmptyInstance: create)
+      createEmptyInstance: SubmitAppEvent.$_createMessage)
     ..aOM<AppEvent>(1, _omitFieldNames ? '' : 'appEvent',
-        protoName: 'appEvent', subBuilder: AppEvent.create)
+        protoName: 'appEvent', subBuilder: AppEvent.$_createMessage)
     ..aOM<SubmitAppEvent_SiteEvent>(2, _omitFieldNames ? '' : 'siteEvent',
-        protoName: 'siteEvent', subBuilder: SubmitAppEvent_SiteEvent.create)
+        protoName: 'siteEvent',
+        subBuilder: SubmitAppEvent_SiteEvent.$_createMessage)
     ..aOS(3, _omitFieldNames ? '' : 'authorEmail', protoName: 'authorEmail')
     ..hasRequiredFields = false;
 
@@ -411,12 +428,15 @@ class SubmitAppEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SubmitAppEvent() / SubmitAppEvent.new instead')
   static SubmitAppEvent create() => SubmitAppEvent._();
+  static $pb.GeneratedMessage $_createMessage() => SubmitAppEvent._();
   @$core.override
-  SubmitAppEvent createEmptyInstance() => create();
+  SubmitAppEvent createEmptyInstance() => SubmitAppEvent._();
   @$core.pragma('dart2js:noInline')
-  static SubmitAppEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SubmitAppEvent>(create);
+  static SubmitAppEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SubmitAppEvent>(
+          SubmitAppEvent.$_createMessage);
   static SubmitAppEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -459,7 +479,7 @@ class AppEventRecord extends $pb.GeneratedMessage {
     $core.int? version,
     AppEvent? appEvent,
   }) {
-    final result = create();
+    final result = AppEventRecord._();
     if (isoDate != null) result.isoDate = isoDate;
     if (version != null) result.version = version;
     if (appEvent != null) result.appEvent = appEvent;
@@ -470,20 +490,20 @@ class AppEventRecord extends $pb.GeneratedMessage {
 
   factory AppEventRecord.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppEventRecord()..mergeFromBuffer(data, registry);
   factory AppEventRecord.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppEventRecord()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AppEventRecord',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
-      createEmptyInstance: create)
+      createEmptyInstance: AppEventRecord.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'isoDate', protoName: 'isoDate')
     ..aI(2, _omitFieldNames ? '' : 'version')
     ..aOM<AppEvent>(3, _omitFieldNames ? '' : 'appEvent',
-        protoName: 'appEvent', subBuilder: AppEvent.create)
+        protoName: 'appEvent', subBuilder: AppEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -497,12 +517,15 @@ class AppEventRecord extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AppEventRecord() / AppEventRecord.new instead')
   static AppEventRecord create() => AppEventRecord._();
+  static $pb.GeneratedMessage $_createMessage() => AppEventRecord._();
   @$core.override
-  AppEventRecord createEmptyInstance() => create();
+  AppEventRecord createEmptyInstance() => AppEventRecord._();
   @$core.pragma('dart2js:noInline')
-  static AppEventRecord getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AppEventRecord>(create);
+  static AppEventRecord getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AppEventRecord>(
+          AppEventRecord.$_createMessage);
   static AppEventRecord? _defaultInstance;
 
   @$pb.TagNumber(1)

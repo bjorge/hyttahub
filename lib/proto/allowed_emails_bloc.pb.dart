@@ -21,22 +21,26 @@ export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 export 'allowed_emails_bloc.pbenum.dart';
 
 class AllowedEmailsBlocEvent_FetchedAllowedEmails extends $pb.GeneratedMessage {
-  factory AllowedEmailsBlocEvent_FetchedAllowedEmails() => create();
+  factory AllowedEmailsBlocEvent_FetchedAllowedEmails() =>
+      AllowedEmailsBlocEvent_FetchedAllowedEmails._();
 
   AllowedEmailsBlocEvent_FetchedAllowedEmails._();
 
   factory AllowedEmailsBlocEvent_FetchedAllowedEmails.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AllowedEmailsBlocEvent_FetchedAllowedEmails()
+        ..mergeFromBuffer(data, registry);
   factory AllowedEmailsBlocEvent_FetchedAllowedEmails.fromJson(
           $core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AllowedEmailsBlocEvent_FetchedAllowedEmails()
+        ..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AllowedEmailsBlocEvent.FetchedAllowedEmails',
-      createEmptyInstance: create)
+      createEmptyInstance:
+          AllowedEmailsBlocEvent_FetchedAllowedEmails.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -52,14 +56,20 @@ class AllowedEmailsBlocEvent_FetchedAllowedEmails extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AllowedEmailsBlocEvent_FetchedAllowedEmails() / AllowedEmailsBlocEvent_FetchedAllowedEmails.new instead')
   static AllowedEmailsBlocEvent_FetchedAllowedEmails create() =>
       AllowedEmailsBlocEvent_FetchedAllowedEmails._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AllowedEmailsBlocEvent_FetchedAllowedEmails._();
   @$core.override
-  AllowedEmailsBlocEvent_FetchedAllowedEmails createEmptyInstance() => create();
+  AllowedEmailsBlocEvent_FetchedAllowedEmails createEmptyInstance() =>
+      AllowedEmailsBlocEvent_FetchedAllowedEmails._();
   @$core.pragma('dart2js:noInline')
   static AllowedEmailsBlocEvent_FetchedAllowedEmails getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AllowedEmailsBlocEvent_FetchedAllowedEmails>(create);
+              AllowedEmailsBlocEvent_FetchedAllowedEmails>(
+          AllowedEmailsBlocEvent_FetchedAllowedEmails.$_createMessage);
   static AllowedEmailsBlocEvent_FetchedAllowedEmails? _defaultInstance;
 }
 
@@ -72,7 +82,7 @@ class AllowedEmailsBlocEvent extends $pb.GeneratedMessage {
     AllowedEmailsBlocEvent_FetchedAllowedEmails? fetchNow,
     AllowedEmailsBlocState? updateNow,
   }) {
-    final result = create();
+    final result = AllowedEmailsBlocEvent._();
     if (fetchNow != null) result.fetchNow = fetchNow;
     if (updateNow != null) result.updateNow = updateNow;
     return result;
@@ -82,10 +92,10 @@ class AllowedEmailsBlocEvent extends $pb.GeneratedMessage {
 
   factory AllowedEmailsBlocEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AllowedEmailsBlocEvent()..mergeFromBuffer(data, registry);
   factory AllowedEmailsBlocEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AllowedEmailsBlocEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, AllowedEmailsBlocEvent_EventType>
       _AllowedEmailsBlocEvent_EventTypeByTag = {
@@ -95,14 +105,15 @@ class AllowedEmailsBlocEvent extends $pb.GeneratedMessage {
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AllowedEmailsBlocEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: AllowedEmailsBlocEvent.$_createMessage)
     ..oo(0, [1, 2])
     ..aOM<AllowedEmailsBlocEvent_FetchedAllowedEmails>(
         1, _omitFieldNames ? '' : 'fetchNow',
         protoName: 'fetchNow',
-        subBuilder: AllowedEmailsBlocEvent_FetchedAllowedEmails.create)
+        subBuilder: AllowedEmailsBlocEvent_FetchedAllowedEmails.$_createMessage)
     ..aOM<AllowedEmailsBlocState>(2, _omitFieldNames ? '' : 'updateNow',
-        protoName: 'updateNow', subBuilder: AllowedEmailsBlocState.create)
+        protoName: 'updateNow',
+        subBuilder: AllowedEmailsBlocState.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -117,12 +128,16 @@ class AllowedEmailsBlocEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AllowedEmailsBlocEvent() / AllowedEmailsBlocEvent.new instead')
   static AllowedEmailsBlocEvent create() => AllowedEmailsBlocEvent._();
+  static $pb.GeneratedMessage $_createMessage() => AllowedEmailsBlocEvent._();
   @$core.override
-  AllowedEmailsBlocEvent createEmptyInstance() => create();
+  AllowedEmailsBlocEvent createEmptyInstance() => AllowedEmailsBlocEvent._();
   @$core.pragma('dart2js:noInline')
   static AllowedEmailsBlocEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AllowedEmailsBlocEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<AllowedEmailsBlocEvent>(
+          AllowedEmailsBlocEvent.$_createMessage);
   static AllowedEmailsBlocEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -161,7 +176,7 @@ class AllowedEmailsBlocState_UserInfo extends $pb.GeneratedMessage {
   factory AllowedEmailsBlocState_UserInfo({
     $core.int? userId,
   }) {
-    final result = create();
+    final result = AllowedEmailsBlocState_UserInfo._();
     if (userId != null) result.userId = userId;
     return result;
   }
@@ -170,14 +185,14 @@ class AllowedEmailsBlocState_UserInfo extends $pb.GeneratedMessage {
 
   factory AllowedEmailsBlocState_UserInfo.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AllowedEmailsBlocState_UserInfo()..mergeFromBuffer(data, registry);
   factory AllowedEmailsBlocState_UserInfo.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AllowedEmailsBlocState_UserInfo()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AllowedEmailsBlocState.UserInfo',
-      createEmptyInstance: create)
+      createEmptyInstance: AllowedEmailsBlocState_UserInfo.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'userId')
     ..hasRequiredFields = false;
 
@@ -194,14 +209,19 @@ class AllowedEmailsBlocState_UserInfo extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AllowedEmailsBlocState_UserInfo() / AllowedEmailsBlocState_UserInfo.new instead')
   static AllowedEmailsBlocState_UserInfo create() =>
       AllowedEmailsBlocState_UserInfo._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AllowedEmailsBlocState_UserInfo._();
   @$core.override
-  AllowedEmailsBlocState_UserInfo createEmptyInstance() => create();
+  AllowedEmailsBlocState_UserInfo createEmptyInstance() =>
+      AllowedEmailsBlocState_UserInfo._();
   @$core.pragma('dart2js:noInline')
   static AllowedEmailsBlocState_UserInfo getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<AllowedEmailsBlocState_UserInfo>(
-          create);
+          AllowedEmailsBlocState_UserInfo.$_createMessage);
   static AllowedEmailsBlocState_UserInfo? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -221,7 +241,7 @@ class AllowedEmailsBlocState extends $pb.GeneratedMessage {
             $core.MapEntry<$core.String, AllowedEmailsBlocState_UserInfo>>?
         emails,
   }) {
-    final result = create();
+    final result = AllowedEmailsBlocState._();
     if (state != null) result.state = state;
     if (emails != null) result.emails.addEntries(emails);
     return result;
@@ -231,14 +251,14 @@ class AllowedEmailsBlocState extends $pb.GeneratedMessage {
 
   factory AllowedEmailsBlocState.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AllowedEmailsBlocState()..mergeFromBuffer(data, registry);
   factory AllowedEmailsBlocState.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AllowedEmailsBlocState()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AllowedEmailsBlocState',
-      createEmptyInstance: create)
+      createEmptyInstance: AllowedEmailsBlocState.$_createMessage)
     ..aE<AllowedEmailsBlocState_State>(1, _omitFieldNames ? '' : 'state',
         enumValues: AllowedEmailsBlocState_State.values)
     ..m<$core.String, AllowedEmailsBlocState_UserInfo>(
@@ -246,7 +266,7 @@ class AllowedEmailsBlocState extends $pb.GeneratedMessage {
         entryClassName: 'AllowedEmailsBlocState.EmailsEntry',
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: AllowedEmailsBlocState_UserInfo.create,
+        valueCreator: AllowedEmailsBlocState_UserInfo.$_createMessage,
         valueDefaultOrMaker: AllowedEmailsBlocState_UserInfo.getDefault)
     ..hasRequiredFields = false;
 
@@ -262,12 +282,16 @@ class AllowedEmailsBlocState extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AllowedEmailsBlocState() / AllowedEmailsBlocState.new instead')
   static AllowedEmailsBlocState create() => AllowedEmailsBlocState._();
+  static $pb.GeneratedMessage $_createMessage() => AllowedEmailsBlocState._();
   @$core.override
-  AllowedEmailsBlocState createEmptyInstance() => create();
+  AllowedEmailsBlocState createEmptyInstance() => AllowedEmailsBlocState._();
   @$core.pragma('dart2js:noInline')
   static AllowedEmailsBlocState getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AllowedEmailsBlocState>(create);
+      $pb.GeneratedMessage.$_defaultFor<AllowedEmailsBlocState>(
+          AllowedEmailsBlocState.$_createMessage);
   static AllowedEmailsBlocState? _defaultInstance;
 
   @$pb.TagNumber(1)

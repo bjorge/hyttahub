@@ -22,7 +22,7 @@ class AccountEvent_Terms extends $pb.GeneratedMessage {
     $core.int? termsVersion,
     $core.int? policyVersion,
   }) {
-    final result = create();
+    final result = AccountEvent_Terms._();
     if (termsVersion != null) result.termsVersion = termsVersion;
     if (policyVersion != null) result.policyVersion = policyVersion;
     return result;
@@ -32,14 +32,14 @@ class AccountEvent_Terms extends $pb.GeneratedMessage {
 
   factory AccountEvent_Terms.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountEvent_Terms()..mergeFromBuffer(data, registry);
   factory AccountEvent_Terms.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountEvent_Terms()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountEvent.Terms',
-      createEmptyInstance: create)
+      createEmptyInstance: AccountEvent_Terms.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'termsVersion', protoName: 'termsVersion')
     ..aI(2, _omitFieldNames ? '' : 'policyVersion', protoName: 'policyVersion')
     ..hasRequiredFields = false;
@@ -55,12 +55,15 @@ class AccountEvent_Terms extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountEvent_Terms() / AccountEvent_Terms.new instead')
   static AccountEvent_Terms create() => AccountEvent_Terms._();
+  static $pb.GeneratedMessage $_createMessage() => AccountEvent_Terms._();
   @$core.override
-  AccountEvent_Terms createEmptyInstance() => create();
+  AccountEvent_Terms createEmptyInstance() => AccountEvent_Terms._();
   @$core.pragma('dart2js:noInline')
   static AccountEvent_Terms getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountEvent_Terms>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountEvent_Terms>(
+          AccountEvent_Terms.$_createMessage);
   static AccountEvent_Terms? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -87,7 +90,7 @@ class AccountEvent_InitialEvent extends $pb.GeneratedMessage {
     AccountEvent_Terms? terms,
     $core.String? instance,
   }) {
-    final result = create();
+    final result = AccountEvent_InitialEvent._();
     if (terms != null) result.terms = terms;
     if (instance != null) result.instance = instance;
     return result;
@@ -97,16 +100,16 @@ class AccountEvent_InitialEvent extends $pb.GeneratedMessage {
 
   factory AccountEvent_InitialEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountEvent_InitialEvent()..mergeFromBuffer(data, registry);
   factory AccountEvent_InitialEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountEvent_InitialEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountEvent.InitialEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: AccountEvent_InitialEvent.$_createMessage)
     ..aOM<AccountEvent_Terms>(1, _omitFieldNames ? '' : 'terms',
-        subBuilder: AccountEvent_Terms.create)
+        subBuilder: AccountEvent_Terms.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'instance')
     ..hasRequiredFields = false;
 
@@ -122,12 +125,18 @@ class AccountEvent_InitialEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountEvent_InitialEvent() / AccountEvent_InitialEvent.new instead')
   static AccountEvent_InitialEvent create() => AccountEvent_InitialEvent._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AccountEvent_InitialEvent._();
   @$core.override
-  AccountEvent_InitialEvent createEmptyInstance() => create();
+  AccountEvent_InitialEvent createEmptyInstance() =>
+      AccountEvent_InitialEvent._();
   @$core.pragma('dart2js:noInline')
   static AccountEvent_InitialEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountEvent_InitialEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountEvent_InitialEvent>(
+          AccountEvent_InitialEvent.$_createMessage);
   static AccountEvent_InitialEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -175,7 +184,7 @@ class AccountEvent extends $pb.GeneratedMessage {
     $core.String? leaveSite,
     ReorderSites? reorderSites,
   }) {
-    final result = create();
+    final result = AccountEvent._();
     if (version != null) result.version = version;
     if (initialEvent != null) result.initialEvent = initialEvent;
     if (terms != null) result.terms = terms;
@@ -193,10 +202,10 @@ class AccountEvent extends $pb.GeneratedMessage {
 
   factory AccountEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountEvent()..mergeFromBuffer(data, registry);
   factory AccountEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, AccountEvent_EventType>
       _AccountEvent_EventTypeByTag = {
@@ -212,13 +221,14 @@ class AccountEvent extends $pb.GeneratedMessage {
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: AccountEvent.$_createMessage)
     ..oo(0, [2, 3, 4, 5, 6, 7, 8, 9])
     ..aI(1, _omitFieldNames ? '' : 'version')
     ..aOM<AccountEvent_InitialEvent>(2, _omitFieldNames ? '' : 'initialEvent',
-        protoName: 'initialEvent', subBuilder: AccountEvent_InitialEvent.create)
+        protoName: 'initialEvent',
+        subBuilder: AccountEvent_InitialEvent.$_createMessage)
     ..aOM<AccountEvent_Terms>(3, _omitFieldNames ? '' : 'terms',
-        subBuilder: AccountEvent_Terms.create)
+        subBuilder: AccountEvent_Terms.$_createMessage)
     ..aOB(4, _omitFieldNames ? '' : 'allowEmailNotifications',
         protoName: 'allowEmailNotifications')
     ..aOS(5, _omitFieldNames ? '' : 'createSite', protoName: 'createSite')
@@ -226,7 +236,7 @@ class AccountEvent extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'joinSite', protoName: 'joinSite')
     ..aOS(8, _omitFieldNames ? '' : 'leaveSite', protoName: 'leaveSite')
     ..aOM<ReorderSites>(9, _omitFieldNames ? '' : 'reorderSites',
-        protoName: 'reorderSites', subBuilder: ReorderSites.create)
+        protoName: 'reorderSites', subBuilder: ReorderSites.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -240,12 +250,15 @@ class AccountEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountEvent() / AccountEvent.new instead')
   static AccountEvent create() => AccountEvent._();
+  static $pb.GeneratedMessage $_createMessage() => AccountEvent._();
   @$core.override
-  AccountEvent createEmptyInstance() => create();
+  AccountEvent createEmptyInstance() => AccountEvent._();
   @$core.pragma('dart2js:noInline')
-  static AccountEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountEvent>(create);
+  static AccountEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountEvent>(
+          AccountEvent.$_createMessage);
   static AccountEvent? _defaultInstance;
 
   @$pb.TagNumber(2)
@@ -360,7 +373,7 @@ class ReorderSites extends $pb.GeneratedMessage {
   factory ReorderSites({
     $core.Iterable<$core.String>? siteIds,
   }) {
-    final result = create();
+    final result = ReorderSites._();
     if (siteIds != null) result.siteIds.addAll(siteIds);
     return result;
   }
@@ -369,14 +382,14 @@ class ReorderSites extends $pb.GeneratedMessage {
 
   factory ReorderSites.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ReorderSites()..mergeFromBuffer(data, registry);
   factory ReorderSites.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ReorderSites()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ReorderSites',
-      createEmptyInstance: create)
+      createEmptyInstance: ReorderSites.$_createMessage)
     ..pPS(1, _omitFieldNames ? '' : 'siteIds', protoName: 'siteIds')
     ..hasRequiredFields = false;
 
@@ -391,12 +404,15 @@ class ReorderSites extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ReorderSites() / ReorderSites.new instead')
   static ReorderSites create() => ReorderSites._();
+  static $pb.GeneratedMessage $_createMessage() => ReorderSites._();
   @$core.override
-  ReorderSites createEmptyInstance() => create();
+  ReorderSites createEmptyInstance() => ReorderSites._();
   @$core.pragma('dart2js:noInline')
-  static ReorderSites getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ReorderSites>(create);
+  static ReorderSites getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReorderSites>(
+          ReorderSites.$_createMessage);
   static ReorderSites? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -410,7 +426,7 @@ class SubmitAccountEvent extends $pb.GeneratedMessage {
     $core.String? createSiteName,
     $core.String? createSiteUserName,
   }) {
-    final result = create();
+    final result = SubmitAccountEvent._();
     if (event != null) result.event = event;
     if (createSiteName != null) result.createSiteName = createSiteName;
     if (createSiteUserName != null)
@@ -422,16 +438,16 @@ class SubmitAccountEvent extends $pb.GeneratedMessage {
 
   factory SubmitAccountEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SubmitAccountEvent()..mergeFromBuffer(data, registry);
   factory SubmitAccountEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SubmitAccountEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SubmitAccountEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: SubmitAccountEvent.$_createMessage)
     ..aOM<AccountEvent>(1, _omitFieldNames ? '' : 'event',
-        subBuilder: AccountEvent.create)
+        subBuilder: AccountEvent.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'createSiteName',
         protoName: 'createSiteName')
     ..aOS(3, _omitFieldNames ? '' : 'createSiteUserName',
@@ -449,12 +465,15 @@ class SubmitAccountEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SubmitAccountEvent() / SubmitAccountEvent.new instead')
   static SubmitAccountEvent create() => SubmitAccountEvent._();
+  static $pb.GeneratedMessage $_createMessage() => SubmitAccountEvent._();
   @$core.override
-  SubmitAccountEvent createEmptyInstance() => create();
+  SubmitAccountEvent createEmptyInstance() => SubmitAccountEvent._();
   @$core.pragma('dart2js:noInline')
   static SubmitAccountEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SubmitAccountEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<SubmitAccountEvent>(
+          SubmitAccountEvent.$_createMessage);
   static SubmitAccountEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -495,7 +514,7 @@ class AccountEventRecord extends $pb.GeneratedMessage {
     $core.int? version,
     AccountEvent? accountEvent,
   }) {
-    final result = create();
+    final result = AccountEventRecord._();
     if (isoDate != null) result.isoDate = isoDate;
     if (version != null) result.version = version;
     if (accountEvent != null) result.accountEvent = accountEvent;
@@ -506,18 +525,18 @@ class AccountEventRecord extends $pb.GeneratedMessage {
 
   factory AccountEventRecord.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountEventRecord()..mergeFromBuffer(data, registry);
   factory AccountEventRecord.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountEventRecord()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountEventRecord',
-      createEmptyInstance: create)
+      createEmptyInstance: AccountEventRecord.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'isoDate', protoName: 'isoDate')
     ..aI(2, _omitFieldNames ? '' : 'version')
     ..aOM<AccountEvent>(3, _omitFieldNames ? '' : 'accountEvent',
-        protoName: 'accountEvent', subBuilder: AccountEvent.create)
+        protoName: 'accountEvent', subBuilder: AccountEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -531,12 +550,15 @@ class AccountEventRecord extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountEventRecord() / AccountEventRecord.new instead')
   static AccountEventRecord create() => AccountEventRecord._();
+  static $pb.GeneratedMessage $_createMessage() => AccountEventRecord._();
   @$core.override
-  AccountEventRecord createEmptyInstance() => create();
+  AccountEventRecord createEmptyInstance() => AccountEventRecord._();
   @$core.pragma('dart2js:noInline')
   static AccountEventRecord getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountEventRecord>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountEventRecord>(
+          AccountEventRecord.$_createMessage);
   static AccountEventRecord? _defaultInstance;
 
   @$pb.TagNumber(1)

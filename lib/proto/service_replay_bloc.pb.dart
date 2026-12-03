@@ -23,7 +23,7 @@ class ServiceAdmin extends $pb.GeneratedMessage {
   factory ServiceAdmin({
     $core.String? alias,
   }) {
-    final result = create();
+    final result = ServiceAdmin._();
     if (alias != null) result.alias = alias;
     return result;
   }
@@ -32,14 +32,14 @@ class ServiceAdmin extends $pb.GeneratedMessage {
 
   factory ServiceAdmin.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceAdmin()..mergeFromBuffer(data, registry);
   factory ServiceAdmin.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceAdmin()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceAdmin',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceAdmin.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'alias')
     ..hasRequiredFields = false;
 
@@ -54,12 +54,15 @@ class ServiceAdmin extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ServiceAdmin() / ServiceAdmin.new instead')
   static ServiceAdmin create() => ServiceAdmin._();
+  static $pb.GeneratedMessage $_createMessage() => ServiceAdmin._();
   @$core.override
-  ServiceAdmin createEmptyInstance() => create();
+  ServiceAdmin createEmptyInstance() => ServiceAdmin._();
   @$core.pragma('dart2js:noInline')
-  static ServiceAdmin getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ServiceAdmin>(create);
+  static ServiceAdmin getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ServiceAdmin>(
+          ServiceAdmin.$_createMessage);
   static ServiceAdmin? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -91,7 +94,7 @@ class ServiceReplayBlocState extends $pb.GeneratedMessage {
     $core.String? appName,
     $core.String? appId,
   }) {
-    final result = create();
+    final result = ServiceReplayBlocState._();
     if (minVersion != null) result.minVersion = minVersion;
     if (serviceUnavailable != null)
       result.serviceUnavailable = serviceUnavailable;
@@ -116,14 +119,14 @@ class ServiceReplayBlocState extends $pb.GeneratedMessage {
 
   factory ServiceReplayBlocState.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceReplayBlocState()..mergeFromBuffer(data, registry);
   factory ServiceReplayBlocState.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceReplayBlocState()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceReplayBlocState',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceReplayBlocState.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'minVersion', protoName: 'minVersion')
     ..aOB(2, _omitFieldNames ? '' : 'serviceUnavailable',
         protoName: 'serviceUnavailable')
@@ -143,20 +146,21 @@ class ServiceReplayBlocState extends $pb.GeneratedMessage {
         entryClassName: 'ServiceReplayBlocState.ServiceAdminsEntry',
         keyFieldType: $pb.PbFieldType.O3,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: ServiceAdmin.create,
+        valueCreator: ServiceAdmin.$_createMessage,
         valueDefaultOrMaker: ServiceAdmin.getDefault)
     ..aOM<$0.BloomFilter>(10, _omitFieldNames ? '' : 'filter',
-        subBuilder: $0.BloomFilter.create)
+        subBuilder: $0.BloomFilter.$_createMessage)
     ..aOS(11, _omitFieldNames ? '' : 'instance')
     ..aOM<$0.BloomFilter>(12, _omitFieldNames ? '' : 'betaUsersFilter',
-        protoName: 'betaUsersFilter', subBuilder: $0.BloomFilter.create)
+        protoName: 'betaUsersFilter',
+        subBuilder: $0.BloomFilter.$_createMessage)
     ..m<$core.int, ServiceAdmin>(
         13, _omitFieldNames ? '' : 'removedServiceAdmins',
         protoName: 'removedServiceAdmins',
         entryClassName: 'ServiceReplayBlocState.RemovedServiceAdminsEntry',
         keyFieldType: $pb.PbFieldType.O3,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: ServiceAdmin.create,
+        valueCreator: ServiceAdmin.$_createMessage,
         valueDefaultOrMaker: ServiceAdmin.getDefault)
     ..aOS(14, _omitFieldNames ? '' : 'appName', protoName: 'appName')
     ..aOS(15, _omitFieldNames ? '' : 'appId', protoName: 'appId')
@@ -174,12 +178,16 @@ class ServiceReplayBlocState extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceReplayBlocState() / ServiceReplayBlocState.new instead')
   static ServiceReplayBlocState create() => ServiceReplayBlocState._();
+  static $pb.GeneratedMessage $_createMessage() => ServiceReplayBlocState._();
   @$core.override
-  ServiceReplayBlocState createEmptyInstance() => create();
+  ServiceReplayBlocState createEmptyInstance() => ServiceReplayBlocState._();
   @$core.pragma('dart2js:noInline')
   static ServiceReplayBlocState getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ServiceReplayBlocState>(create);
+      $pb.GeneratedMessage.$_defaultFor<ServiceReplayBlocState>(
+          ServiceReplayBlocState.$_createMessage);
   static ServiceReplayBlocState? _defaultInstance;
 
   @$pb.TagNumber(1)

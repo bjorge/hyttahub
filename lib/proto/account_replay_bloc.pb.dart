@@ -26,7 +26,7 @@ class AccountReplayBlocState extends $pb.GeneratedMessage {
     $core.Iterable<$core.MapEntry<$core.int, $core.String>>? events,
     $core.Iterable<$core.String>? sitesIds,
   }) {
-    final result = create();
+    final result = AccountReplayBlocState._();
     if (state != null) result.state = state;
     if (termsVersion != null) result.termsVersion = termsVersion;
     if (privacyVersion != null) result.privacyVersion = privacyVersion;
@@ -39,14 +39,14 @@ class AccountReplayBlocState extends $pb.GeneratedMessage {
 
   factory AccountReplayBlocState.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountReplayBlocState()..mergeFromBuffer(data, registry);
   factory AccountReplayBlocState.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountReplayBlocState()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountReplayBlocState',
-      createEmptyInstance: create)
+      createEmptyInstance: AccountReplayBlocState.$_createMessage)
     ..aE<$0.CommonReplayStateEnum>(1, _omitFieldNames ? '' : 'state',
         enumValues: $0.CommonReplayStateEnum.values)
     ..aI(2, _omitFieldNames ? '' : 'termsVersion', protoName: 'termsVersion')
@@ -71,12 +71,16 @@ class AccountReplayBlocState extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountReplayBlocState() / AccountReplayBlocState.new instead')
   static AccountReplayBlocState create() => AccountReplayBlocState._();
+  static $pb.GeneratedMessage $_createMessage() => AccountReplayBlocState._();
   @$core.override
-  AccountReplayBlocState createEmptyInstance() => create();
+  AccountReplayBlocState createEmptyInstance() => AccountReplayBlocState._();
   @$core.pragma('dart2js:noInline')
   static AccountReplayBlocState getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountReplayBlocState>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountReplayBlocState>(
+          AccountReplayBlocState.$_createMessage);
   static AccountReplayBlocState? _defaultInstance;
 
   @$pb.TagNumber(1)

@@ -24,7 +24,7 @@ class SiteNameReplayBlocState extends $pb.GeneratedMessage {
     $core.String? name,
     $core.Iterable<$core.MapEntry<$core.int, $core.String>>? events,
   }) {
-    final result = create();
+    final result = SiteNameReplayBlocState._();
     if (state != null) result.state = state;
     if (name != null) result.name = name;
     if (events != null) result.events.addEntries(events);
@@ -35,14 +35,14 @@ class SiteNameReplayBlocState extends $pb.GeneratedMessage {
 
   factory SiteNameReplayBlocState.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteNameReplayBlocState()..mergeFromBuffer(data, registry);
   factory SiteNameReplayBlocState.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteNameReplayBlocState()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteNameReplayBlocState',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteNameReplayBlocState.$_createMessage)
     ..aE<$0.CommonReplayStateEnum>(1, _omitFieldNames ? '' : 'state',
         enumValues: $0.CommonReplayStateEnum.values)
     ..aOS(2, _omitFieldNames ? '' : 'name')
@@ -64,12 +64,16 @@ class SiteNameReplayBlocState extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SiteNameReplayBlocState() / SiteNameReplayBlocState.new instead')
   static SiteNameReplayBlocState create() => SiteNameReplayBlocState._();
+  static $pb.GeneratedMessage $_createMessage() => SiteNameReplayBlocState._();
   @$core.override
-  SiteNameReplayBlocState createEmptyInstance() => create();
+  SiteNameReplayBlocState createEmptyInstance() => SiteNameReplayBlocState._();
   @$core.pragma('dart2js:noInline')
   static SiteNameReplayBlocState getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteNameReplayBlocState>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteNameReplayBlocState>(
+          SiteNameReplayBlocState.$_createMessage);
   static SiteNameReplayBlocState? _defaultInstance;
 
   @$pb.TagNumber(1)

@@ -34,7 +34,7 @@ class AppReplayBlocState extends $pb.GeneratedMessage {
     $core.int? xPlayerId,
     $core.int? oPlayerId,
   }) {
-    final result = create();
+    final result = AppReplayBlocState._();
     if (events != null) result.events.addEntries(events);
     if (state != null) result.state = state;
     if (board != null) result.board.addAll(board);
@@ -54,16 +54,16 @@ class AppReplayBlocState extends $pb.GeneratedMessage {
 
   factory AppReplayBlocState.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppReplayBlocState()..mergeFromBuffer(data, registry);
   factory AppReplayBlocState.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppReplayBlocState()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AppReplayBlocState',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.tictactoe'),
-      createEmptyInstance: create)
+      createEmptyInstance: AppReplayBlocState.$_createMessage)
     ..m<$core.int, $core.String>(1, _omitFieldNames ? '' : 'events',
         entryClassName: 'AppReplayBlocState.EventsEntry',
         keyFieldType: $pb.PbFieldType.O3,
@@ -98,12 +98,15 @@ class AppReplayBlocState extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AppReplayBlocState() / AppReplayBlocState.new instead')
   static AppReplayBlocState create() => AppReplayBlocState._();
+  static $pb.GeneratedMessage $_createMessage() => AppReplayBlocState._();
   @$core.override
-  AppReplayBlocState createEmptyInstance() => create();
+  AppReplayBlocState createEmptyInstance() => AppReplayBlocState._();
   @$core.pragma('dart2js:noInline')
   static AppReplayBlocState getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AppReplayBlocState>(create);
+      $pb.GeneratedMessage.$_defaultFor<AppReplayBlocState>(
+          AppReplayBlocState.$_createMessage);
   static AppReplayBlocState? _defaultInstance;
 
   @$pb.TagNumber(1)

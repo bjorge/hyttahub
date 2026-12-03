@@ -23,7 +23,7 @@ class SiteReplayBlocState_Member extends $pb.GeneratedMessage {
     $core.String? name,
     $core.bool? admin,
   }) {
-    final result = create();
+    final result = SiteReplayBlocState_Member._();
     if (name != null) result.name = name;
     if (admin != null) result.admin = admin;
     return result;
@@ -33,14 +33,14 @@ class SiteReplayBlocState_Member extends $pb.GeneratedMessage {
 
   factory SiteReplayBlocState_Member.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteReplayBlocState_Member()..mergeFromBuffer(data, registry);
   factory SiteReplayBlocState_Member.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteReplayBlocState_Member()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteReplayBlocState.Member',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteReplayBlocState_Member.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aOB(2, _omitFieldNames ? '' : 'admin')
     ..hasRequiredFields = false;
@@ -58,12 +58,18 @@ class SiteReplayBlocState_Member extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SiteReplayBlocState_Member() / SiteReplayBlocState_Member.new instead')
   static SiteReplayBlocState_Member create() => SiteReplayBlocState_Member._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SiteReplayBlocState_Member._();
   @$core.override
-  SiteReplayBlocState_Member createEmptyInstance() => create();
+  SiteReplayBlocState_Member createEmptyInstance() =>
+      SiteReplayBlocState_Member._();
   @$core.pragma('dart2js:noInline')
   static SiteReplayBlocState_Member getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteReplayBlocState_Member>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteReplayBlocState_Member>(
+          SiteReplayBlocState_Member.$_createMessage);
   static SiteReplayBlocState_Member? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -95,7 +101,7 @@ class SiteReplayBlocState extends $pb.GeneratedMessage {
     $core.Iterable<$core.MapEntry<$core.int, SiteReplayBlocState_Member>>?
         removedMembers,
   }) {
-    final result = create();
+    final result = SiteReplayBlocState._();
     if (state != null) result.state = state;
     if (events != null) result.events.addEntries(events);
     if (name != null) result.name = name;
@@ -109,14 +115,14 @@ class SiteReplayBlocState extends $pb.GeneratedMessage {
 
   factory SiteReplayBlocState.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteReplayBlocState()..mergeFromBuffer(data, registry);
   factory SiteReplayBlocState.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteReplayBlocState()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteReplayBlocState',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteReplayBlocState.$_createMessage)
     ..aE<$0.CommonReplayStateEnum>(1, _omitFieldNames ? '' : 'state',
         enumValues: $0.CommonReplayStateEnum.values)
     ..m<$core.int, $core.String>(2, _omitFieldNames ? '' : 'events',
@@ -129,7 +135,7 @@ class SiteReplayBlocState extends $pb.GeneratedMessage {
         entryClassName: 'SiteReplayBlocState.MembersEntry',
         keyFieldType: $pb.PbFieldType.O3,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: SiteReplayBlocState_Member.create,
+        valueCreator: SiteReplayBlocState_Member.$_createMessage,
         valueDefaultOrMaker: SiteReplayBlocState_Member.getDefault)
     ..m<$core.int, SiteReplayBlocState_Member>(
         5, _omitFieldNames ? '' : 'removedMembers',
@@ -137,7 +143,7 @@ class SiteReplayBlocState extends $pb.GeneratedMessage {
         entryClassName: 'SiteReplayBlocState.RemovedMembersEntry',
         keyFieldType: $pb.PbFieldType.O3,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: SiteReplayBlocState_Member.create,
+        valueCreator: SiteReplayBlocState_Member.$_createMessage,
         valueDefaultOrMaker: SiteReplayBlocState_Member.getDefault)
     ..hasRequiredFields = false;
 
@@ -152,12 +158,16 @@ class SiteReplayBlocState extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use SiteReplayBlocState() / SiteReplayBlocState.new instead')
   static SiteReplayBlocState create() => SiteReplayBlocState._();
+  static $pb.GeneratedMessage $_createMessage() => SiteReplayBlocState._();
   @$core.override
-  SiteReplayBlocState createEmptyInstance() => create();
+  SiteReplayBlocState createEmptyInstance() => SiteReplayBlocState._();
   @$core.pragma('dart2js:noInline')
   static SiteReplayBlocState getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteReplayBlocState>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteReplayBlocState>(
+          SiteReplayBlocState.$_createMessage);
   static SiteReplayBlocState? _defaultInstance;
 
   @$pb.TagNumber(1)

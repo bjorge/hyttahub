@@ -30,7 +30,7 @@ class HyttaHubImplementation extends $pb.GeneratedMessage {
     $core.String? implementationId,
     $core.bool? useIsolates,
   }) {
-    final result = create();
+    final result = HyttaHubImplementation._();
     if (storage != null) result.storage = storage;
     if (appBuildNumber != null) result.appBuildNumber = appBuildNumber;
     if (appId != null) result.appId = appId;
@@ -46,14 +46,14 @@ class HyttaHubImplementation extends $pb.GeneratedMessage {
 
   factory HyttaHubImplementation.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      HyttaHubImplementation()..mergeFromBuffer(data, registry);
   factory HyttaHubImplementation.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      HyttaHubImplementation()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'HyttaHubImplementation',
-      createEmptyInstance: create)
+      createEmptyInstance: HyttaHubImplementation.$_createMessage)
     ..aE<StorageEnum>(1, _omitFieldNames ? '' : 'storage',
         enumValues: StorageEnum.values)
     ..aI(2, _omitFieldNames ? '' : 'appBuildNumber',
@@ -78,12 +78,16 @@ class HyttaHubImplementation extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use HyttaHubImplementation() / HyttaHubImplementation.new instead')
   static HyttaHubImplementation create() => HyttaHubImplementation._();
+  static $pb.GeneratedMessage $_createMessage() => HyttaHubImplementation._();
   @$core.override
-  HyttaHubImplementation createEmptyInstance() => create();
+  HyttaHubImplementation createEmptyInstance() => HyttaHubImplementation._();
   @$core.pragma('dart2js:noInline')
   static HyttaHubImplementation getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<HyttaHubImplementation>(create);
+      $pb.GeneratedMessage.$_defaultFor<HyttaHubImplementation>(
+          HyttaHubImplementation.$_createMessage);
   static HyttaHubImplementation? _defaultInstance;
 
   @$pb.TagNumber(1)

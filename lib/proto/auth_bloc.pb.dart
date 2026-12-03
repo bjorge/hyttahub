@@ -28,7 +28,7 @@ class AuthBlocState extends $pb.GeneratedMessage {
     $core.bool? isServiceAdmin,
     $core.String? uid,
   }) {
-    final result = create();
+    final result = AuthBlocState._();
     if (authState != null) result.authState = authState;
     if (email != null) result.email = email;
     if (errorMessage != null) result.errorMessage = errorMessage;
@@ -41,14 +41,14 @@ class AuthBlocState extends $pb.GeneratedMessage {
 
   factory AuthBlocState.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AuthBlocState()..mergeFromBuffer(data, registry);
   factory AuthBlocState.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AuthBlocState()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AuthBlocState',
-      createEmptyInstance: create)
+      createEmptyInstance: AuthBlocState.$_createMessage)
     ..aE<AuthState>(1, _omitFieldNames ? '' : 'authState',
         protoName: 'authState', enumValues: AuthState.values)
     ..aOS(2, _omitFieldNames ? '' : 'email')
@@ -69,12 +69,15 @@ class AuthBlocState extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AuthBlocState() / AuthBlocState.new instead')
   static AuthBlocState create() => AuthBlocState._();
+  static $pb.GeneratedMessage $_createMessage() => AuthBlocState._();
   @$core.override
-  AuthBlocState createEmptyInstance() => create();
+  AuthBlocState createEmptyInstance() => AuthBlocState._();
   @$core.pragma('dart2js:noInline')
-  static AuthBlocState getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AuthBlocState>(create);
+  static AuthBlocState getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AuthBlocState>(
+          AuthBlocState.$_createMessage);
   static AuthBlocState? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -124,20 +127,20 @@ class AuthBlocState extends $pb.GeneratedMessage {
 }
 
 class AuthBlocEvent_AppStartup extends $pb.GeneratedMessage {
-  factory AuthBlocEvent_AppStartup() => create();
+  factory AuthBlocEvent_AppStartup() => AuthBlocEvent_AppStartup._();
 
   AuthBlocEvent_AppStartup._();
 
   factory AuthBlocEvent_AppStartup.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AuthBlocEvent_AppStartup()..mergeFromBuffer(data, registry);
   factory AuthBlocEvent_AppStartup.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AuthBlocEvent_AppStartup()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AuthBlocEvent.AppStartup',
-      createEmptyInstance: create)
+      createEmptyInstance: AuthBlocEvent_AppStartup.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -152,12 +155,17 @@ class AuthBlocEvent_AppStartup extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AuthBlocEvent_AppStartup() / AuthBlocEvent_AppStartup.new instead')
   static AuthBlocEvent_AppStartup create() => AuthBlocEvent_AppStartup._();
+  static $pb.GeneratedMessage $_createMessage() => AuthBlocEvent_AppStartup._();
   @$core.override
-  AuthBlocEvent_AppStartup createEmptyInstance() => create();
+  AuthBlocEvent_AppStartup createEmptyInstance() =>
+      AuthBlocEvent_AppStartup._();
   @$core.pragma('dart2js:noInline')
   static AuthBlocEvent_AppStartup getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_AppStartup>(create);
+      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_AppStartup>(
+          AuthBlocEvent_AppStartup.$_createMessage);
   static AuthBlocEvent_AppStartup? _defaultInstance;
 }
 
@@ -168,7 +176,7 @@ class AuthBlocEvent_EmailLogin extends $pb.GeneratedMessage {
     $core.String? language,
     $core.bool? serviceAdmin,
   }) {
-    final result = create();
+    final result = AuthBlocEvent_EmailLogin._();
     if (email != null) result.email = email;
     if (password != null) result.password = password;
     if (language != null) result.language = language;
@@ -180,14 +188,14 @@ class AuthBlocEvent_EmailLogin extends $pb.GeneratedMessage {
 
   factory AuthBlocEvent_EmailLogin.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AuthBlocEvent_EmailLogin()..mergeFromBuffer(data, registry);
   factory AuthBlocEvent_EmailLogin.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AuthBlocEvent_EmailLogin()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AuthBlocEvent.EmailLogin',
-      createEmptyInstance: create)
+      createEmptyInstance: AuthBlocEvent_EmailLogin.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'email')
     ..aOS(2, _omitFieldNames ? '' : 'password')
     ..aOS(3, _omitFieldNames ? '' : 'language')
@@ -206,12 +214,17 @@ class AuthBlocEvent_EmailLogin extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AuthBlocEvent_EmailLogin() / AuthBlocEvent_EmailLogin.new instead')
   static AuthBlocEvent_EmailLogin create() => AuthBlocEvent_EmailLogin._();
+  static $pb.GeneratedMessage $_createMessage() => AuthBlocEvent_EmailLogin._();
   @$core.override
-  AuthBlocEvent_EmailLogin createEmptyInstance() => create();
+  AuthBlocEvent_EmailLogin createEmptyInstance() =>
+      AuthBlocEvent_EmailLogin._();
   @$core.pragma('dart2js:noInline')
   static AuthBlocEvent_EmailLogin getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_EmailLogin>(create);
+      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_EmailLogin>(
+          AuthBlocEvent_EmailLogin.$_createMessage);
   static AuthBlocEvent_EmailLogin? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -260,7 +273,7 @@ class AuthBlocEvent_EmailSignup extends $pb.GeneratedMessage {
     $core.String? language,
     $core.bool? serviceAdmin,
   }) {
-    final result = create();
+    final result = AuthBlocEvent_EmailSignup._();
     if (email != null) result.email = email;
     if (password != null) result.password = password;
     if (termsVersion != null) result.termsVersion = termsVersion;
@@ -274,14 +287,14 @@ class AuthBlocEvent_EmailSignup extends $pb.GeneratedMessage {
 
   factory AuthBlocEvent_EmailSignup.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AuthBlocEvent_EmailSignup()..mergeFromBuffer(data, registry);
   factory AuthBlocEvent_EmailSignup.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AuthBlocEvent_EmailSignup()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AuthBlocEvent.EmailSignup',
-      createEmptyInstance: create)
+      createEmptyInstance: AuthBlocEvent_EmailSignup.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'email')
     ..aOS(2, _omitFieldNames ? '' : 'password')
     ..aI(4, _omitFieldNames ? '' : 'termsVersion', protoName: 'termsVersion')
@@ -303,12 +316,18 @@ class AuthBlocEvent_EmailSignup extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AuthBlocEvent_EmailSignup() / AuthBlocEvent_EmailSignup.new instead')
   static AuthBlocEvent_EmailSignup create() => AuthBlocEvent_EmailSignup._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AuthBlocEvent_EmailSignup._();
   @$core.override
-  AuthBlocEvent_EmailSignup createEmptyInstance() => create();
+  AuthBlocEvent_EmailSignup createEmptyInstance() =>
+      AuthBlocEvent_EmailSignup._();
   @$core.pragma('dart2js:noInline')
   static AuthBlocEvent_EmailSignup getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_EmailSignup>(create);
+      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_EmailSignup>(
+          AuthBlocEvent_EmailSignup.$_createMessage);
   static AuthBlocEvent_EmailSignup? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -373,7 +392,7 @@ class AuthBlocEvent_EmailForgotPassword extends $pb.GeneratedMessage {
     $core.String? email,
     $core.String? language,
   }) {
-    final result = create();
+    final result = AuthBlocEvent_EmailForgotPassword._();
     if (email != null) result.email = email;
     if (language != null) result.language = language;
     return result;
@@ -384,14 +403,14 @@ class AuthBlocEvent_EmailForgotPassword extends $pb.GeneratedMessage {
   factory AuthBlocEvent_EmailForgotPassword.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AuthBlocEvent_EmailForgotPassword()..mergeFromBuffer(data, registry);
   factory AuthBlocEvent_EmailForgotPassword.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AuthBlocEvent_EmailForgotPassword()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AuthBlocEvent.EmailForgotPassword',
-      createEmptyInstance: create)
+      createEmptyInstance: AuthBlocEvent_EmailForgotPassword.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'email')
     ..aOS(2, _omitFieldNames ? '' : 'language')
     ..hasRequiredFields = false;
@@ -409,14 +428,19 @@ class AuthBlocEvent_EmailForgotPassword extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AuthBlocEvent_EmailForgotPassword() / AuthBlocEvent_EmailForgotPassword.new instead')
   static AuthBlocEvent_EmailForgotPassword create() =>
       AuthBlocEvent_EmailForgotPassword._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AuthBlocEvent_EmailForgotPassword._();
   @$core.override
-  AuthBlocEvent_EmailForgotPassword createEmptyInstance() => create();
+  AuthBlocEvent_EmailForgotPassword createEmptyInstance() =>
+      AuthBlocEvent_EmailForgotPassword._();
   @$core.pragma('dart2js:noInline')
   static AuthBlocEvent_EmailForgotPassword getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_EmailForgotPassword>(
-          create);
+          AuthBlocEvent_EmailForgotPassword.$_createMessage);
   static AuthBlocEvent_EmailForgotPassword? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -439,20 +463,20 @@ class AuthBlocEvent_EmailForgotPassword extends $pb.GeneratedMessage {
 }
 
 class AuthBlocEvent_Logout extends $pb.GeneratedMessage {
-  factory AuthBlocEvent_Logout() => create();
+  factory AuthBlocEvent_Logout() => AuthBlocEvent_Logout._();
 
   AuthBlocEvent_Logout._();
 
   factory AuthBlocEvent_Logout.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AuthBlocEvent_Logout()..mergeFromBuffer(data, registry);
   factory AuthBlocEvent_Logout.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AuthBlocEvent_Logout()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AuthBlocEvent.Logout',
-      createEmptyInstance: create)
+      createEmptyInstance: AuthBlocEvent_Logout.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -466,30 +490,34 @@ class AuthBlocEvent_Logout extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AuthBlocEvent_Logout() / AuthBlocEvent_Logout.new instead')
   static AuthBlocEvent_Logout create() => AuthBlocEvent_Logout._();
+  static $pb.GeneratedMessage $_createMessage() => AuthBlocEvent_Logout._();
   @$core.override
-  AuthBlocEvent_Logout createEmptyInstance() => create();
+  AuthBlocEvent_Logout createEmptyInstance() => AuthBlocEvent_Logout._();
   @$core.pragma('dart2js:noInline')
   static AuthBlocEvent_Logout getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_Logout>(create);
+      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_Logout>(
+          AuthBlocEvent_Logout.$_createMessage);
   static AuthBlocEvent_Logout? _defaultInstance;
 }
 
 class AuthBlocEvent_RemoveAccount extends $pb.GeneratedMessage {
-  factory AuthBlocEvent_RemoveAccount() => create();
+  factory AuthBlocEvent_RemoveAccount() => AuthBlocEvent_RemoveAccount._();
 
   AuthBlocEvent_RemoveAccount._();
 
   factory AuthBlocEvent_RemoveAccount.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AuthBlocEvent_RemoveAccount()..mergeFromBuffer(data, registry);
   factory AuthBlocEvent_RemoveAccount.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AuthBlocEvent_RemoveAccount()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AuthBlocEvent.RemoveAccount',
-      createEmptyInstance: create)
+      createEmptyInstance: AuthBlocEvent_RemoveAccount.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -505,13 +533,19 @@ class AuthBlocEvent_RemoveAccount extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AuthBlocEvent_RemoveAccount() / AuthBlocEvent_RemoveAccount.new instead')
   static AuthBlocEvent_RemoveAccount create() =>
       AuthBlocEvent_RemoveAccount._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AuthBlocEvent_RemoveAccount._();
   @$core.override
-  AuthBlocEvent_RemoveAccount createEmptyInstance() => create();
+  AuthBlocEvent_RemoveAccount createEmptyInstance() =>
+      AuthBlocEvent_RemoveAccount._();
   @$core.pragma('dart2js:noInline')
   static AuthBlocEvent_RemoveAccount getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_RemoveAccount>(create);
+      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_RemoveAccount>(
+          AuthBlocEvent_RemoveAccount.$_createMessage);
   static AuthBlocEvent_RemoveAccount? _defaultInstance;
 }
 
@@ -534,7 +568,7 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
     AuthBlocEvent_AppStartup? startup,
     AuthBlocEvent_RemoveAccount? removeAccount,
   }) {
-    final result = create();
+    final result = AuthBlocEvent._();
     if (emailLogin != null) result.emailLogin = emailLogin;
     if (emailSignup != null) result.emailSignup = emailSignup;
     if (emailForgotPassword != null)
@@ -549,10 +583,10 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
 
   factory AuthBlocEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AuthBlocEvent()..mergeFromBuffer(data, registry);
   factory AuthBlocEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AuthBlocEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, AuthBlocEvent_EventType>
       _AuthBlocEvent_EventTypeByTag = {
@@ -566,24 +600,26 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AuthBlocEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: AuthBlocEvent.$_createMessage)
     ..oo(0, [1, 2, 3, 4, 5, 6])
     ..aOM<AuthBlocEvent_EmailLogin>(1, _omitFieldNames ? '' : 'emailLogin',
-        protoName: 'emailLogin', subBuilder: AuthBlocEvent_EmailLogin.create)
+        protoName: 'emailLogin',
+        subBuilder: AuthBlocEvent_EmailLogin.$_createMessage)
     ..aOM<AuthBlocEvent_EmailSignup>(2, _omitFieldNames ? '' : 'emailSignup',
-        protoName: 'emailSignup', subBuilder: AuthBlocEvent_EmailSignup.create)
+        protoName: 'emailSignup',
+        subBuilder: AuthBlocEvent_EmailSignup.$_createMessage)
     ..aOM<AuthBlocEvent_EmailForgotPassword>(
         3, _omitFieldNames ? '' : 'emailForgotPassword',
         protoName: 'emailForgotPassword',
-        subBuilder: AuthBlocEvent_EmailForgotPassword.create)
+        subBuilder: AuthBlocEvent_EmailForgotPassword.$_createMessage)
     ..aOM<AuthBlocEvent_Logout>(4, _omitFieldNames ? '' : 'logout',
-        subBuilder: AuthBlocEvent_Logout.create)
+        subBuilder: AuthBlocEvent_Logout.$_createMessage)
     ..aOM<AuthBlocEvent_AppStartup>(5, _omitFieldNames ? '' : 'startup',
-        subBuilder: AuthBlocEvent_AppStartup.create)
+        subBuilder: AuthBlocEvent_AppStartup.$_createMessage)
     ..aOM<AuthBlocEvent_RemoveAccount>(
         6, _omitFieldNames ? '' : 'removeAccount',
         protoName: 'removeAccount',
-        subBuilder: AuthBlocEvent_RemoveAccount.create)
+        subBuilder: AuthBlocEvent_RemoveAccount.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -597,12 +633,15 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AuthBlocEvent() / AuthBlocEvent.new instead')
   static AuthBlocEvent create() => AuthBlocEvent._();
+  static $pb.GeneratedMessage $_createMessage() => AuthBlocEvent._();
   @$core.override
-  AuthBlocEvent createEmptyInstance() => create();
+  AuthBlocEvent createEmptyInstance() => AuthBlocEvent._();
   @$core.pragma('dart2js:noInline')
-  static AuthBlocEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent>(create);
+  static AuthBlocEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent>(
+          AuthBlocEvent.$_createMessage);
   static AuthBlocEvent? _defaultInstance;
 
   @$pb.TagNumber(1)

@@ -27,7 +27,7 @@ class AppReplayBlocState_Photo extends $pb.GeneratedMessage {
     $core.int? version,
     $core.int? size,
   }) {
-    final result = create();
+    final result = AppReplayBlocState_Photo._();
     if (name != null) result.name = name;
     if (version != null) result.version = version;
     if (size != null) result.size = size;
@@ -38,16 +38,16 @@ class AppReplayBlocState_Photo extends $pb.GeneratedMessage {
 
   factory AppReplayBlocState_Photo.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppReplayBlocState_Photo()..mergeFromBuffer(data, registry);
   factory AppReplayBlocState_Photo.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppReplayBlocState_Photo()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AppReplayBlocState.Photo',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.template'),
-      createEmptyInstance: create)
+      createEmptyInstance: AppReplayBlocState_Photo.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aI(2, _omitFieldNames ? '' : 'version')
     ..aI(3, _omitFieldNames ? '' : 'size')
@@ -65,12 +65,17 @@ class AppReplayBlocState_Photo extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AppReplayBlocState_Photo() / AppReplayBlocState_Photo.new instead')
   static AppReplayBlocState_Photo create() => AppReplayBlocState_Photo._();
+  static $pb.GeneratedMessage $_createMessage() => AppReplayBlocState_Photo._();
   @$core.override
-  AppReplayBlocState_Photo createEmptyInstance() => create();
+  AppReplayBlocState_Photo createEmptyInstance() =>
+      AppReplayBlocState_Photo._();
   @$core.pragma('dart2js:noInline')
   static AppReplayBlocState_Photo getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AppReplayBlocState_Photo>(create);
+      $pb.GeneratedMessage.$_defaultFor<AppReplayBlocState_Photo>(
+          AppReplayBlocState_Photo.$_createMessage);
   static AppReplayBlocState_Photo? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -112,7 +117,7 @@ class AppReplayBlocState extends $pb.GeneratedMessage {
     $core.Iterable<$0.AppEvent_ReorderableItem>? listItems,
     AppReplayBlocState_Photo? photo,
   }) {
-    final result = create();
+    final result = AppReplayBlocState._();
     if (events != null) result.events.addEntries(events);
     if (state != null) result.state = state;
     if (textValue != null) result.textValue = textValue;
@@ -128,16 +133,16 @@ class AppReplayBlocState extends $pb.GeneratedMessage {
 
   factory AppReplayBlocState.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppReplayBlocState()..mergeFromBuffer(data, registry);
   factory AppReplayBlocState.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppReplayBlocState()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AppReplayBlocState',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'hyttahub.example.template'),
-      createEmptyInstance: create)
+      createEmptyInstance: AppReplayBlocState.$_createMessage)
     ..m<$core.int, $core.String>(1, _omitFieldNames ? '' : 'events',
         entryClassName: 'AppReplayBlocState.EventsEntry',
         keyFieldType: $pb.PbFieldType.O3,
@@ -150,9 +155,10 @@ class AppReplayBlocState extends $pb.GeneratedMessage {
     ..aOB(5, _omitFieldNames ? '' : 'checkboxValue', protoName: 'checkboxValue')
     ..aOS(6, _omitFieldNames ? '' : 'dropdownValue', protoName: 'dropdownValue')
     ..pPM<$0.AppEvent_ReorderableItem>(7, _omitFieldNames ? '' : 'listItems',
-        protoName: 'listItems', subBuilder: $0.AppEvent_ReorderableItem.create)
+        protoName: 'listItems',
+        subBuilder: $0.AppEvent_ReorderableItem.$_createMessage)
     ..aOM<AppReplayBlocState_Photo>(8, _omitFieldNames ? '' : 'photo',
-        subBuilder: AppReplayBlocState_Photo.create)
+        subBuilder: AppReplayBlocState_Photo.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -166,12 +172,15 @@ class AppReplayBlocState extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AppReplayBlocState() / AppReplayBlocState.new instead')
   static AppReplayBlocState create() => AppReplayBlocState._();
+  static $pb.GeneratedMessage $_createMessage() => AppReplayBlocState._();
   @$core.override
-  AppReplayBlocState createEmptyInstance() => create();
+  AppReplayBlocState createEmptyInstance() => AppReplayBlocState._();
   @$core.pragma('dart2js:noInline')
   static AppReplayBlocState getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AppReplayBlocState>(create);
+      $pb.GeneratedMessage.$_defaultFor<AppReplayBlocState>(
+          AppReplayBlocState.$_createMessage);
   static AppReplayBlocState? _defaultInstance;
 
   @$pb.TagNumber(1)

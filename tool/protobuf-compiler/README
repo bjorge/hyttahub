@@ -6,13 +6,13 @@ uname -m
 # install docker or podman
 
 # Example podman in chromeos flex virtual machine:
-sudo podman build -t localhost/protobuf-compiler-image --build-arg ARCH=x64 -f Podmanfile
+podman build -t localhost/protobuf-compiler-image --build-arg ARCH=x64 -f Podmanfile
 
 # Example docker on mac m1:
 docker build -t protobuf-compiler-image --build-arg ARCH=arm64 -f Podmanfile .
 
 # Example running the podman:
-sudo podman run --rm -it \
+podman run --rm -it \
   --name protobuf-compiler-container \
   -v "$(pwd)/../../lib/models:/workspace/proto_input:ro" \
   -v "$(pwd)/../../lib/proto:/workspace/flutter_output" \

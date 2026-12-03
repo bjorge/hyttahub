@@ -25,7 +25,7 @@ class SiteEvent_NewSite extends $pb.GeneratedMessage {
     $core.String? memberName,
     $core.String? instance,
   }) {
-    final result = create();
+    final result = SiteEvent_NewSite._();
     if (siteName != null) result.siteName = siteName;
     if (memberName != null) result.memberName = memberName;
     if (instance != null) result.instance = instance;
@@ -36,14 +36,14 @@ class SiteEvent_NewSite extends $pb.GeneratedMessage {
 
   factory SiteEvent_NewSite.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent_NewSite()..mergeFromBuffer(data, registry);
   factory SiteEvent_NewSite.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent_NewSite()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent.NewSite',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent_NewSite.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'siteName', protoName: 'siteName')
     ..aOS(2, _omitFieldNames ? '' : 'memberName', protoName: 'memberName')
     ..aOS(3, _omitFieldNames ? '' : 'instance')
@@ -60,12 +60,15 @@ class SiteEvent_NewSite extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SiteEvent_NewSite() / SiteEvent_NewSite.new instead')
   static SiteEvent_NewSite create() => SiteEvent_NewSite._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent_NewSite._();
   @$core.override
-  SiteEvent_NewSite createEmptyInstance() => create();
+  SiteEvent_NewSite createEmptyInstance() => SiteEvent_NewSite._();
   @$core.pragma('dart2js:noInline')
-  static SiteEvent_NewSite getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEvent_NewSite>(create);
+  static SiteEvent_NewSite getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SiteEvent_NewSite>(
+          SiteEvent_NewSite.$_createMessage);
   static SiteEvent_NewSite? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -101,7 +104,7 @@ class SiteEvent_AddMember extends $pb.GeneratedMessage {
     $core.String? memberName,
     $core.bool? admin,
   }) {
-    final result = create();
+    final result = SiteEvent_AddMember._();
     if (memberName != null) result.memberName = memberName;
     if (admin != null) result.admin = admin;
     return result;
@@ -111,14 +114,14 @@ class SiteEvent_AddMember extends $pb.GeneratedMessage {
 
   factory SiteEvent_AddMember.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent_AddMember()..mergeFromBuffer(data, registry);
   factory SiteEvent_AddMember.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent_AddMember()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent.AddMember',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent_AddMember.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'memberName', protoName: 'memberName')
     ..aOB(2, _omitFieldNames ? '' : 'admin')
     ..hasRequiredFields = false;
@@ -134,12 +137,16 @@ class SiteEvent_AddMember extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use SiteEvent_AddMember() / SiteEvent_AddMember.new instead')
   static SiteEvent_AddMember create() => SiteEvent_AddMember._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent_AddMember._();
   @$core.override
-  SiteEvent_AddMember createEmptyInstance() => create();
+  SiteEvent_AddMember createEmptyInstance() => SiteEvent_AddMember._();
   @$core.pragma('dart2js:noInline')
   static SiteEvent_AddMember getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEvent_AddMember>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteEvent_AddMember>(
+          SiteEvent_AddMember.$_createMessage);
   static SiteEvent_AddMember? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -166,7 +173,7 @@ class SiteEvent_RemoveMember extends $pb.GeneratedMessage {
   factory SiteEvent_RemoveMember({
     $core.int? memberId,
   }) {
-    final result = create();
+    final result = SiteEvent_RemoveMember._();
     if (memberId != null) result.memberId = memberId;
     return result;
   }
@@ -175,14 +182,14 @@ class SiteEvent_RemoveMember extends $pb.GeneratedMessage {
 
   factory SiteEvent_RemoveMember.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent_RemoveMember()..mergeFromBuffer(data, registry);
   factory SiteEvent_RemoveMember.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent_RemoveMember()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent.RemoveMember',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent_RemoveMember.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'memberId', protoName: 'memberId')
     ..hasRequiredFields = false;
 
@@ -198,12 +205,16 @@ class SiteEvent_RemoveMember extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SiteEvent_RemoveMember() / SiteEvent_RemoveMember.new instead')
   static SiteEvent_RemoveMember create() => SiteEvent_RemoveMember._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent_RemoveMember._();
   @$core.override
-  SiteEvent_RemoveMember createEmptyInstance() => create();
+  SiteEvent_RemoveMember createEmptyInstance() => SiteEvent_RemoveMember._();
   @$core.pragma('dart2js:noInline')
   static SiteEvent_RemoveMember getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEvent_RemoveMember>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteEvent_RemoveMember>(
+          SiteEvent_RemoveMember.$_createMessage);
   static SiteEvent_RemoveMember? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -222,7 +233,7 @@ class SiteEvent_RestoreMember extends $pb.GeneratedMessage {
     $core.String? memberName,
     $core.bool? admin,
   }) {
-    final result = create();
+    final result = SiteEvent_RestoreMember._();
     if (memberId != null) result.memberId = memberId;
     if (memberName != null) result.memberName = memberName;
     if (admin != null) result.admin = admin;
@@ -233,14 +244,14 @@ class SiteEvent_RestoreMember extends $pb.GeneratedMessage {
 
   factory SiteEvent_RestoreMember.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent_RestoreMember()..mergeFromBuffer(data, registry);
   factory SiteEvent_RestoreMember.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent_RestoreMember()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent.RestoreMember',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent_RestoreMember.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'memberId', protoName: 'memberId')
     ..aOS(2, _omitFieldNames ? '' : 'memberName', protoName: 'memberName')
     ..aOB(3, _omitFieldNames ? '' : 'admin')
@@ -258,12 +269,16 @@ class SiteEvent_RestoreMember extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SiteEvent_RestoreMember() / SiteEvent_RestoreMember.new instead')
   static SiteEvent_RestoreMember create() => SiteEvent_RestoreMember._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent_RestoreMember._();
   @$core.override
-  SiteEvent_RestoreMember createEmptyInstance() => create();
+  SiteEvent_RestoreMember createEmptyInstance() => SiteEvent_RestoreMember._();
   @$core.pragma('dart2js:noInline')
   static SiteEvent_RestoreMember getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEvent_RestoreMember>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteEvent_RestoreMember>(
+          SiteEvent_RestoreMember.$_createMessage);
   static SiteEvent_RestoreMember? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -300,7 +315,7 @@ class SiteEvent_UpdateMember extends $pb.GeneratedMessage {
     $core.String? memberName,
     $core.bool? admin,
   }) {
-    final result = create();
+    final result = SiteEvent_UpdateMember._();
     if (memberId != null) result.memberId = memberId;
     if (memberName != null) result.memberName = memberName;
     if (admin != null) result.admin = admin;
@@ -311,14 +326,14 @@ class SiteEvent_UpdateMember extends $pb.GeneratedMessage {
 
   factory SiteEvent_UpdateMember.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent_UpdateMember()..mergeFromBuffer(data, registry);
   factory SiteEvent_UpdateMember.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent_UpdateMember()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent.UpdateMember',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent_UpdateMember.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'memberId', protoName: 'memberId')
     ..aOS(2, _omitFieldNames ? '' : 'memberName', protoName: 'memberName')
     ..aOB(3, _omitFieldNames ? '' : 'admin')
@@ -336,12 +351,16 @@ class SiteEvent_UpdateMember extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SiteEvent_UpdateMember() / SiteEvent_UpdateMember.new instead')
   static SiteEvent_UpdateMember create() => SiteEvent_UpdateMember._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent_UpdateMember._();
   @$core.override
-  SiteEvent_UpdateMember createEmptyInstance() => create();
+  SiteEvent_UpdateMember createEmptyInstance() => SiteEvent_UpdateMember._();
   @$core.pragma('dart2js:noInline')
   static SiteEvent_UpdateMember getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEvent_UpdateMember>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteEvent_UpdateMember>(
+          SiteEvent_UpdateMember.$_createMessage);
   static SiteEvent_UpdateMember? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -377,7 +396,7 @@ class SiteEvent_LeaveSite extends $pb.GeneratedMessage {
   factory SiteEvent_LeaveSite({
     $core.int? memberId,
   }) {
-    final result = create();
+    final result = SiteEvent_LeaveSite._();
     if (memberId != null) result.memberId = memberId;
     return result;
   }
@@ -386,14 +405,14 @@ class SiteEvent_LeaveSite extends $pb.GeneratedMessage {
 
   factory SiteEvent_LeaveSite.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent_LeaveSite()..mergeFromBuffer(data, registry);
   factory SiteEvent_LeaveSite.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent_LeaveSite()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent.LeaveSite',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent_LeaveSite.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'memberId', protoName: 'memberId')
     ..hasRequiredFields = false;
 
@@ -408,12 +427,16 @@ class SiteEvent_LeaveSite extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use SiteEvent_LeaveSite() / SiteEvent_LeaveSite.new instead')
   static SiteEvent_LeaveSite create() => SiteEvent_LeaveSite._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent_LeaveSite._();
   @$core.override
-  SiteEvent_LeaveSite createEmptyInstance() => create();
+  SiteEvent_LeaveSite createEmptyInstance() => SiteEvent_LeaveSite._();
   @$core.pragma('dart2js:noInline')
   static SiteEvent_LeaveSite getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEvent_LeaveSite>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteEvent_LeaveSite>(
+          SiteEvent_LeaveSite.$_createMessage);
   static SiteEvent_LeaveSite? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -430,7 +453,7 @@ class SiteEvent_UpdateSiteName extends $pb.GeneratedMessage {
   factory SiteEvent_UpdateSiteName({
     $core.String? name,
   }) {
-    final result = create();
+    final result = SiteEvent_UpdateSiteName._();
     if (name != null) result.name = name;
     return result;
   }
@@ -439,14 +462,14 @@ class SiteEvent_UpdateSiteName extends $pb.GeneratedMessage {
 
   factory SiteEvent_UpdateSiteName.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent_UpdateSiteName()..mergeFromBuffer(data, registry);
   factory SiteEvent_UpdateSiteName.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent_UpdateSiteName()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent.UpdateSiteName',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent_UpdateSiteName.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..hasRequiredFields = false;
 
@@ -462,12 +485,17 @@ class SiteEvent_UpdateSiteName extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SiteEvent_UpdateSiteName() / SiteEvent_UpdateSiteName.new instead')
   static SiteEvent_UpdateSiteName create() => SiteEvent_UpdateSiteName._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent_UpdateSiteName._();
   @$core.override
-  SiteEvent_UpdateSiteName createEmptyInstance() => create();
+  SiteEvent_UpdateSiteName createEmptyInstance() =>
+      SiteEvent_UpdateSiteName._();
   @$core.pragma('dart2js:noInline')
   static SiteEvent_UpdateSiteName getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEvent_UpdateSiteName>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteEvent_UpdateSiteName>(
+          SiteEvent_UpdateSiteName.$_createMessage);
   static SiteEvent_UpdateSiteName? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -486,7 +514,7 @@ class SiteEvent_ExportEvent extends $pb.GeneratedMessage {
     $core.String? appId,
     $core.String? appName,
   }) {
-    final result = create();
+    final result = SiteEvent_ExportEvent._();
     if (previousSiteId != null) result.previousSiteId = previousSiteId;
     if (appId != null) result.appId = appId;
     if (appName != null) result.appName = appName;
@@ -497,14 +525,14 @@ class SiteEvent_ExportEvent extends $pb.GeneratedMessage {
 
   factory SiteEvent_ExportEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent_ExportEvent()..mergeFromBuffer(data, registry);
   factory SiteEvent_ExportEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent_ExportEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent.ExportEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent_ExportEvent.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'previousSiteId',
         protoName: 'previousSiteId')
     ..aOS(2, _omitFieldNames ? '' : 'appId', protoName: 'appId')
@@ -523,12 +551,16 @@ class SiteEvent_ExportEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SiteEvent_ExportEvent() / SiteEvent_ExportEvent.new instead')
   static SiteEvent_ExportEvent create() => SiteEvent_ExportEvent._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent_ExportEvent._();
   @$core.override
-  SiteEvent_ExportEvent createEmptyInstance() => create();
+  SiteEvent_ExportEvent createEmptyInstance() => SiteEvent_ExportEvent._();
   @$core.pragma('dart2js:noInline')
   static SiteEvent_ExportEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEvent_ExportEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteEvent_ExportEvent>(
+          SiteEvent_ExportEvent.$_createMessage);
   static SiteEvent_ExportEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -563,7 +595,7 @@ class SiteEvent_ImportEvent extends $pb.GeneratedMessage {
   factory SiteEvent_ImportEvent({
     $core.String? siteName,
   }) {
-    final result = create();
+    final result = SiteEvent_ImportEvent._();
     if (siteName != null) result.siteName = siteName;
     return result;
   }
@@ -572,14 +604,14 @@ class SiteEvent_ImportEvent extends $pb.GeneratedMessage {
 
   factory SiteEvent_ImportEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent_ImportEvent()..mergeFromBuffer(data, registry);
   factory SiteEvent_ImportEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent_ImportEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent.ImportEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent_ImportEvent.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'siteName', protoName: 'siteName')
     ..hasRequiredFields = false;
 
@@ -595,12 +627,16 @@ class SiteEvent_ImportEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SiteEvent_ImportEvent() / SiteEvent_ImportEvent.new instead')
   static SiteEvent_ImportEvent create() => SiteEvent_ImportEvent._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent_ImportEvent._();
   @$core.override
-  SiteEvent_ImportEvent createEmptyInstance() => create();
+  SiteEvent_ImportEvent createEmptyInstance() => SiteEvent_ImportEvent._();
   @$core.pragma('dart2js:noInline')
   static SiteEvent_ImportEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEvent_ImportEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<SiteEvent_ImportEvent>(
+          SiteEvent_ImportEvent.$_createMessage);
   static SiteEvent_ImportEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -644,7 +680,7 @@ class SiteEvent extends $pb.GeneratedMessage {
     SiteEvent_ImportEvent? importEvent,
     $0.AppEventWrapper? appEvent,
   }) {
-    final result = create();
+    final result = SiteEvent._();
     if (version != null) result.version = version;
     if (author != null) result.author = author;
     if (newSite != null) result.newSite = newSite;
@@ -664,10 +700,10 @@ class SiteEvent extends $pb.GeneratedMessage {
 
   factory SiteEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEvent()..mergeFromBuffer(data, registry);
   factory SiteEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, SiteEvent_EventType>
       _SiteEvent_EventTypeByTag = {
@@ -685,31 +721,36 @@ class SiteEvent extends $pb.GeneratedMessage {
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEvent.$_createMessage)
     ..oo(0, [4, 5, 6, 7, 8, 9, 10, 11, 12, 20])
     ..aI(1, _omitFieldNames ? '' : 'version')
     ..aI(2, _omitFieldNames ? '' : 'author')
     ..aOM<SiteEvent_NewSite>(4, _omitFieldNames ? '' : 'newSite',
-        protoName: 'newSite', subBuilder: SiteEvent_NewSite.create)
+        protoName: 'newSite', subBuilder: SiteEvent_NewSite.$_createMessage)
     ..aOM<SiteEvent_AddMember>(5, _omitFieldNames ? '' : 'addMember',
-        protoName: 'addMember', subBuilder: SiteEvent_AddMember.create)
+        protoName: 'addMember', subBuilder: SiteEvent_AddMember.$_createMessage)
     ..aOM<SiteEvent_UpdateSiteName>(6, _omitFieldNames ? '' : 'updateSiteName',
         protoName: 'updateSiteName',
-        subBuilder: SiteEvent_UpdateSiteName.create)
+        subBuilder: SiteEvent_UpdateSiteName.$_createMessage)
     ..aOM<SiteEvent_RemoveMember>(7, _omitFieldNames ? '' : 'removeMember',
-        protoName: 'removeMember', subBuilder: SiteEvent_RemoveMember.create)
+        protoName: 'removeMember',
+        subBuilder: SiteEvent_RemoveMember.$_createMessage)
     ..aOM<SiteEvent_LeaveSite>(8, _omitFieldNames ? '' : 'leaveSite',
-        protoName: 'leaveSite', subBuilder: SiteEvent_LeaveSite.create)
+        protoName: 'leaveSite', subBuilder: SiteEvent_LeaveSite.$_createMessage)
     ..aOM<SiteEvent_RestoreMember>(9, _omitFieldNames ? '' : 'restoreMember',
-        protoName: 'restoreMember', subBuilder: SiteEvent_RestoreMember.create)
+        protoName: 'restoreMember',
+        subBuilder: SiteEvent_RestoreMember.$_createMessage)
     ..aOM<SiteEvent_UpdateMember>(10, _omitFieldNames ? '' : 'updateMember',
-        protoName: 'updateMember', subBuilder: SiteEvent_UpdateMember.create)
+        protoName: 'updateMember',
+        subBuilder: SiteEvent_UpdateMember.$_createMessage)
     ..aOM<SiteEvent_ExportEvent>(11, _omitFieldNames ? '' : 'exportEvent',
-        protoName: 'exportEvent', subBuilder: SiteEvent_ExportEvent.create)
+        protoName: 'exportEvent',
+        subBuilder: SiteEvent_ExportEvent.$_createMessage)
     ..aOM<SiteEvent_ImportEvent>(12, _omitFieldNames ? '' : 'importEvent',
-        protoName: 'importEvent', subBuilder: SiteEvent_ImportEvent.create)
+        protoName: 'importEvent',
+        subBuilder: SiteEvent_ImportEvent.$_createMessage)
     ..aOM<$0.AppEventWrapper>(20, _omitFieldNames ? '' : 'appEvent',
-        protoName: 'appEvent', subBuilder: $0.AppEventWrapper.create)
+        protoName: 'appEvent', subBuilder: $0.AppEventWrapper.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -722,12 +763,14 @@ class SiteEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SiteEvent() / SiteEvent.new instead')
   static SiteEvent create() => SiteEvent._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEvent._();
   @$core.override
-  SiteEvent createEmptyInstance() => create();
+  SiteEvent createEmptyInstance() => SiteEvent._();
   @$core.pragma('dart2js:noInline')
-  static SiteEvent getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SiteEvent>(create);
+  static SiteEvent getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SiteEvent>(SiteEvent.$_createMessage);
   static SiteEvent? _defaultInstance;
 
   @$pb.TagNumber(4)
@@ -897,7 +940,7 @@ class SubmitSiteEvent extends $pb.GeneratedMessage {
     $core.bool? isMarkForCopy,
     $core.int? markForCopyUpToVersion,
   }) {
-    final result = create();
+    final result = SubmitSiteEvent._();
     if (event != null) result.event = event;
     if (authorEmail != null) result.authorEmail = authorEmail;
     if (addMemberEmail != null) result.addMemberEmail = addMemberEmail;
@@ -916,16 +959,16 @@ class SubmitSiteEvent extends $pb.GeneratedMessage {
 
   factory SubmitSiteEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SubmitSiteEvent()..mergeFromBuffer(data, registry);
   factory SubmitSiteEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SubmitSiteEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SubmitSiteEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: SubmitSiteEvent.$_createMessage)
     ..aOM<SiteEvent>(1, _omitFieldNames ? '' : 'event',
-        subBuilder: SiteEvent.create)
+        subBuilder: SiteEvent.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'authorEmail', protoName: 'authorEmail')
     ..aOS(4, _omitFieldNames ? '' : 'addMemberEmail',
         protoName: 'addMemberEmail')
@@ -951,12 +994,15 @@ class SubmitSiteEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SubmitSiteEvent() / SubmitSiteEvent.new instead')
   static SubmitSiteEvent create() => SubmitSiteEvent._();
+  static $pb.GeneratedMessage $_createMessage() => SubmitSiteEvent._();
   @$core.override
-  SubmitSiteEvent createEmptyInstance() => create();
+  SubmitSiteEvent createEmptyInstance() => SubmitSiteEvent._();
   @$core.pragma('dart2js:noInline')
-  static SubmitSiteEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SubmitSiteEvent>(create);
+  static SubmitSiteEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SubmitSiteEvent>(
+          SubmitSiteEvent.$_createMessage);
   static SubmitSiteEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1043,7 +1089,7 @@ class SiteEventRecord extends $pb.GeneratedMessage {
     $core.int? version,
     SiteEvent? siteEvent,
   }) {
-    final result = create();
+    final result = SiteEventRecord._();
     if (isoDate != null) result.isoDate = isoDate;
     if (version != null) result.version = version;
     if (siteEvent != null) result.siteEvent = siteEvent;
@@ -1054,18 +1100,18 @@ class SiteEventRecord extends $pb.GeneratedMessage {
 
   factory SiteEventRecord.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SiteEventRecord()..mergeFromBuffer(data, registry);
   factory SiteEventRecord.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SiteEventRecord()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SiteEventRecord',
-      createEmptyInstance: create)
+      createEmptyInstance: SiteEventRecord.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'isoDate', protoName: 'isoDate')
     ..aI(2, _omitFieldNames ? '' : 'version')
     ..aOM<SiteEvent>(3, _omitFieldNames ? '' : 'siteEvent',
-        protoName: 'siteEvent', subBuilder: SiteEvent.create)
+        protoName: 'siteEvent', subBuilder: SiteEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1079,12 +1125,15 @@ class SiteEventRecord extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SiteEventRecord() / SiteEventRecord.new instead')
   static SiteEventRecord create() => SiteEventRecord._();
+  static $pb.GeneratedMessage $_createMessage() => SiteEventRecord._();
   @$core.override
-  SiteEventRecord createEmptyInstance() => create();
+  SiteEventRecord createEmptyInstance() => SiteEventRecord._();
   @$core.pragma('dart2js:noInline')
-  static SiteEventRecord getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SiteEventRecord>(create);
+  static SiteEventRecord getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SiteEventRecord>(
+          SiteEventRecord.$_createMessage);
   static SiteEventRecord? _defaultInstance;
 
   @$pb.TagNumber(1)

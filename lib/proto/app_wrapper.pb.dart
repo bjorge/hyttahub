@@ -22,7 +22,7 @@ class AppEventWrapper extends $pb.GeneratedMessage {
   factory AppEventWrapper({
     $core.List<$core.int>? payload,
   }) {
-    final result = create();
+    final result = AppEventWrapper._();
     if (payload != null) result.payload = payload;
     return result;
   }
@@ -31,14 +31,14 @@ class AppEventWrapper extends $pb.GeneratedMessage {
 
   factory AppEventWrapper.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppEventWrapper()..mergeFromBuffer(data, registry);
   factory AppEventWrapper.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppEventWrapper()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AppEventWrapper',
-      createEmptyInstance: create)
+      createEmptyInstance: AppEventWrapper.$_createMessage)
     ..a<$core.List<$core.int>>(
         1, _omitFieldNames ? '' : 'payload', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -54,12 +54,15 @@ class AppEventWrapper extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AppEventWrapper() / AppEventWrapper.new instead')
   static AppEventWrapper create() => AppEventWrapper._();
+  static $pb.GeneratedMessage $_createMessage() => AppEventWrapper._();
   @$core.override
-  AppEventWrapper createEmptyInstance() => create();
+  AppEventWrapper createEmptyInstance() => AppEventWrapper._();
   @$core.pragma('dart2js:noInline')
-  static AppEventWrapper getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AppEventWrapper>(create);
+  static AppEventWrapper getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AppEventWrapper>(
+          AppEventWrapper.$_createMessage);
   static AppEventWrapper? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -76,7 +79,7 @@ class AppReplayWrapper extends $pb.GeneratedMessage {
   factory AppReplayWrapper({
     $core.List<$core.int>? payload,
   }) {
-    final result = create();
+    final result = AppReplayWrapper._();
     if (payload != null) result.payload = payload;
     return result;
   }
@@ -85,14 +88,14 @@ class AppReplayWrapper extends $pb.GeneratedMessage {
 
   factory AppReplayWrapper.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AppReplayWrapper()..mergeFromBuffer(data, registry);
   factory AppReplayWrapper.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AppReplayWrapper()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AppReplayWrapper',
-      createEmptyInstance: create)
+      createEmptyInstance: AppReplayWrapper.$_createMessage)
     ..a<$core.List<$core.int>>(
         1, _omitFieldNames ? '' : 'payload', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -108,12 +111,15 @@ class AppReplayWrapper extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AppReplayWrapper() / AppReplayWrapper.new instead')
   static AppReplayWrapper create() => AppReplayWrapper._();
+  static $pb.GeneratedMessage $_createMessage() => AppReplayWrapper._();
   @$core.override
-  AppReplayWrapper createEmptyInstance() => create();
+  AppReplayWrapper createEmptyInstance() => AppReplayWrapper._();
   @$core.pragma('dart2js:noInline')
-  static AppReplayWrapper getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AppReplayWrapper>(create);
+  static AppReplayWrapper getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AppReplayWrapper>(
+          AppReplayWrapper.$_createMessage);
   static AppReplayWrapper? _defaultInstance;
 
   @$pb.TagNumber(1)

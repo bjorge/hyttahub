@@ -26,7 +26,7 @@ class ServiceEvent_InitialEvent extends $pb.GeneratedMessage {
     $core.String? appName,
     $core.String? appId,
   }) {
-    final result = create();
+    final result = ServiceEvent_InitialEvent._();
     if (instance != null) result.instance = instance;
     if (alias != null) result.alias = alias;
     if (filter != null) result.filter = filter;
@@ -39,18 +39,18 @@ class ServiceEvent_InitialEvent extends $pb.GeneratedMessage {
 
   factory ServiceEvent_InitialEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent_InitialEvent()..mergeFromBuffer(data, registry);
   factory ServiceEvent_InitialEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent_InitialEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent.InitialEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent_InitialEvent.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'instance')
     ..aOS(2, _omitFieldNames ? '' : 'alias')
     ..aOM<$0.BloomFilter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $0.BloomFilter.create)
+        subBuilder: $0.BloomFilter.$_createMessage)
     ..aOS(4, _omitFieldNames ? '' : 'appName', protoName: 'appName')
     ..aOS(5, _omitFieldNames ? '' : 'appId', protoName: 'appId')
     ..hasRequiredFields = false;
@@ -67,12 +67,18 @@ class ServiceEvent_InitialEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceEvent_InitialEvent() / ServiceEvent_InitialEvent.new instead')
   static ServiceEvent_InitialEvent create() => ServiceEvent_InitialEvent._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ServiceEvent_InitialEvent._();
   @$core.override
-  ServiceEvent_InitialEvent createEmptyInstance() => create();
+  ServiceEvent_InitialEvent createEmptyInstance() =>
+      ServiceEvent_InitialEvent._();
   @$core.pragma('dart2js:noInline')
   static ServiceEvent_InitialEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_InitialEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_InitialEvent>(
+          ServiceEvent_InitialEvent.$_createMessage);
   static ServiceEvent_InitialEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -127,7 +133,7 @@ class ServiceEvent_ServiceStatus extends $pb.GeneratedMessage {
   factory ServiceEvent_ServiceStatus({
     $core.bool? unavailable,
   }) {
-    final result = create();
+    final result = ServiceEvent_ServiceStatus._();
     if (unavailable != null) result.unavailable = unavailable;
     return result;
   }
@@ -136,14 +142,14 @@ class ServiceEvent_ServiceStatus extends $pb.GeneratedMessage {
 
   factory ServiceEvent_ServiceStatus.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent_ServiceStatus()..mergeFromBuffer(data, registry);
   factory ServiceEvent_ServiceStatus.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent_ServiceStatus()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent.ServiceStatus',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent_ServiceStatus.$_createMessage)
     ..aOB(1, _omitFieldNames ? '' : 'unavailable')
     ..hasRequiredFields = false;
 
@@ -160,12 +166,18 @@ class ServiceEvent_ServiceStatus extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceEvent_ServiceStatus() / ServiceEvent_ServiceStatus.new instead')
   static ServiceEvent_ServiceStatus create() => ServiceEvent_ServiceStatus._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ServiceEvent_ServiceStatus._();
   @$core.override
-  ServiceEvent_ServiceStatus createEmptyInstance() => create();
+  ServiceEvent_ServiceStatus createEmptyInstance() =>
+      ServiceEvent_ServiceStatus._();
   @$core.pragma('dart2js:noInline')
   static ServiceEvent_ServiceStatus getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_ServiceStatus>(create);
+      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_ServiceStatus>(
+          ServiceEvent_ServiceStatus.$_createMessage);
   static ServiceEvent_ServiceStatus? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -182,7 +194,7 @@ class ServiceEvent_TermsOfService extends $pb.GeneratedMessage {
   factory ServiceEvent_TermsOfService({
     $core.String? content,
   }) {
-    final result = create();
+    final result = ServiceEvent_TermsOfService._();
     if (content != null) result.content = content;
     return result;
   }
@@ -191,14 +203,14 @@ class ServiceEvent_TermsOfService extends $pb.GeneratedMessage {
 
   factory ServiceEvent_TermsOfService.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent_TermsOfService()..mergeFromBuffer(data, registry);
   factory ServiceEvent_TermsOfService.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent_TermsOfService()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent.TermsOfService',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent_TermsOfService.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'content')
     ..hasRequiredFields = false;
 
@@ -215,13 +227,19 @@ class ServiceEvent_TermsOfService extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceEvent_TermsOfService() / ServiceEvent_TermsOfService.new instead')
   static ServiceEvent_TermsOfService create() =>
       ServiceEvent_TermsOfService._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ServiceEvent_TermsOfService._();
   @$core.override
-  ServiceEvent_TermsOfService createEmptyInstance() => create();
+  ServiceEvent_TermsOfService createEmptyInstance() =>
+      ServiceEvent_TermsOfService._();
   @$core.pragma('dart2js:noInline')
   static ServiceEvent_TermsOfService getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_TermsOfService>(create);
+      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_TermsOfService>(
+          ServiceEvent_TermsOfService.$_createMessage);
   static ServiceEvent_TermsOfService? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -238,7 +256,7 @@ class ServiceEvent_PrivacyPolicy extends $pb.GeneratedMessage {
   factory ServiceEvent_PrivacyPolicy({
     $core.String? content,
   }) {
-    final result = create();
+    final result = ServiceEvent_PrivacyPolicy._();
     if (content != null) result.content = content;
     return result;
   }
@@ -247,14 +265,14 @@ class ServiceEvent_PrivacyPolicy extends $pb.GeneratedMessage {
 
   factory ServiceEvent_PrivacyPolicy.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent_PrivacyPolicy()..mergeFromBuffer(data, registry);
   factory ServiceEvent_PrivacyPolicy.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent_PrivacyPolicy()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent.PrivacyPolicy',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent_PrivacyPolicy.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'content')
     ..hasRequiredFields = false;
 
@@ -271,12 +289,18 @@ class ServiceEvent_PrivacyPolicy extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceEvent_PrivacyPolicy() / ServiceEvent_PrivacyPolicy.new instead')
   static ServiceEvent_PrivacyPolicy create() => ServiceEvent_PrivacyPolicy._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ServiceEvent_PrivacyPolicy._();
   @$core.override
-  ServiceEvent_PrivacyPolicy createEmptyInstance() => create();
+  ServiceEvent_PrivacyPolicy createEmptyInstance() =>
+      ServiceEvent_PrivacyPolicy._();
   @$core.pragma('dart2js:noInline')
   static ServiceEvent_PrivacyPolicy getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_PrivacyPolicy>(create);
+      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_PrivacyPolicy>(
+          ServiceEvent_PrivacyPolicy.$_createMessage);
   static ServiceEvent_PrivacyPolicy? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -294,7 +318,7 @@ class ServiceEvent_AddServiceAdmin extends $pb.GeneratedMessage {
     $core.String? alias,
     $0.BloomFilter? filter,
   }) {
-    final result = create();
+    final result = ServiceEvent_AddServiceAdmin._();
     if (alias != null) result.alias = alias;
     if (filter != null) result.filter = filter;
     return result;
@@ -304,17 +328,17 @@ class ServiceEvent_AddServiceAdmin extends $pb.GeneratedMessage {
 
   factory ServiceEvent_AddServiceAdmin.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent_AddServiceAdmin()..mergeFromBuffer(data, registry);
   factory ServiceEvent_AddServiceAdmin.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent_AddServiceAdmin()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent.AddServiceAdmin',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent_AddServiceAdmin.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'alias')
     ..aOM<$0.BloomFilter>(2, _omitFieldNames ? '' : 'filter',
-        subBuilder: $0.BloomFilter.create)
+        subBuilder: $0.BloomFilter.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -330,13 +354,19 @@ class ServiceEvent_AddServiceAdmin extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceEvent_AddServiceAdmin() / ServiceEvent_AddServiceAdmin.new instead')
   static ServiceEvent_AddServiceAdmin create() =>
       ServiceEvent_AddServiceAdmin._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ServiceEvent_AddServiceAdmin._();
   @$core.override
-  ServiceEvent_AddServiceAdmin createEmptyInstance() => create();
+  ServiceEvent_AddServiceAdmin createEmptyInstance() =>
+      ServiceEvent_AddServiceAdmin._();
   @$core.pragma('dart2js:noInline')
   static ServiceEvent_AddServiceAdmin getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_AddServiceAdmin>(create);
+      $pb.GeneratedMessage.$_defaultFor<ServiceEvent_AddServiceAdmin>(
+          ServiceEvent_AddServiceAdmin.$_createMessage);
   static ServiceEvent_AddServiceAdmin? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -365,7 +395,7 @@ class ServiceEvent_RemoveServiceAdmin extends $pb.GeneratedMessage {
     $core.int? id,
     $0.BloomFilter? filter,
   }) {
-    final result = create();
+    final result = ServiceEvent_RemoveServiceAdmin._();
     if (id != null) result.id = id;
     if (filter != null) result.filter = filter;
     return result;
@@ -375,17 +405,17 @@ class ServiceEvent_RemoveServiceAdmin extends $pb.GeneratedMessage {
 
   factory ServiceEvent_RemoveServiceAdmin.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent_RemoveServiceAdmin()..mergeFromBuffer(data, registry);
   factory ServiceEvent_RemoveServiceAdmin.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent_RemoveServiceAdmin()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent.RemoveServiceAdmin',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent_RemoveServiceAdmin.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'id')
     ..aOM<$0.BloomFilter>(2, _omitFieldNames ? '' : 'filter',
-        subBuilder: $0.BloomFilter.create)
+        subBuilder: $0.BloomFilter.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -401,14 +431,19 @@ class ServiceEvent_RemoveServiceAdmin extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceEvent_RemoveServiceAdmin() / ServiceEvent_RemoveServiceAdmin.new instead')
   static ServiceEvent_RemoveServiceAdmin create() =>
       ServiceEvent_RemoveServiceAdmin._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ServiceEvent_RemoveServiceAdmin._();
   @$core.override
-  ServiceEvent_RemoveServiceAdmin createEmptyInstance() => create();
+  ServiceEvent_RemoveServiceAdmin createEmptyInstance() =>
+      ServiceEvent_RemoveServiceAdmin._();
   @$core.pragma('dart2js:noInline')
   static ServiceEvent_RemoveServiceAdmin getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<ServiceEvent_RemoveServiceAdmin>(
-          create);
+          ServiceEvent_RemoveServiceAdmin.$_createMessage);
   static ServiceEvent_RemoveServiceAdmin? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -438,7 +473,7 @@ class ServiceEvent_UpdateServiceAdmin extends $pb.GeneratedMessage {
     $core.String? alias,
     $0.BloomFilter? filter,
   }) {
-    final result = create();
+    final result = ServiceEvent_UpdateServiceAdmin._();
     if (id != null) result.id = id;
     if (alias != null) result.alias = alias;
     if (filter != null) result.filter = filter;
@@ -449,18 +484,18 @@ class ServiceEvent_UpdateServiceAdmin extends $pb.GeneratedMessage {
 
   factory ServiceEvent_UpdateServiceAdmin.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent_UpdateServiceAdmin()..mergeFromBuffer(data, registry);
   factory ServiceEvent_UpdateServiceAdmin.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent_UpdateServiceAdmin()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent.UpdateServiceAdmin',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent_UpdateServiceAdmin.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'alias')
     ..aOM<$0.BloomFilter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $0.BloomFilter.create)
+        subBuilder: $0.BloomFilter.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -476,14 +511,19 @@ class ServiceEvent_UpdateServiceAdmin extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceEvent_UpdateServiceAdmin() / ServiceEvent_UpdateServiceAdmin.new instead')
   static ServiceEvent_UpdateServiceAdmin create() =>
       ServiceEvent_UpdateServiceAdmin._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ServiceEvent_UpdateServiceAdmin._();
   @$core.override
-  ServiceEvent_UpdateServiceAdmin createEmptyInstance() => create();
+  ServiceEvent_UpdateServiceAdmin createEmptyInstance() =>
+      ServiceEvent_UpdateServiceAdmin._();
   @$core.pragma('dart2js:noInline')
   static ServiceEvent_UpdateServiceAdmin getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<ServiceEvent_UpdateServiceAdmin>(
-          create);
+          ServiceEvent_UpdateServiceAdmin.$_createMessage);
   static ServiceEvent_UpdateServiceAdmin? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -522,7 +562,7 @@ class ServiceEvent_RestoreServiceAdmin extends $pb.GeneratedMessage {
     $core.String? alias,
     $0.BloomFilter? filter,
   }) {
-    final result = create();
+    final result = ServiceEvent_RestoreServiceAdmin._();
     if (id != null) result.id = id;
     if (alias != null) result.alias = alias;
     if (filter != null) result.filter = filter;
@@ -534,18 +574,18 @@ class ServiceEvent_RestoreServiceAdmin extends $pb.GeneratedMessage {
   factory ServiceEvent_RestoreServiceAdmin.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent_RestoreServiceAdmin()..mergeFromBuffer(data, registry);
   factory ServiceEvent_RestoreServiceAdmin.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent_RestoreServiceAdmin()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent.RestoreServiceAdmin',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent_RestoreServiceAdmin.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'alias')
     ..aOM<$0.BloomFilter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $0.BloomFilter.create)
+        subBuilder: $0.BloomFilter.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -561,14 +601,19 @@ class ServiceEvent_RestoreServiceAdmin extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceEvent_RestoreServiceAdmin() / ServiceEvent_RestoreServiceAdmin.new instead')
   static ServiceEvent_RestoreServiceAdmin create() =>
       ServiceEvent_RestoreServiceAdmin._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ServiceEvent_RestoreServiceAdmin._();
   @$core.override
-  ServiceEvent_RestoreServiceAdmin createEmptyInstance() => create();
+  ServiceEvent_RestoreServiceAdmin createEmptyInstance() =>
+      ServiceEvent_RestoreServiceAdmin._();
   @$core.pragma('dart2js:noInline')
   static ServiceEvent_RestoreServiceAdmin getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<ServiceEvent_RestoreServiceAdmin>(
-          create);
+          ServiceEvent_RestoreServiceAdmin.$_createMessage);
   static ServiceEvent_RestoreServiceAdmin? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -605,7 +650,7 @@ class ServiceEvent_MinimumVersionRequired extends $pb.GeneratedMessage {
   factory ServiceEvent_MinimumVersionRequired({
     $core.int? value,
   }) {
-    final result = create();
+    final result = ServiceEvent_MinimumVersionRequired._();
     if (value != null) result.value = value;
     return result;
   }
@@ -615,14 +660,14 @@ class ServiceEvent_MinimumVersionRequired extends $pb.GeneratedMessage {
   factory ServiceEvent_MinimumVersionRequired.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent_MinimumVersionRequired()..mergeFromBuffer(data, registry);
   factory ServiceEvent_MinimumVersionRequired.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent_MinimumVersionRequired()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent.MinimumVersionRequired',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent_MinimumVersionRequired.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'value')
     ..hasRequiredFields = false;
 
@@ -639,14 +684,20 @@ class ServiceEvent_MinimumVersionRequired extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ServiceEvent_MinimumVersionRequired() / ServiceEvent_MinimumVersionRequired.new instead')
   static ServiceEvent_MinimumVersionRequired create() =>
       ServiceEvent_MinimumVersionRequired._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ServiceEvent_MinimumVersionRequired._();
   @$core.override
-  ServiceEvent_MinimumVersionRequired createEmptyInstance() => create();
+  ServiceEvent_MinimumVersionRequired createEmptyInstance() =>
+      ServiceEvent_MinimumVersionRequired._();
   @$core.pragma('dart2js:noInline')
   static ServiceEvent_MinimumVersionRequired getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          ServiceEvent_MinimumVersionRequired>(create);
+              ServiceEvent_MinimumVersionRequired>(
+          ServiceEvent_MinimumVersionRequired.$_createMessage);
   static ServiceEvent_MinimumVersionRequired? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -690,7 +741,7 @@ class ServiceEvent extends $pb.GeneratedMessage {
     ServiceEvent_UpdateServiceAdmin? updateServiceAdmin,
     ServiceEvent_RestoreServiceAdmin? restoreServiceAdmin,
   }) {
-    final result = create();
+    final result = ServiceEvent._();
     if (version != null) result.version = version;
     if (author != null) result.author = author;
     if (initialEvent != null) result.initialEvent = initialEvent;
@@ -713,10 +764,10 @@ class ServiceEvent extends $pb.GeneratedMessage {
 
   factory ServiceEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEvent()..mergeFromBuffer(data, registry);
   factory ServiceEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, ServiceEvent_EventType>
       _ServiceEvent_EventTypeByTag = {
@@ -734,41 +785,43 @@ class ServiceEvent extends $pb.GeneratedMessage {
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEvent.$_createMessage)
     ..oo(0, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
     ..aI(1, _omitFieldNames ? '' : 'version')
     ..aI(2, _omitFieldNames ? '' : 'author')
     ..aOM<ServiceEvent_InitialEvent>(3, _omitFieldNames ? '' : 'initialEvent',
-        protoName: 'initialEvent', subBuilder: ServiceEvent_InitialEvent.create)
+        protoName: 'initialEvent',
+        subBuilder: ServiceEvent_InitialEvent.$_createMessage)
     ..aOM<ServiceEvent_ServiceStatus>(4, _omitFieldNames ? '' : 'serviceStatus',
         protoName: 'serviceStatus',
-        subBuilder: ServiceEvent_ServiceStatus.create)
+        subBuilder: ServiceEvent_ServiceStatus.$_createMessage)
     ..aOM<ServiceEvent_TermsOfService>(5, _omitFieldNames ? '' : 'terms',
-        subBuilder: ServiceEvent_TermsOfService.create)
+        subBuilder: ServiceEvent_TermsOfService.$_createMessage)
     ..aOM<ServiceEvent_PrivacyPolicy>(6, _omitFieldNames ? '' : 'privacy',
-        subBuilder: ServiceEvent_PrivacyPolicy.create)
+        subBuilder: ServiceEvent_PrivacyPolicy.$_createMessage)
     ..aOM<ServiceEvent_AddServiceAdmin>(
         7, _omitFieldNames ? '' : 'addServiceAdmin',
         protoName: 'addServiceAdmin',
-        subBuilder: ServiceEvent_AddServiceAdmin.create)
+        subBuilder: ServiceEvent_AddServiceAdmin.$_createMessage)
     ..aOM<ServiceEvent_RemoveServiceAdmin>(
         8, _omitFieldNames ? '' : 'removeServiceAdmin',
         protoName: 'removeServiceAdmin',
-        subBuilder: ServiceEvent_RemoveServiceAdmin.create)
+        subBuilder: ServiceEvent_RemoveServiceAdmin.$_createMessage)
     ..aOM<ServiceEvent_MinimumVersionRequired>(
         9, _omitFieldNames ? '' : 'minVersion',
         protoName: 'minVersion',
-        subBuilder: ServiceEvent_MinimumVersionRequired.create)
+        subBuilder: ServiceEvent_MinimumVersionRequired.$_createMessage)
     ..aOM<$0.BloomFilter>(10, _omitFieldNames ? '' : 'betaUsersFilter',
-        protoName: 'betaUsersFilter', subBuilder: $0.BloomFilter.create)
+        protoName: 'betaUsersFilter',
+        subBuilder: $0.BloomFilter.$_createMessage)
     ..aOM<ServiceEvent_UpdateServiceAdmin>(
         11, _omitFieldNames ? '' : 'updateServiceAdmin',
         protoName: 'updateServiceAdmin',
-        subBuilder: ServiceEvent_UpdateServiceAdmin.create)
+        subBuilder: ServiceEvent_UpdateServiceAdmin.$_createMessage)
     ..aOM<ServiceEvent_RestoreServiceAdmin>(
         12, _omitFieldNames ? '' : 'restoreServiceAdmin',
         protoName: 'restoreServiceAdmin',
-        subBuilder: ServiceEvent_RestoreServiceAdmin.create)
+        subBuilder: ServiceEvent_RestoreServiceAdmin.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -782,12 +835,15 @@ class ServiceEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ServiceEvent() / ServiceEvent.new instead')
   static ServiceEvent create() => ServiceEvent._();
+  static $pb.GeneratedMessage $_createMessage() => ServiceEvent._();
   @$core.override
-  ServiceEvent createEmptyInstance() => create();
+  ServiceEvent createEmptyInstance() => ServiceEvent._();
   @$core.pragma('dart2js:noInline')
-  static ServiceEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ServiceEvent>(create);
+  static ServiceEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ServiceEvent>(
+          ServiceEvent.$_createMessage);
   static ServiceEvent? _defaultInstance;
 
   @$pb.TagNumber(3)
@@ -963,7 +1019,7 @@ class SubmitServiceEvent extends $pb.GeneratedMessage {
     $core.String? updateServiceAdminNewEmail,
     $core.String? removeServiceAdminEmail,
   }) {
-    final result = create();
+    final result = SubmitServiceEvent._();
     if (event != null) result.event = event;
     if (email != null) result.email = email;
     if (betaUsers != null) result.betaUsers = betaUsers;
@@ -982,16 +1038,16 @@ class SubmitServiceEvent extends $pb.GeneratedMessage {
 
   factory SubmitServiceEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SubmitServiceEvent()..mergeFromBuffer(data, registry);
   factory SubmitServiceEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SubmitServiceEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SubmitServiceEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: SubmitServiceEvent.$_createMessage)
     ..aOM<ServiceEvent>(1, _omitFieldNames ? '' : 'event',
-        subBuilder: ServiceEvent.create)
+        subBuilder: ServiceEvent.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'email')
     ..aOS(3, _omitFieldNames ? '' : 'betaUsers', protoName: 'betaUsers')
     ..aOS(4, _omitFieldNames ? '' : 'addServiceAdminEmail',
@@ -1015,12 +1071,15 @@ class SubmitServiceEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SubmitServiceEvent() / SubmitServiceEvent.new instead')
   static SubmitServiceEvent create() => SubmitServiceEvent._();
+  static $pb.GeneratedMessage $_createMessage() => SubmitServiceEvent._();
   @$core.override
-  SubmitServiceEvent createEmptyInstance() => create();
+  SubmitServiceEvent createEmptyInstance() => SubmitServiceEvent._();
   @$core.pragma('dart2js:noInline')
   static SubmitServiceEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SubmitServiceEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<SubmitServiceEvent>(
+          SubmitServiceEvent.$_createMessage);
   static SubmitServiceEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1098,7 +1157,7 @@ class ServiceEventRecord extends $pb.GeneratedMessage {
     $core.int? version,
     ServiceEvent? serviceEvent,
   }) {
-    final result = create();
+    final result = ServiceEventRecord._();
     if (isoDate != null) result.isoDate = isoDate;
     if (version != null) result.version = version;
     if (serviceEvent != null) result.serviceEvent = serviceEvent;
@@ -1109,18 +1168,18 @@ class ServiceEventRecord extends $pb.GeneratedMessage {
 
   factory ServiceEventRecord.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ServiceEventRecord()..mergeFromBuffer(data, registry);
   factory ServiceEventRecord.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ServiceEventRecord()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServiceEventRecord',
-      createEmptyInstance: create)
+      createEmptyInstance: ServiceEventRecord.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'isoDate', protoName: 'isoDate')
     ..aI(2, _omitFieldNames ? '' : 'version')
     ..aOM<ServiceEvent>(3, _omitFieldNames ? '' : 'serviceEvent',
-        protoName: 'serviceEvent', subBuilder: ServiceEvent.create)
+        protoName: 'serviceEvent', subBuilder: ServiceEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1134,12 +1193,15 @@ class ServiceEventRecord extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ServiceEventRecord() / ServiceEventRecord.new instead')
   static ServiceEventRecord create() => ServiceEventRecord._();
+  static $pb.GeneratedMessage $_createMessage() => ServiceEventRecord._();
   @$core.override
-  ServiceEventRecord createEmptyInstance() => create();
+  ServiceEventRecord createEmptyInstance() => ServiceEventRecord._();
   @$core.pragma('dart2js:noInline')
   static ServiceEventRecord getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ServiceEventRecord>(create);
+      $pb.GeneratedMessage.$_defaultFor<ServiceEventRecord>(
+          ServiceEventRecord.$_createMessage);
   static ServiceEventRecord? _defaultInstance;
 
   @$pb.TagNumber(1)

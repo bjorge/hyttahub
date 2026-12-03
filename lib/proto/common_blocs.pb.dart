@@ -24,7 +24,7 @@ class CommonReplayBlocEvent_NewEvents extends $pb.GeneratedMessage {
   factory CommonReplayBlocEvent_NewEvents({
     $core.Iterable<$core.MapEntry<$core.int, $core.String>>? events,
   }) {
-    final result = create();
+    final result = CommonReplayBlocEvent_NewEvents._();
     if (events != null) result.events.addEntries(events);
     return result;
   }
@@ -33,14 +33,14 @@ class CommonReplayBlocEvent_NewEvents extends $pb.GeneratedMessage {
 
   factory CommonReplayBlocEvent_NewEvents.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CommonReplayBlocEvent_NewEvents()..mergeFromBuffer(data, registry);
   factory CommonReplayBlocEvent_NewEvents.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CommonReplayBlocEvent_NewEvents()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CommonReplayBlocEvent.NewEvents',
-      createEmptyInstance: create)
+      createEmptyInstance: CommonReplayBlocEvent_NewEvents.$_createMessage)
     ..m<$core.int, $core.String>(1, _omitFieldNames ? '' : 'events',
         entryClassName: 'CommonReplayBlocEvent.NewEvents.EventsEntry',
         keyFieldType: $pb.PbFieldType.O3,
@@ -60,14 +60,19 @@ class CommonReplayBlocEvent_NewEvents extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CommonReplayBlocEvent_NewEvents() / CommonReplayBlocEvent_NewEvents.new instead')
   static CommonReplayBlocEvent_NewEvents create() =>
       CommonReplayBlocEvent_NewEvents._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CommonReplayBlocEvent_NewEvents._();
   @$core.override
-  CommonReplayBlocEvent_NewEvents createEmptyInstance() => create();
+  CommonReplayBlocEvent_NewEvents createEmptyInstance() =>
+      CommonReplayBlocEvent_NewEvents._();
   @$core.pragma('dart2js:noInline')
   static CommonReplayBlocEvent_NewEvents getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<CommonReplayBlocEvent_NewEvents>(
-          create);
+          CommonReplayBlocEvent_NewEvents.$_createMessage);
   static CommonReplayBlocEvent_NewEvents? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -81,7 +86,7 @@ class CommonReplayBlocEvent extends $pb.GeneratedMessage {
     $core.bool? listen,
     CommonReplayBlocEvent_NewEvents? newEvents,
   }) {
-    final result = create();
+    final result = CommonReplayBlocEvent._();
     if (listen != null) result.listen = listen;
     if (newEvents != null) result.newEvents = newEvents;
     return result;
@@ -91,10 +96,10 @@ class CommonReplayBlocEvent extends $pb.GeneratedMessage {
 
   factory CommonReplayBlocEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CommonReplayBlocEvent()..mergeFromBuffer(data, registry);
   factory CommonReplayBlocEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CommonReplayBlocEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, CommonReplayBlocEvent_EventType>
       _CommonReplayBlocEvent_EventTypeByTag = {
@@ -104,13 +109,13 @@ class CommonReplayBlocEvent extends $pb.GeneratedMessage {
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CommonReplayBlocEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: CommonReplayBlocEvent.$_createMessage)
     ..oo(0, [1, 2])
     ..aOB(1, _omitFieldNames ? '' : 'listen')
     ..aOM<CommonReplayBlocEvent_NewEvents>(
         2, _omitFieldNames ? '' : 'newEvents',
         protoName: 'newEvents',
-        subBuilder: CommonReplayBlocEvent_NewEvents.create)
+        subBuilder: CommonReplayBlocEvent_NewEvents.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -125,12 +130,16 @@ class CommonReplayBlocEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CommonReplayBlocEvent() / CommonReplayBlocEvent.new instead')
   static CommonReplayBlocEvent create() => CommonReplayBlocEvent._();
+  static $pb.GeneratedMessage $_createMessage() => CommonReplayBlocEvent._();
   @$core.override
-  CommonReplayBlocEvent createEmptyInstance() => create();
+  CommonReplayBlocEvent createEmptyInstance() => CommonReplayBlocEvent._();
   @$core.pragma('dart2js:noInline')
   static CommonReplayBlocEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CommonReplayBlocEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<CommonReplayBlocEvent>(
+          CommonReplayBlocEvent.$_createMessage);
   static CommonReplayBlocEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -166,7 +175,7 @@ class EventMapProto extends $pb.GeneratedMessage {
   factory EventMapProto({
     $core.Iterable<$core.MapEntry<$core.int, $core.String>>? events,
   }) {
-    final result = create();
+    final result = EventMapProto._();
     if (events != null) result.events.addEntries(events);
     return result;
   }
@@ -175,14 +184,14 @@ class EventMapProto extends $pb.GeneratedMessage {
 
   factory EventMapProto.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      EventMapProto()..mergeFromBuffer(data, registry);
   factory EventMapProto.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      EventMapProto()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'EventMapProto',
-      createEmptyInstance: create)
+      createEmptyInstance: EventMapProto.$_createMessage)
     ..m<$core.int, $core.String>(1, _omitFieldNames ? '' : 'events',
         entryClassName: 'EventMapProto.EventsEntry',
         keyFieldType: $pb.PbFieldType.O3,
@@ -200,12 +209,15 @@ class EventMapProto extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use EventMapProto() / EventMapProto.new instead')
   static EventMapProto create() => EventMapProto._();
+  static $pb.GeneratedMessage $_createMessage() => EventMapProto._();
   @$core.override
-  EventMapProto createEmptyInstance() => create();
+  EventMapProto createEmptyInstance() => EventMapProto._();
   @$core.pragma('dart2js:noInline')
-  static EventMapProto getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<EventMapProto>(create);
+  static EventMapProto getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<EventMapProto>(
+          EventMapProto.$_createMessage);
   static EventMapProto? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -213,20 +225,21 @@ class EventMapProto extends $pb.GeneratedMessage {
 }
 
 class CommonSubmitBlocEvent_SubmitNow extends $pb.GeneratedMessage {
-  factory CommonSubmitBlocEvent_SubmitNow() => create();
+  factory CommonSubmitBlocEvent_SubmitNow() =>
+      CommonSubmitBlocEvent_SubmitNow._();
 
   CommonSubmitBlocEvent_SubmitNow._();
 
   factory CommonSubmitBlocEvent_SubmitNow.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CommonSubmitBlocEvent_SubmitNow()..mergeFromBuffer(data, registry);
   factory CommonSubmitBlocEvent_SubmitNow.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CommonSubmitBlocEvent_SubmitNow()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CommonSubmitBlocEvent.SubmitNow',
-      createEmptyInstance: create)
+      createEmptyInstance: CommonSubmitBlocEvent_SubmitNow.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -242,14 +255,19 @@ class CommonSubmitBlocEvent_SubmitNow extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CommonSubmitBlocEvent_SubmitNow() / CommonSubmitBlocEvent_SubmitNow.new instead')
   static CommonSubmitBlocEvent_SubmitNow create() =>
       CommonSubmitBlocEvent_SubmitNow._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CommonSubmitBlocEvent_SubmitNow._();
   @$core.override
-  CommonSubmitBlocEvent_SubmitNow createEmptyInstance() => create();
+  CommonSubmitBlocEvent_SubmitNow createEmptyInstance() =>
+      CommonSubmitBlocEvent_SubmitNow._();
   @$core.pragma('dart2js:noInline')
   static CommonSubmitBlocEvent_SubmitNow getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<CommonSubmitBlocEvent_SubmitNow>(
-          create);
+          CommonSubmitBlocEvent_SubmitNow.$_createMessage);
   static CommonSubmitBlocEvent_SubmitNow? _defaultInstance;
 }
 
@@ -266,7 +284,7 @@ class CommonSubmitBlocEvent extends $pb.GeneratedMessage {
     $core.bool? isFormValid,
     CommonSubmitBlocEvent_SubmitNow? submit,
   }) {
-    final result = create();
+    final result = CommonSubmitBlocEvent._();
     if (updatedPayload != null) result.updatedPayload = updatedPayload;
     if (isFormValid != null) result.isFormValid = isFormValid;
     if (submit != null) result.submit = submit;
@@ -277,10 +295,10 @@ class CommonSubmitBlocEvent extends $pb.GeneratedMessage {
 
   factory CommonSubmitBlocEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CommonSubmitBlocEvent()..mergeFromBuffer(data, registry);
   factory CommonSubmitBlocEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CommonSubmitBlocEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, CommonSubmitBlocEvent_EventType>
       _CommonSubmitBlocEvent_EventTypeByTag = {
@@ -291,13 +309,13 @@ class CommonSubmitBlocEvent extends $pb.GeneratedMessage {
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CommonSubmitBlocEvent',
-      createEmptyInstance: create)
+      createEmptyInstance: CommonSubmitBlocEvent.$_createMessage)
     ..oo(0, [2, 3, 4])
     ..aOS(2, _omitFieldNames ? '' : 'updatedPayload',
         protoName: 'updatedPayload')
     ..aOB(3, _omitFieldNames ? '' : 'isFormValid', protoName: 'isFormValid')
     ..aOM<CommonSubmitBlocEvent_SubmitNow>(4, _omitFieldNames ? '' : 'submit',
-        subBuilder: CommonSubmitBlocEvent_SubmitNow.create)
+        subBuilder: CommonSubmitBlocEvent_SubmitNow.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -312,12 +330,16 @@ class CommonSubmitBlocEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CommonSubmitBlocEvent() / CommonSubmitBlocEvent.new instead')
   static CommonSubmitBlocEvent create() => CommonSubmitBlocEvent._();
+  static $pb.GeneratedMessage $_createMessage() => CommonSubmitBlocEvent._();
   @$core.override
-  CommonSubmitBlocEvent createEmptyInstance() => create();
+  CommonSubmitBlocEvent createEmptyInstance() => CommonSubmitBlocEvent._();
   @$core.pragma('dart2js:noInline')
   static CommonSubmitBlocEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CommonSubmitBlocEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<CommonSubmitBlocEvent>(
+          CommonSubmitBlocEvent.$_createMessage);
   static CommonSubmitBlocEvent? _defaultInstance;
 
   @$pb.TagNumber(2)
@@ -365,7 +387,7 @@ class CommonSubmitBlocState_SubmitProgress extends $pb.GeneratedMessage {
     $core.int? count,
     $core.int? total,
   }) {
-    final result = create();
+    final result = CommonSubmitBlocState_SubmitProgress._();
     if (count != null) result.count = count;
     if (total != null) result.total = total;
     return result;
@@ -376,14 +398,14 @@ class CommonSubmitBlocState_SubmitProgress extends $pb.GeneratedMessage {
   factory CommonSubmitBlocState_SubmitProgress.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CommonSubmitBlocState_SubmitProgress()..mergeFromBuffer(data, registry);
   factory CommonSubmitBlocState_SubmitProgress.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CommonSubmitBlocState_SubmitProgress()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CommonSubmitBlocState.SubmitProgress',
-      createEmptyInstance: create)
+      createEmptyInstance: CommonSubmitBlocState_SubmitProgress.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'count')
     ..aI(2, _omitFieldNames ? '' : 'total')
     ..hasRequiredFields = false;
@@ -401,14 +423,20 @@ class CommonSubmitBlocState_SubmitProgress extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CommonSubmitBlocState_SubmitProgress() / CommonSubmitBlocState_SubmitProgress.new instead')
   static CommonSubmitBlocState_SubmitProgress create() =>
       CommonSubmitBlocState_SubmitProgress._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CommonSubmitBlocState_SubmitProgress._();
   @$core.override
-  CommonSubmitBlocState_SubmitProgress createEmptyInstance() => create();
+  CommonSubmitBlocState_SubmitProgress createEmptyInstance() =>
+      CommonSubmitBlocState_SubmitProgress._();
   @$core.pragma('dart2js:noInline')
   static CommonSubmitBlocState_SubmitProgress getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          CommonSubmitBlocState_SubmitProgress>(create);
+              CommonSubmitBlocState_SubmitProgress>(
+          CommonSubmitBlocState_SubmitProgress.$_createMessage);
   static CommonSubmitBlocState_SubmitProgress? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -436,7 +464,7 @@ class CommonSubmitBlocState extends $pb.GeneratedMessage {
     CommonSubmitBlocState_ErrorCode? errorCode,
     CommonSubmitBlocState_SubmitProgress? progress,
   }) {
-    final result = create();
+    final result = CommonSubmitBlocState._();
     if (state != null) result.state = state;
     if (errorCode != null) result.errorCode = errorCode;
     if (progress != null) result.progress = progress;
@@ -447,14 +475,14 @@ class CommonSubmitBlocState extends $pb.GeneratedMessage {
 
   factory CommonSubmitBlocState.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CommonSubmitBlocState()..mergeFromBuffer(data, registry);
   factory CommonSubmitBlocState.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CommonSubmitBlocState()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CommonSubmitBlocState',
-      createEmptyInstance: create)
+      createEmptyInstance: CommonSubmitBlocState.$_createMessage)
     ..aE<CommonSubmitBlocState_State>(1, _omitFieldNames ? '' : 'state',
         enumValues: CommonSubmitBlocState_State.values)
     ..aE<CommonSubmitBlocState_ErrorCode>(8, _omitFieldNames ? '' : 'errorCode',
@@ -462,7 +490,7 @@ class CommonSubmitBlocState extends $pb.GeneratedMessage {
         enumValues: CommonSubmitBlocState_ErrorCode.values)
     ..aOM<CommonSubmitBlocState_SubmitProgress>(
         9, _omitFieldNames ? '' : 'progress',
-        subBuilder: CommonSubmitBlocState_SubmitProgress.create)
+        subBuilder: CommonSubmitBlocState_SubmitProgress.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -477,12 +505,16 @@ class CommonSubmitBlocState extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CommonSubmitBlocState() / CommonSubmitBlocState.new instead')
   static CommonSubmitBlocState create() => CommonSubmitBlocState._();
+  static $pb.GeneratedMessage $_createMessage() => CommonSubmitBlocState._();
   @$core.override
-  CommonSubmitBlocState createEmptyInstance() => create();
+  CommonSubmitBlocState createEmptyInstance() => CommonSubmitBlocState._();
   @$core.pragma('dart2js:noInline')
   static CommonSubmitBlocState getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CommonSubmitBlocState>(create);
+      $pb.GeneratedMessage.$_defaultFor<CommonSubmitBlocState>(
+          CommonSubmitBlocState.$_createMessage);
   static CommonSubmitBlocState? _defaultInstance;
 
   @$pb.TagNumber(1)

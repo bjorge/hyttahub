@@ -22,7 +22,7 @@ class BloomFilter extends $pb.GeneratedMessage {
     $core.int? size,
     $core.int? hashCount,
   }) {
-    final result = create();
+    final result = BloomFilter._();
     if (bitArray != null) result.bitArray = bitArray;
     if (size != null) result.size = size;
     if (hashCount != null) result.hashCount = hashCount;
@@ -33,14 +33,14 @@ class BloomFilter extends $pb.GeneratedMessage {
 
   factory BloomFilter.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BloomFilter()..mergeFromBuffer(data, registry);
   factory BloomFilter.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BloomFilter()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BloomFilter',
-      createEmptyInstance: create)
+      createEmptyInstance: BloomFilter.$_createMessage)
     ..a<$core.List<$core.int>>(
         1, _omitFieldNames ? '' : 'bitArray', $pb.PbFieldType.OY)
     ..aI(2, _omitFieldNames ? '' : 'size')
@@ -58,12 +58,15 @@ class BloomFilter extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BloomFilter() / BloomFilter.new instead')
   static BloomFilter create() => BloomFilter._();
+  static $pb.GeneratedMessage $_createMessage() => BloomFilter._();
   @$core.override
-  BloomFilter createEmptyInstance() => create();
+  BloomFilter createEmptyInstance() => BloomFilter._();
   @$core.pragma('dart2js:noInline')
-  static BloomFilter getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BloomFilter>(create);
+  static BloomFilter getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<BloomFilter>(
+          BloomFilter.$_createMessage);
   static BloomFilter? _defaultInstance;
 
   @$pb.TagNumber(1)

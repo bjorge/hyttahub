@@ -26,7 +26,7 @@ class MarkForDeletion extends $pb.GeneratedMessage {
     MarkForDeletion_DeleteReason? deleteReason,
     $core.int? author,
   }) {
-    final result = create();
+    final result = MarkForDeletion._();
     if (deleteReason != null) result.deleteReason = deleteReason;
     if (author != null) result.author = author;
     return result;
@@ -36,14 +36,14 @@ class MarkForDeletion extends $pb.GeneratedMessage {
 
   factory MarkForDeletion.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      MarkForDeletion()..mergeFromBuffer(data, registry);
   factory MarkForDeletion.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      MarkForDeletion()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'MarkForDeletion',
-      createEmptyInstance: create)
+      createEmptyInstance: MarkForDeletion.$_createMessage)
     ..aE<MarkForDeletion_DeleteReason>(1, _omitFieldNames ? '' : 'deleteReason',
         protoName: 'deleteReason',
         enumValues: MarkForDeletion_DeleteReason.values)
@@ -61,12 +61,15 @@ class MarkForDeletion extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MarkForDeletion() / MarkForDeletion.new instead')
   static MarkForDeletion create() => MarkForDeletion._();
+  static $pb.GeneratedMessage $_createMessage() => MarkForDeletion._();
   @$core.override
-  MarkForDeletion createEmptyInstance() => create();
+  MarkForDeletion createEmptyInstance() => MarkForDeletion._();
   @$core.pragma('dart2js:noInline')
-  static MarkForDeletion getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<MarkForDeletion>(create);
+  static MarkForDeletion getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<MarkForDeletion>(
+          MarkForDeletion.$_createMessage);
   static MarkForDeletion? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -93,7 +96,7 @@ class MarkForCopy extends $pb.GeneratedMessage {
     $core.int? author,
     $core.int? upToVersion,
   }) {
-    final result = create();
+    final result = MarkForCopy._();
     if (author != null) result.author = author;
     if (upToVersion != null) result.upToVersion = upToVersion;
     return result;
@@ -103,14 +106,14 @@ class MarkForCopy extends $pb.GeneratedMessage {
 
   factory MarkForCopy.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      MarkForCopy()..mergeFromBuffer(data, registry);
   factory MarkForCopy.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      MarkForCopy()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'MarkForCopy',
-      createEmptyInstance: create)
+      createEmptyInstance: MarkForCopy.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'author')
     ..aI(2, _omitFieldNames ? '' : 'upToVersion', protoName: 'upToVersion')
     ..hasRequiredFields = false;
@@ -126,12 +129,15 @@ class MarkForCopy extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MarkForCopy() / MarkForCopy.new instead')
   static MarkForCopy create() => MarkForCopy._();
+  static $pb.GeneratedMessage $_createMessage() => MarkForCopy._();
   @$core.override
-  MarkForCopy createEmptyInstance() => create();
+  MarkForCopy createEmptyInstance() => MarkForCopy._();
   @$core.pragma('dart2js:noInline')
-  static MarkForCopy getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<MarkForCopy>(create);
+  static MarkForCopy getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<MarkForCopy>(
+          MarkForCopy.$_createMessage);
   static MarkForCopy? _defaultInstance;
 
   @$pb.TagNumber(1)
