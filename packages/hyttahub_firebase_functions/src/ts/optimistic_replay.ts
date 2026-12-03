@@ -110,6 +110,8 @@ export interface OptimisticBlocEvent_WriteCompleted {
   success: boolean;
   /** CommonSubmitBlocState.ErrorCode */
   errorCode: number;
+  /** failed: another event already holds this version */
+  versionTaken: boolean;
 }
 
 export interface OptimisticBlocEvent_PendingTimeoutFired {
@@ -552,7 +554,7 @@ export const OptimisticBlocEvent_AuthoritativeUpdated = {
 };
 
 function createBaseOptimisticBlocEvent_WriteCompleted(): OptimisticBlocEvent_WriteCompleted {
-  return { version: 0, success: false, errorCode: 0 };
+  return { version: 0, success: false, errorCode: 0, versionTaken: false };
 }
 
 export const OptimisticBlocEvent_WriteCompleted = {
@@ -565,6 +567,9 @@ export const OptimisticBlocEvent_WriteCompleted = {
     }
     if (message.errorCode !== 0) {
       writer.uint32(24).int32(message.errorCode);
+    }
+    if (message.versionTaken !== false) {
+      writer.uint32(32).bool(message.versionTaken);
     }
     return writer;
   },
@@ -597,6 +602,13 @@ export const OptimisticBlocEvent_WriteCompleted = {
 
           message.errorCode = reader.int32();
           continue;
+        case 4:
+          if (tag !== 32) {
+            break;
+          }
+
+          message.versionTaken = reader.bool();
+          continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -611,6 +623,7 @@ export const OptimisticBlocEvent_WriteCompleted = {
       version: isSet(object.version) ? globalThis.Number(object.version) : 0,
       success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
       errorCode: isSet(object.errorCode) ? globalThis.Number(object.errorCode) : 0,
+      versionTaken: isSet(object.versionTaken) ? globalThis.Boolean(object.versionTaken) : false,
     };
   },
 
@@ -624,6 +637,9 @@ export const OptimisticBlocEvent_WriteCompleted = {
     }
     if (message.errorCode !== 0) {
       obj.errorCode = Math.round(message.errorCode);
+    }
+    if (message.versionTaken !== false) {
+      obj.versionTaken = message.versionTaken;
     }
     return obj;
   },
@@ -640,6 +656,7 @@ export const OptimisticBlocEvent_WriteCompleted = {
     message.version = object.version ?? 0;
     message.success = object.success ?? false;
     message.errorCode = object.errorCode ?? 0;
+    message.versionTaken = object.versionTaken ?? false;
     return message;
   },
 };

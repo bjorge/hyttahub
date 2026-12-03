@@ -52,6 +52,10 @@ class FakeWriter extends EventWriter {
   int reconnects = 0;
   bool throwSynchronously = false;
 
+  /// What [readVersion] finds in storage, by version.
+  final Map<int, String> stored = {};
+  bool readFails = false;
+
   @override
   Future<void> write({
     required String siteId,
@@ -69,6 +73,15 @@ class FakeWriter extends EventWriter {
       error is PermissionError
       ? CommonSubmitBlocState_ErrorCode.permissionDenied
       : CommonSubmitBlocState_ErrorCode.networkError;
+
+  @override
+  Future<String?> readVersion({
+    required String siteId,
+    required int version,
+  }) async {
+    if (readFails) throw StateError('still offline');
+    return stored[version];
+  }
 
   @override
   Future<void> reconnectRealtime() async => reconnects++;
@@ -593,44 +606,91 @@ void main() {
       });
     });
 
-    test('an abandoned write that fails gives its version back', () {
+    test('an abandoned in-flight write does not raise the floor', () {
       run((h) {
         h.submit('a'); // v1 in flight
         h.async.elapse(const Duration(seconds: 15));
-        h.fail(0);
-        h.submit('b');
-        expect(h.writer.calls.last.version, 1); // no hole left at v1
+        h.submit('b'); // numbered as if v1 never lands
+        expect(h.meta.pending.single.version, 1);
+        expect(h.writer.calls, hasLength(1)); // gate held
       });
     });
 
-    test('an abandoned write that fails after a later allocation keeps it', () {
-      run((h) {
-        h.submit('a'); // v1 in flight
-        h.async.elapse(const Duration(seconds: 15));
-        h.submit('b'); // v2, queued behind the held gate
-        h.fail(0);
-        expect(h.writer.calls.map((c) => c.version), [1, 2]);
-      });
-    });
+    test(
+      'moves queued behind an abandoned write that fails keep its version',
+      () {
+        run((h) {
+          h.submit('a'); // v1 in flight
+          h.async.elapse(const Duration(seconds: 15));
+          h.submit('b'); // v1, queued behind the held gate
+          h.fail(0); // never landed
+          expect(h.writer.calls.map((c) => c.version), [1, 1]); // no hole
+        });
+      },
+    );
 
-    test('an abandoned write holds the gate until it settles', () {
+    test('an abandoned write that lands moves queued moves past it', () {
       run((h) {
         h.submit('a'); // v1 in flight
         h.async.elapse(const Duration(seconds: 15));
         expect(h.meta.status, SyncStatus.SYNC_STATUS_TIMED_OUT);
 
-        h.submit('b');
+        h.submit('b'); // v1, queued
+        h.submit('c'); // v2, queued
         expect(h.writer.calls, hasLength(1)); // gate held
 
         h.succeed(0); // v1 landed after all
+        expect(h.meta.pending.map((p) => p.version), [2, 3]);
         expect(h.writer.calls.map((c) => c.version), [1, 2]);
-        // The late success did not resurrect anything.
-        expect(h.meta.pending.single.version, 2);
+        // Re-encoded under the new version.
+        final written = SiteEvent.fromBuffer(
+          base64Decode(h.writer.calls[1].encoded),
+        );
+        expect(written.version, 2);
+        expect(h.meta.pending.first.encoded, h.writer.calls[1].encoded);
+        // Still predicted on top.
+        expect(h.text, 'bc');
 
         // Its echo is adopted as authoritative.
         h.echo(1);
         expect(h.meta.status, SyncStatus.SYNC_STATUS_PENDING);
+        expect(h.text, 'abc');
+        h.succeed(1);
+        h.echo(2);
+        h.succeed(2);
+        h.echo(3);
+        expect(h.meta.status, SyncStatus.SYNC_STATUS_SYNCED);
+        expect(h.meta.rollbackSeq, 1); // only the timeout
+      });
+    });
+
+    test('an abandoned write whose echo beats its ack', () {
+      run((h) {
+        h.submit('a'); // v1 in flight
+        h.async.elapse(const Duration(seconds: 15));
+        h.submit('b'); // v1, queued
+
+        h.echo(1); // our abandoned v1 landed: not a conflict with b
+        expect(h.meta.rollbackSeq, 1);
+        expect(h.meta.status, SyncStatus.SYNC_STATUS_PENDING);
+        expect(h.meta.pending.single.version, 2);
+        expect(h.writer.calls.map((c) => c.version), [1, 2]); // gate reopened
         expect(h.text, 'ab');
+
+        h.succeed(0); // the late ack is ignored
+        expect(h.writer.calls, hasLength(2));
+      });
+    });
+
+    test('an abandoned write that loses to another event moves past it', () {
+      run((h) {
+        h.submit('a'); // v1 in flight
+        h.async.elapse(const Duration(seconds: 15));
+        h.submit('b'); // v1, queued
+        h.writer.stored[1] = 'someone else';
+        h.fail(0); // read-back finds v1 taken
+        expect(h.meta.pending.single.version, 2);
+        expect(h.writer.calls.map((c) => c.version), [1, 2]);
       });
     });
 
@@ -638,19 +698,64 @@ void main() {
       run((h) {
         h.submit('a'); // v1 in flight, never settles
         h.async.elapse(const Duration(seconds: 15));
-        h.submit('b'); // allocated past v1, which may still land
-        expect(h.meta.pending.single.version, 2);
+        h.submit('b');
         expect(h.writer.calls, hasLength(1));
 
         h.async.elapse(const Duration(seconds: 9));
         expect(h.writer.calls, hasLength(1));
         h.async.elapse(const Duration(seconds: 1)); // cap reached
-        expect(h.writer.calls.map((c) => c.version), [1, 2]);
+        // Unknown outcome: b keeps v1. If a lands late, b is rejected (a
+        // conflict) rather than a hole being left.
+        expect(h.writer.calls.map((c) => c.version), [1, 1]);
 
         // A late settlement of the released write is ignored.
         h.writer.calls[0].succeed();
         h.settle();
         expect(h.writer.calls, hasLength(2));
+      });
+    });
+
+    test('a write rejected because its version is taken is a conflict', () {
+      run((h) {
+        h.submit('a');
+        h.submit('b');
+        h.writer.stored[1] = 'someone else';
+        h.fail(0, PermissionError()); // how Firestore reports it
+        expect(h.meta.status, SyncStatus.SYNC_STATUS_CONFLICT);
+        expect(h.meta.errorCode, 0);
+        expect(h.meta.pending, isEmpty);
+        expect(h.writer.calls, hasLength(1)); // b never written
+
+        h.async.elapse(const Duration(seconds: 4));
+        expect(h.meta.status, SyncStatus.SYNC_STATUS_SYNCED);
+
+        // v1 exists, so the next move goes past it.
+        h.submit('c');
+        expect(h.writer.calls.last.version, 2);
+      });
+    });
+
+    test('a write that failed but actually landed counts as written', () {
+      run((h) {
+        h.submit('a');
+        h.submit('b');
+        h.writer.stored[1] = h.writer.calls[0].encoded;
+        h.fail(0); // e.g. the response was lost after the commit
+        expect(h.meta.status, SyncStatus.SYNC_STATUS_PENDING);
+        expect(h.meta.rollbackSeq, 0);
+        expect(h.meta.pending.first.written, isTrue);
+        expect(h.writer.calls.map((c) => c.version), [1, 2]);
+        h.echo(1);
+        expect(h.text, 'ab');
+      });
+    });
+
+    test('a failed read-back is an ordinary error', () {
+      run((h) {
+        h.submit('a');
+        h.writer.readFails = true;
+        h.fail(0);
+        expect(h.meta.status, SyncStatus.SYNC_STATUS_ERROR);
       });
     });
 

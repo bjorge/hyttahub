@@ -27,6 +27,14 @@ abstract class EventWriter {
   /// Maps a failure thrown by [write] to an error code.
   CommonSubmitBlocState_ErrorCode errorCodeFor(Object error);
 
+  /// The base64 `SiteEvent` stored at [version], or null if there is none.
+  ///
+  /// Read after a failed [write] to tell what actually happened, without
+  /// relying on backend-specific errors: our own event means the write landed
+  /// after all; another event means the version was taken (backends reject a
+  /// write over an existing event); nothing means it genuinely failed.
+  Future<String?> readVersion({required String siteId, required int version});
+
   /// Asks the realtime transport to reconnect after an echo never arrived.
   /// A no-op for backends whose listeners heal themselves.
   Future<void> reconnectRealtime();
@@ -57,6 +65,19 @@ class StorageEventWriter extends EventWriter {
       docVersion: version,
       docTimeStamp: s.serverTimestamp,
     });
+  }
+
+  @override
+  Future<String?> readVersion({
+    required String siteId,
+    required int version,
+  }) async {
+    final doc = await storage.getDocument(
+      collectionSiteEventsPath(siteId),
+      version.toString(),
+    );
+    final payload = doc?[docPayload];
+    return payload is String ? payload : null;
   }
 
   @override

@@ -57,6 +57,12 @@ class FailingWriter extends EventWriter {
       CommonSubmitBlocState_ErrorCode.networkError;
 
   @override
+  Future<String?> readVersion({
+    required String siteId,
+    required int version,
+  }) async => null;
+
+  @override
   Future<void> reconnectRealtime() async {}
 }
 

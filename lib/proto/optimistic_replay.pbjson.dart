@@ -128,6 +128,7 @@ const OptimisticBlocEvent_WriteCompleted$json = {
     {'1': 'version', '3': 1, '4': 1, '5': 5, '10': 'version'},
     {'1': 'success', '3': 2, '4': 1, '5': 8, '10': 'success'},
     {'1': 'error_code', '3': 3, '4': 1, '5': 5, '10': 'errorCode'},
+    {'1': 'version_taken', '3': 4, '4': 1, '5': 8, '10': 'versionTaken'},
   ],
 };
 
@@ -168,12 +169,13 @@ final $typed_data.Uint8List optimisticBlocEventDescriptor = $convert.base64Decod
     'bWlzdGljQmxvY0V2ZW50LldyaXRlR2F0ZVRpbWVvdXRIAFIQd3JpdGVHYXRlVGltZW91dBp5Cg'
     'tTdWJtaXRFdmVudBIUCgVldmVudBgBIAEoDFIFZXZlbnQSHQoKYXdhaXRfZWNobxgCIAEoCFIJ'
     'YXdhaXRFY2hvEiMKDXJlcG9ydF9lcnJvcnMYAyABKAhSDHJlcG9ydEVycm9ycxIQCgN0YWcYBC'
-    'ABKAlSA3RhZxoWChRBdXRob3JpdGF0aXZlVXBkYXRlZBpjCg5Xcml0ZUNvbXBsZXRlZBIYCgd2'
-    'ZXJzaW9uGAEgASgFUgd2ZXJzaW9uEhgKB3N1Y2Nlc3MYAiABKAhSB3N1Y2Nlc3MSHQoKZXJyb3'
-    'JfY29kZRgDIAEoBVIJZXJyb3JDb2RlGjIKE1BlbmRpbmdUaW1lb3V0RmlyZWQSGwoJYXJtZWRf'
-    'c2VxGAEgASgFUghhcm1lZFNlcRozCg5JbmRpY2F0b3JEZWNheRIhCgxyb2xsYmFja19zZXEYAS'
-    'ABKAVSC3JvbGxiYWNrU2VxGiwKEFdyaXRlR2F0ZVRpbWVvdXQSGAoHdmVyc2lvbhgBIAEoBVIH'
-    'dmVyc2lvbkIMCgpldmVudF90eXBl');
+    'ABKAlSA3RhZxoWChRBdXRob3JpdGF0aXZlVXBkYXRlZBqIAQoOV3JpdGVDb21wbGV0ZWQSGAoH'
+    'dmVyc2lvbhgBIAEoBVIHdmVyc2lvbhIYCgdzdWNjZXNzGAIgASgIUgdzdWNjZXNzEh0KCmVycm'
+    '9yX2NvZGUYAyABKAVSCWVycm9yQ29kZRIjCg12ZXJzaW9uX3Rha2VuGAQgASgIUgx2ZXJzaW9u'
+    'VGFrZW4aMgoTUGVuZGluZ1RpbWVvdXRGaXJlZBIbCglhcm1lZF9zZXEYASABKAVSCGFybWVkU2'
+    'VxGjMKDkluZGljYXRvckRlY2F5EiEKDHJvbGxiYWNrX3NlcRgBIAEoBVILcm9sbGJhY2tTZXEa'
+    'LAoQV3JpdGVHYXRlVGltZW91dBIYCgd2ZXJzaW9uGAEgASgFUgd2ZXJzaW9uQgwKCmV2ZW50X3'
+    'R5cGU=');
 
 @$core.Deprecated('Use pendingSubmissionDescriptor instead')
 const PendingSubmission$json = {

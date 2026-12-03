@@ -176,11 +176,13 @@ class OptimisticBlocEvent_WriteCompleted extends $pb.GeneratedMessage {
     $core.int? version,
     $core.bool? success,
     $core.int? errorCode,
+    $core.bool? versionTaken,
   }) {
     final result = OptimisticBlocEvent_WriteCompleted._();
     if (version != null) result.version = version;
     if (success != null) result.success = success;
     if (errorCode != null) result.errorCode = errorCode;
+    if (versionTaken != null) result.versionTaken = versionTaken;
     return result;
   }
 
@@ -200,6 +202,7 @@ class OptimisticBlocEvent_WriteCompleted extends $pb.GeneratedMessage {
     ..aI(1, _omitFieldNames ? '' : 'version')
     ..aOB(2, _omitFieldNames ? '' : 'success')
     ..aI(3, _omitFieldNames ? '' : 'errorCode')
+    ..aOB(4, _omitFieldNames ? '' : 'versionTaken')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -256,6 +259,15 @@ class OptimisticBlocEvent_WriteCompleted extends $pb.GeneratedMessage {
   $core.bool hasErrorCode() => $_has(2);
   @$pb.TagNumber(3)
   void clearErrorCode() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get versionTaken => $_getBF(3);
+  @$pb.TagNumber(4)
+  set versionTaken($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasVersionTaken() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearVersionTaken() => $_clearField(4);
 }
 
 class OptimisticBlocEvent_PendingTimeoutFired extends $pb.GeneratedMessage {

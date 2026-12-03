@@ -34,6 +34,7 @@ message OptimisticBlocEvent {
     int32 version = 1;
     bool success = 2;
     int32 error_code = 3;            // CommonSubmitBlocState.ErrorCode
+    bool version_taken = 4;          // failed: another event already holds this version
   }
   message PendingTimeoutFired { int32 armed_seq = 1; }   // ignore if stale
   message IndicatorDecay { int32 rollback_seq = 1; }     // ignore if superseded

@@ -33,10 +33,12 @@ class _Entry {
     required this.tag,
     required this.author,
     required this.event,
+    required this.appEvent,
   });
 
-  final int version;
-  final String encoded;
+  /// Mutable only while unwritten: see [BaseOptimisticBloc._renumberQueued].
+  int version;
+  String encoded;
   final bool optimistic;
   final bool reportErrors;
   final String tag;
@@ -44,6 +46,9 @@ class _Entry {
 
   /// Decoded once at submit, so re-folding never re-parses bytes.
   final GeneratedMessage event;
+
+  /// The packed app event, kept to re-encode under a new version.
+  final Uint8List appEvent;
   bool written = false;
 
   PendingSubmission toProto() => PendingSubmission(
@@ -220,13 +225,13 @@ abstract class BaseOptimisticBloc<
   int? _inFlightVersion;
   bool _inFlightAbandoned = false;
 
-  /// Lowest version the next allocation may use, minus one: versions of
-  /// abandoned writes that are (or may be) in storage.
+  /// Highest version known to be in storage that the replay may not show
+  /// yet: acknowledged writes that were rolled back. Only versions known to
+  /// exist raise it, so allocation never skips a version.
   int _abandonedFloor = 0;
 
-  /// [_abandonedFloor] before an in-flight write was abandoned, restored if
-  /// that write turns out to have failed.
-  int? _floorBeforeAbandon;
+  /// The payload of the abandoned in-flight write, to recognise its echo.
+  String? _abandonedEncoded;
 
   int _armedSeq = 0;
   Timer? _pendingTimer;
@@ -253,6 +258,7 @@ abstract class BaseOptimisticBloc<
       case OptimisticBlocEvent_EventType.authoritative:
         _reconcile();
         _emit(emit);
+        _drain();
       case OptimisticBlocEvent_EventType.writeCompleted:
         _onWriteCompleted(event.writeCompleted, emit);
       case OptimisticBlocEvent_EventType.pendingTimeout:
@@ -302,25 +308,20 @@ abstract class BaseOptimisticBloc<
     }
 
     final version = _allocateVersion();
-    final siteEvent = SiteEvent(
-      version: version,
-      author: author,
-      appEvent: packAppEventWrapper(
-        Uint8List.fromList(adapter.encodeAppEventErased(decoded)),
-      ),
-    );
+    final appEvent = Uint8List.fromList(adapter.encodeAppEventErased(decoded));
     final optimistic =
         !submit.awaitEcho &&
         adapter.policyErased(decoded) == PredictionPolicy.optimistic;
 
     final entry = _Entry(
       version: version,
-      encoded: base64Encode(siteEvent.writeToBuffer()),
+      encoded: _encode(version, author, appEvent),
       optimistic: optimistic,
       reportErrors: submit.reportErrors,
       tag: submit.tag,
       author: author,
       event: decoded,
+      appEvent: appEvent,
     );
     _pending.add(entry);
 
@@ -362,6 +363,48 @@ abstract class BaseOptimisticBloc<
   static int _lastVersionOf(Map<int, String> events) =>
       events.keys.fold(0, (p, e) => e > p ? e : p);
 
+  static String _encode(int version, int author, Uint8List appEvent) =>
+      base64Encode(
+        SiteEvent(
+          version: version,
+          author: author,
+          appEvent: packAppEventWrapper(appEvent),
+        ).writeToBuffer(),
+      );
+
+  /// Records that [version] is known to be in storage, and moves any queued
+  /// entries at or below it up past it.
+  void _versionExists(int version) {
+    _abandonedFloor = math.max(_abandonedFloor, version);
+    _renumberQueued();
+  }
+
+  /// Renumbers pending entries that collide with a version known to exist.
+  ///
+  /// Only called while the write gate was held for an abandoned write, so
+  /// every pending entry is unwritten and none is in flight: nothing has
+  /// been sent under the old numbers, and re-encoding them is safe.
+  void _renumberQueued() {
+    if (_pending.isEmpty || _pending.first.version > _abandonedFloor) return;
+    assert(_pending.every((e) => !e.written));
+    var next =
+        [
+          _siteReplay.state.lastVersion,
+          _lastVersionOf(replayEventsMap(_appReplay.state)),
+          _abandonedFloor,
+        ].reduce(math.max) +
+        1;
+    final remap = <int, int>{};
+    for (final e in _pending) {
+      remap[e.version] = next;
+      e.version = next;
+      e.encoded = _encode(next, e.author, e.appEvent);
+      next++;
+    }
+    _foldVersions = [for (final v in _foldVersions) remap[v] ?? v];
+    _log('renumbered queued entries: $remap');
+  }
+
   // ── Write queue ─────────────────────────────────────────────────────────
 
   /// Starts the next unwritten entry's write, if the gate is open.
@@ -377,15 +420,12 @@ abstract class BaseOptimisticBloc<
     if (next == null) return;
 
     final version = next.version;
+    final encoded = next.encoded;
     _inFlightVersion = version;
     _inFlightAbandoned = false;
 
     Future.sync(
-      () => writer.write(
-        siteId: siteId,
-        version: version,
-        encoded: next!.encoded,
-      ),
+      () => writer.write(siteId: siteId, version: version, encoded: encoded),
     ).then(
       (_) {
         if (isClosed) return;
@@ -398,9 +438,28 @@ abstract class BaseOptimisticBloc<
           ),
         );
       },
-      onError: (Object error) {
+      onError: (Object error) async {
         _log('write v$version failed: $error');
+        // What is stored there now says what really happened.
+        String? stored;
+        try {
+          stored = await writer.readVersion(siteId: siteId, version: version);
+        } catch (e) {
+          _log('read-back of v$version failed: $e');
+        }
         if (isClosed) return;
+        if (stored == encoded) {
+          _log('write v$version landed after all');
+          add(
+            OptimisticBlocEvent(
+              writeCompleted: OptimisticBlocEvent_WriteCompleted(
+                version: version,
+                success: true,
+              ),
+            ),
+          );
+          return;
+        }
         int code;
         try {
           code = writer.errorCodeFor(error).value;
@@ -413,6 +472,7 @@ abstract class BaseOptimisticBloc<
               version: version,
               success: false,
               errorCode: code,
+              versionTaken: stored != null,
             ),
           ),
         );
@@ -432,15 +492,15 @@ abstract class BaseOptimisticBloc<
     _gateTimer = null;
 
     if (_inFlightAbandoned) {
-      // Purged while in flight; the floor was raised past it in case it
-      // landed. If it did, its echo is simply adopted as authoritative.
+      // Purged while in flight. Moves queued meanwhile were numbered as if
+      // it never lands, so a failure needs nothing. If the version is now
+      // taken (by it or anyone), move them past it; an echo of our own is
+      // simply adopted as authoritative.
       _inFlightAbandoned = false;
-      final floorBefore = _floorBeforeAbandon;
-      _floorBeforeAbandon = null;
-      if (!done.success && floorBefore != null && _pending.isEmpty) {
-        // It never landed and nothing was allocated above it meanwhile:
-        // give the version back rather than leave a hole in the log.
-        _abandonedFloor = floorBefore;
+      _abandonedEncoded = null;
+      if (done.success || done.versionTaken) {
+        _versionExists(version);
+        _emit(emit);
       }
       _drain();
       return;
@@ -461,11 +521,19 @@ abstract class BaseOptimisticBloc<
     }
 
     // Never write v+1 after v failed: purge everything.
-    _log('rollback: write v$version failed (code ${done.errorCode})');
-    final silent = !_pending[index].reportErrors;
-    _rollback(SyncStatus.SYNC_STATUS_ERROR);
-    _errorCode = done.errorCode;
-    _silentError = silent;
+    if (done.versionTaken) {
+      // Another event got there first: the server won, as for a conflict
+      // seen through the echo (which may well arrive after this).
+      _log('rollback: v$version already taken');
+      _abandonedFloor = math.max(_abandonedFloor, version);
+      _rollback(SyncStatus.SYNC_STATUS_CONFLICT);
+    } else {
+      _log('rollback: write v$version failed (code ${done.errorCode})');
+      final silent = !_pending[index].reportErrors;
+      _rollback(SyncStatus.SYNC_STATUS_ERROR);
+      _errorCode = done.errorCode;
+      _silentError = silent;
+    }
     _emit(emit);
     _drain();
   }
@@ -473,8 +541,9 @@ abstract class BaseOptimisticBloc<
   void _onWriteGateTimeout(int version) {
     if (version != _inFlightVersion || !_inFlightAbandoned) return;
     _log('abandoned write v$version never settled; reopening the gate');
-    // Unknown outcome: it may still land, so the raised floor stays.
-    _floorBeforeAbandon = null;
+    // Unknown outcome. The floor stays put: if it lands late, the next write
+    // at its version is rejected (a conflict), which beats leaving a hole.
+    _abandonedEncoded = null;
     _inFlightVersion = null;
     _inFlightAbandoned = false;
     _gateTimer = null;
@@ -501,6 +570,23 @@ abstract class BaseOptimisticBloc<
     final events = replayEventsMap(replay);
     final lastVersion = _lastVersionOf(events);
     _authoritativeVersion = lastVersion;
+
+    // Our abandoned write landed and its echo beat the acknowledgement: the
+    // write is done, so reopen the gate and move queued entries past it
+    // instead of treating them as conflicting with our own event.
+    final abandoned = _inFlightVersion;
+    if (_inFlightAbandoned &&
+        abandoned != null &&
+        _abandonedEncoded != null &&
+        events[abandoned] == _abandonedEncoded) {
+      _log('abandoned write v$abandoned landed');
+      _inFlightVersion = null;
+      _inFlightAbandoned = false;
+      _abandonedEncoded = null;
+      _gateTimer?.cancel();
+      _gateTimer = null;
+      _versionExists(abandoned);
+    }
 
     var confirmed = 0;
     var conflict = false;
@@ -620,14 +706,17 @@ abstract class BaseOptimisticBloc<
     for (final e in _pending) {
       if (e.written) _abandonedFloor = math.max(_abandonedFloor, e.version);
     }
-    // A write still in flight may land: move the floor past it so the next
-    // move does not collide with it, and keep the gate closed until it
-    // settles, capped by [abandonedWriteCap].
+    // A write still in flight may land. Keep the gate closed until it
+    // settles, capped by [abandonedWriteCap], but do not number past it:
+    // only versions known to exist raise the floor, so this client never
+    // leaves a hole. If it lands, queued moves are renumbered past it.
     final inFlight = _inFlightVersion;
     if (inFlight != null && !_inFlightAbandoned) {
       _inFlightAbandoned = true;
-      _floorBeforeAbandon = _abandonedFloor;
-      _abandonedFloor = math.max(_abandonedFloor, inFlight);
+      _abandonedEncoded = null;
+      for (final e in _pending) {
+        if (e.version == inFlight) _abandonedEncoded = e.encoded;
+      }
       _gateTimer?.cancel();
       _gateTimer = Timer(abandonedWriteCap, () {
         if (isClosed) return;
