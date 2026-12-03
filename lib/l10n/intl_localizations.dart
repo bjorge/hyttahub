@@ -1359,6 +1359,72 @@ abstract class HyttaHubLocalizations {
   /// In en, this message translates to:
   /// **'Unknown Event'**
   String get eventUnknown;
+
+  /// No description provided for @syncStatusSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'In sync with server'**
+  String get syncStatusSynced;
+
+  /// No description provided for @syncStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Move sent ({count} in flight): waiting for server'**
+  String syncStatusPending(int count);
+
+  /// No description provided for @syncStatusError.
+  ///
+  /// In en, this message translates to:
+  /// **'Submission error: resynced with server'**
+  String get syncStatusError;
+
+  /// No description provided for @syncStatusTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Server did not confirm in time: resynced with server'**
+  String get syncStatusTimedOut;
+
+  /// No description provided for @syncStatusConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Another move arrived first: resynced with server'**
+  String get syncStatusConflict;
+
+  /// No description provided for @inactivityTimerTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn timer'**
+  String get inactivityTimerTooltip;
+
+  /// No description provided for @inactivityClaimVictory.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim victory'**
+  String get inactivityClaimVictory;
+
+  /// No description provided for @inactivityKeepWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting (+{seconds}s)'**
+  String inactivityKeepWaiting(int seconds);
+
+  /// No description provided for @inactivityDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Opponent is out of time'**
+  String get inactivityDialogTitle;
+
+  /// No description provided for @inactivityDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting for {name}, or claim the victory now?'**
+  String inactivityDialogBody(String name);
+
+  /// No description provided for @inactivityDialogBodyUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting for your opponent, or claim the victory now?'**
+  String get inactivityDialogBodyUnnamed;
 }
 
 class _HyttaHubLocalizationsDelegate

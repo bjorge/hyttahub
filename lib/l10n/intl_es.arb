@@ -345,5 +345,16 @@
   },
   "eventSiteCopied": "Copiado/Importado",
   "eventAppSpecific": "Evento específico de la aplicación",
-  "eventUnknown": "Evento desconocido"
+  "eventUnknown": "Evento desconocido",
+  "syncStatusSynced": "Sincronizado con el servidor",
+  "syncStatusPending": "Jugada enviada ({count} en curso): esperando al servidor",
+  "syncStatusError": "Error de envío: resincronizado con el servidor",
+  "syncStatusTimedOut": "El servidor no confirmó a tiempo: resincronizado con el servidor",
+  "syncStatusConflict": "Otra jugada llegó antes: resincronizado con el servidor",
+  "inactivityTimerTooltip": "Tiempo de turno",
+  "inactivityClaimVictory": "Reclamar la victoria",
+  "inactivityKeepWaiting": "Seguir esperando (+{seconds}s)",
+  "inactivityDialogTitle": "El oponente se quedó sin tiempo",
+  "inactivityDialogBody": "¿Seguir esperando a {name} o reclamar la victoria ahora?",
+  "inactivityDialogBodyUnnamed": "¿Seguir esperando a tu oponente o reclamar la victoria ahora?"
 }

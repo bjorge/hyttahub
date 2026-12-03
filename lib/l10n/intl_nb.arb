@@ -344,5 +344,16 @@
   },
   "eventSiteCopied": "Kopiert/Importert",
   "eventAppSpecific": "Appspesifikk hendelse",
-  "eventUnknown": "Ukjent hendelse"
+  "eventUnknown": "Ukjent hendelse",
+  "syncStatusSynced": "Synkronisert med serveren",
+  "syncStatusPending": "Trekk sendt ({count} underveis): venter på serveren",
+  "syncStatusError": "Innsendingsfeil: synkronisert på nytt med serveren",
+  "syncStatusTimedOut": "Serveren bekreftet ikke i tide: synkronisert på nytt med serveren",
+  "syncStatusConflict": "Et annet trekk kom først: synkronisert på nytt med serveren",
+  "inactivityTimerTooltip": "Turtidtaker",
+  "inactivityClaimVictory": "Krev seieren",
+  "inactivityKeepWaiting": "Vent videre (+{seconds}s)",
+  "inactivityDialogTitle": "Motstanderen er tom for tid",
+  "inactivityDialogBody": "Vente videre på {name}, eller kreve seieren nå?",
+  "inactivityDialogBodyUnnamed": "Vente videre på motstanderen, eller kreve seieren nå?"
 }

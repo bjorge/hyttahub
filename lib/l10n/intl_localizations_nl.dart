@@ -711,4 +711,47 @@ class HyttaHubLocalizationsNl extends HyttaHubLocalizations {
 
   @override
   String get eventUnknown => 'Onbekende gebeurtenis';
+
+  @override
+  String get syncStatusSynced => 'Gesynchroniseerd met de server';
+
+  @override
+  String syncStatusPending(int count) {
+    return 'Zet verstuurd ($count onderweg): wachten op de server';
+  }
+
+  @override
+  String get syncStatusError =>
+      'Verzendfout: opnieuw gesynchroniseerd met de server';
+
+  @override
+  String get syncStatusTimedOut =>
+      'De server bevestigde niet op tijd: opnieuw gesynchroniseerd met de server';
+
+  @override
+  String get syncStatusConflict =>
+      'Een andere zet kwam eerder binnen: opnieuw gesynchroniseerd met de server';
+
+  @override
+  String get inactivityTimerTooltip => 'Beurttimer';
+
+  @override
+  String get inactivityClaimVictory => 'Overwinning opeisen';
+
+  @override
+  String inactivityKeepWaiting(int seconds) {
+    return 'Blijven wachten (+${seconds}s)';
+  }
+
+  @override
+  String get inactivityDialogTitle => 'Tegenstander is door de tijd heen';
+
+  @override
+  String inactivityDialogBody(String name) {
+    return 'Blijven wachten op $name, of de overwinning nu opeisen?';
+  }
+
+  @override
+  String get inactivityDialogBodyUnnamed =>
+      'Blijven wachten op je tegenstander, of de overwinning nu opeisen?';
 }

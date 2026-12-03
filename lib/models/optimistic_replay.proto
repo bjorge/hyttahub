@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+// Generic messages for optimistic play (BaseOptimisticBloc) and the turn
+// inactivity clock (InactivityTimerBloc). See OPTIMISTIC_REPLAY.md.
+//
+// Apps import this file from their own .proto files to wrap
+// OptimisticSubmissionMeta in their optimistic state message, e.g.
+//
+//   message AppOptimisticState {
+//     OptimisticSubmissionMeta meta = 1;
+//     MyGameState effective = 2;
+//   }
+
+// ── Optimistic submission bloc ──────────────────────────────────────────
+
+message OptimisticBlocEvent {
+  oneof event_type {
+    SubmitEvent submit = 1;                      // board or bot submits a move
+    AuthoritativeUpdated authoritative = 2;      // internal: replay bloc emitted
+    WriteCompleted write_completed = 3;          // internal: storage write settled
+    PendingTimeoutFired pending_timeout = 4;     // internal
+    IndicatorDecay indicator_decay = 5;          // internal: timedOut/conflict → synced after 4 s
+    WriteGateTimeout write_gate_timeout = 6;     // internal: stop waiting on an abandoned write
+  }
+
+  message SubmitEvent {
+    bytes event = 1;                 // serialized app/game event E
+    bool await_echo = 2;             // force awaitEcho regardless of adapter policy (bots)
+    bool report_errors = 3;          // false for moves the user cannot act on
+    string tag = 4;                  // UI hint, e.g. "ending_turn", "picking_stock"
+  }
+  message AuthoritativeUpdated {}    // the bloc reads the source blocs' current state
+  message WriteCompleted {
+    int32 version = 1;
+    bool success = 2;
+    int32 error_code = 3;            // CommonSubmitBlocState.ErrorCode
+  }
+  message PendingTimeoutFired { int32 armed_seq = 1; }   // ignore if stale
+  message IndicatorDecay { int32 rollback_seq = 1; }     // ignore if superseded
+  // Fired when a write abandoned by a pending timeout has held the write gate
+  // for too long. Ignored if that write has settled in the meantime.
+  message WriteGateTimeout { int32 version = 1; }
+}
+
+enum SyncStatus {
+  SYNC_STATUS_SYNCED = 0;      // double check
+  SYNC_STATUS_PENDING = 1;     // single check
+  SYNC_STATUS_ERROR = 2;       // write failed; rolled back
+  SYNC_STATUS_TIMED_OUT = 3;   // no echo in time; rolled back
+  SYNC_STATUS_CONFLICT = 4;    // another event took our version; rolled back
+}
+
+message PendingSubmission {
+  int32 version = 1;
+  string encoded = 2;          // exact base64 SiteEvent written; echo is compared to this
+  bool optimistic = 3;         // folded into effective state, or awaiting echo only
+  bool report_errors = 4;
+  string tag = 5;
+  bool written = 6;            // write acknowledged by storage
+}
+
+message OptimisticSubmissionMeta {
+  SyncStatus status = 1;
+  repeated PendingSubmission pending = 2;
+  int32 error_code = 3;
+  bool silent_error = 4;
+  int32 rollback_seq = 5;      // +1 per rollback (one-shot snackbars)
+  int32 local_apply_seq = 6;   // +1 per optimistic apply (board reacts to own move)
+  int32 authoritative_version = 7;
+  bool is_predicted = 8;       // effective != authoritative
+  int32 rejected_seq = 9;      // +1 per submit dropped before allocation (board clears selection)
+}
+// No "active tag" field: a queued multi-move turn (drag v10, then Done v11)
+// would keep reporting v10's empty tag until v10 echoed. UI asks
+// `meta.pending.any((p) => p.tag == 'ending_turn')` instead
+// (`OptimisticSubmissionMetaX.hasPendingTag`).
+
+// ── Inactivity timer bloc ───────────────────────────────────────────────
+
+message InactivityTimerEvent {
+  oneof event_type {
+    InactivityTimerInput input = 1;  // from the app's binder whenever inputs change
+    bool extend = 2;                 // "Keep waiting"
+    bool tick = 3;                   // internal
+  }
+}
+
+message InactivityTimerInput {
+  bool active = 1;             // false: game over, vs-bot, local, spectator
+  string token = 2;            // a change resets the anchor
+  bool waiting_on_other = 3;
+  bool show_full = 4;          // show the countdown immediately (opening moves)
+  int32 idle_ms = 5;           // 0 = default (30 s); fast debug sends 5 s
+  int32 countdown_ms = 6;      // 0 = default (30 s)
+  int32 extension_ms = 7;      // 0 = default (60 s)
+}
+
+message InactivityTimerState {
+  enum Phase { PHASE_HIDDEN = 0; PHASE_COUNTING = 1; PHASE_EXPIRED = 2; }
+  Phase phase = 1;
+  int32 seconds_remaining = 2;
+  int64 waited_ms = 3;         // sent in the app's claim event
+  bool is_waiting_on_other = 4;
+  bool can_claim = 5;
+  int32 extension_ms = 6;      // effective "Keep waiting" extension, for the button label
+}

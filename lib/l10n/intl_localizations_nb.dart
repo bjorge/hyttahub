@@ -712,4 +712,47 @@ class HyttaHubLocalizationsNb extends HyttaHubLocalizations {
 
   @override
   String get eventUnknown => 'Ukjent hendelse';
+
+  @override
+  String get syncStatusSynced => 'Synkronisert med serveren';
+
+  @override
+  String syncStatusPending(int count) {
+    return 'Trekk sendt ($count underveis): venter på serveren';
+  }
+
+  @override
+  String get syncStatusError =>
+      'Innsendingsfeil: synkronisert på nytt med serveren';
+
+  @override
+  String get syncStatusTimedOut =>
+      'Serveren bekreftet ikke i tide: synkronisert på nytt med serveren';
+
+  @override
+  String get syncStatusConflict =>
+      'Et annet trekk kom først: synkronisert på nytt med serveren';
+
+  @override
+  String get inactivityTimerTooltip => 'Turtidtaker';
+
+  @override
+  String get inactivityClaimVictory => 'Krev seieren';
+
+  @override
+  String inactivityKeepWaiting(int seconds) {
+    return 'Vent videre (+${seconds}s)';
+  }
+
+  @override
+  String get inactivityDialogTitle => 'Motstanderen er tom for tid';
+
+  @override
+  String inactivityDialogBody(String name) {
+    return 'Vente videre på $name, eller kreve seieren nå?';
+  }
+
+  @override
+  String get inactivityDialogBodyUnnamed =>
+      'Vente videre på motstanderen, eller kreve seieren nå?';
 }

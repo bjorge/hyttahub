@@ -720,4 +720,47 @@ class HyttaHubLocalizationsCa extends HyttaHubLocalizations {
 
   @override
   String get eventUnknown => 'Esdeveniment desconegut';
+
+  @override
+  String get syncStatusSynced => 'Sincronitzat amb el servidor';
+
+  @override
+  String syncStatusPending(int count) {
+    return 'Jugada enviada ($count en curs): esperant el servidor';
+  }
+
+  @override
+  String get syncStatusError =>
+      'Error d\'enviament: resincronitzat amb el servidor';
+
+  @override
+  String get syncStatusTimedOut =>
+      'El servidor no ha confirmat a temps: resincronitzat amb el servidor';
+
+  @override
+  String get syncStatusConflict =>
+      'Una altra jugada ha arribat abans: resincronitzat amb el servidor';
+
+  @override
+  String get inactivityTimerTooltip => 'Temps de torn';
+
+  @override
+  String get inactivityClaimVictory => 'Reclamar la victòria';
+
+  @override
+  String inactivityKeepWaiting(int seconds) {
+    return 'Continuar esperant (+${seconds}s)';
+  }
+
+  @override
+  String get inactivityDialogTitle => 'L\'oponent s\'ha quedat sense temps';
+
+  @override
+  String inactivityDialogBody(String name) {
+    return 'Continuar esperant $name o reclamar la victòria ara?';
+  }
+
+  @override
+  String get inactivityDialogBodyUnnamed =>
+      'Continuar esperant el teu oponent o reclamar la victòria ara?';
 }

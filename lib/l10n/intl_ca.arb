@@ -344,5 +344,16 @@
   },
   "eventSiteCopied": "Copiat/Importat",
   "eventAppSpecific": "Esdeveniment específic de l'aplicació",
-  "eventUnknown": "Esdeveniment desconegut"
+  "eventUnknown": "Esdeveniment desconegut",
+  "syncStatusSynced": "Sincronitzat amb el servidor",
+  "syncStatusPending": "Jugada enviada ({count} en curs): esperant el servidor",
+  "syncStatusError": "Error d'enviament: resincronitzat amb el servidor",
+  "syncStatusTimedOut": "El servidor no ha confirmat a temps: resincronitzat amb el servidor",
+  "syncStatusConflict": "Una altra jugada ha arribat abans: resincronitzat amb el servidor",
+  "inactivityTimerTooltip": "Temps de torn",
+  "inactivityClaimVictory": "Reclamar la victòria",
+  "inactivityKeepWaiting": "Continuar esperant (+{seconds}s)",
+  "inactivityDialogTitle": "L'oponent s'ha quedat sense temps",
+  "inactivityDialogBody": "Continuar esperant {name} o reclamar la victòria ara?",
+  "inactivityDialogBodyUnnamed": "Continuar esperant el teu oponent o reclamar la victòria ara?"
 }

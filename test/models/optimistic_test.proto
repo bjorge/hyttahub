@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+// Test-only messages for base_optimistic_bloc_test.dart. Regenerate with
+// example/tictactoe/tools/protobuf-compiler/compile_proto.sh (see the test's
+// header comment), which resolves the hyttahub import.
+
+import "optimistic_replay.proto";
+
+// The game: a string that moves append to.
+message TestGame {
+  string text = 1;
+  int32 moves = 2;
+}
+
+message TestGameEvent {
+  string append = 1;
+  bool await_echo_policy = 2;   // adapter policy: awaitEcho
+  bool reject = 3;              // handler rejects the event
+}
+
+// Stand-in for an app's replay state.
+message TestReplayState {
+  map<int32, string> events = 1;
+  TestGame game = 2;
+  string game_type = 3;         // "" = no game selected (no adapter)
+}
+
+// Stand-in for an app's optimistic state.
+message TestOptimisticState {
+  OptimisticSubmissionMeta meta = 1;
+  TestGame effective = 2;
+}

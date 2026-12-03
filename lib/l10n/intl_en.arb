@@ -351,5 +351,37 @@
   },
   "eventSiteCopied": "Copied/Imported",
   "eventAppSpecific": "App specific event",
-  "eventUnknown": "Unknown Event"
+  "eventUnknown": "Unknown Event",
+  "syncStatusSynced": "In sync with server",
+  "syncStatusPending": "Move sent ({count} in flight): waiting for server",
+  "@syncStatusPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncStatusError": "Submission error: resynced with server",
+  "syncStatusTimedOut": "Server did not confirm in time: resynced with server",
+  "syncStatusConflict": "Another move arrived first: resynced with server",
+  "inactivityTimerTooltip": "Turn timer",
+  "inactivityClaimVictory": "Claim victory",
+  "inactivityKeepWaiting": "Keep waiting (+{seconds}s)",
+  "@inactivityKeepWaiting": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "inactivityDialogTitle": "Opponent is out of time",
+  "inactivityDialogBody": "Keep waiting for {name}, or claim the victory now?",
+  "@inactivityDialogBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inactivityDialogBodyUnnamed": "Keep waiting for your opponent, or claim the victory now?"
 }

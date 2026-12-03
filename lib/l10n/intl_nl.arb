@@ -344,5 +344,16 @@
   },
   "eventSiteCopied": "Gekopieerd/Geïmporteerd",
   "eventAppSpecific": "App-specifieke gebeurtenis",
-  "eventUnknown": "Onbekende gebeurtenis"
+  "eventUnknown": "Onbekende gebeurtenis",
+  "syncStatusSynced": "Gesynchroniseerd met de server",
+  "syncStatusPending": "Zet verstuurd ({count} onderweg): wachten op de server",
+  "syncStatusError": "Verzendfout: opnieuw gesynchroniseerd met de server",
+  "syncStatusTimedOut": "De server bevestigde niet op tijd: opnieuw gesynchroniseerd met de server",
+  "syncStatusConflict": "Een andere zet kwam eerder binnen: opnieuw gesynchroniseerd met de server",
+  "inactivityTimerTooltip": "Beurttimer",
+  "inactivityClaimVictory": "Overwinning opeisen",
+  "inactivityKeepWaiting": "Blijven wachten (+{seconds}s)",
+  "inactivityDialogTitle": "Tegenstander is door de tijd heen",
+  "inactivityDialogBody": "Blijven wachten op {name}, of de overwinning nu opeisen?",
+  "inactivityDialogBodyUnnamed": "Blijven wachten op je tegenstander, of de overwinning nu opeisen?"
 }

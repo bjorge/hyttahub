@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package hyttahub.example.tictactoe;
+
+// From hyttahub/lib/models. The compile script puts that directory on the
+// proto path and rewrites the generated import to
+// package:hyttahub/proto/optimistic_replay.pb.dart.
+import "optimistic_replay.proto";
+
+// State emitted by TicTacToe's optimistic bloc.
+//
+// Phase 1 stub: only the generic meta, to prove the cross-package import.
+// Phase 2 adds `TicTacToeGame effective = 2;` once the game fields move out of
+// AppReplayBlocState into their own message.
+message AppOptimisticState {
+  OptimisticSubmissionMeta meta = 1;
+}

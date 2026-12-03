@@ -1,4 +1,4 @@
-# To update protocol buffer files for flutter and firebase functions, use this Podman
+# To update protocol buffer files for flutter, use this Podman
 # Note: As of protobuf 6.1.0, this compiler image installs protoc_plugin ^25.1.0
 
 # run the following to check the local architecture:
@@ -12,19 +12,22 @@ podman build -t localhost/formproto-protobuf-compiler-image --build-arg ARCH=x64
 # Example docker on mac m1:
 docker build -t formproto-protobuf-compiler-image --build-arg ARCH=arm64 -f Podmanfile .
 
-# Example running the podman:
+# Compile (picks podman or docker; IMAGE_NAME overrides the image):
+./podman_compile.sh
+
+# App protos may import hyttahub's protos (e.g. `import "optimistic_replay.proto";`).
+# podman_compile.sh mounts hyttahub's lib/models as a second proto path, and
+# compile_proto.sh rewrites the generated imports of those files to
+# package:hyttahub/proto/... so no duplicate Dart classes are generated.
+# It also mounts compile_proto.sh over the copy baked into the image, so script
+# changes take effect without rebuilding the image.
+
+# Equivalent manual run:
 podman run --rm -it \
   --name protobuf-compiler-container \
+  -v "$(pwd)/compile_proto.sh:/workspace/compile_proto.sh:ro" \
   -v "$(pwd)/../../lib/models:/workspace/proto_input:ro" \
+  -v "$(pwd)/../../../../lib/models:/workspace/hyttahub_models:ro" \
   -v "$(pwd)/../../lib/proto:/workspace/flutter_output" \
   localhost/formproto-protobuf-compiler-image \
   /workspace/compile_proto.sh
-
-# Example running docker (mac m1)
-docker run --rm -it \
-  --name protobuf-compiler-container \
-  -v "$(pwd)/../../lib/models:/workspace/proto_input:ro" \
-  -v "$(pwd)/../../lib/proto:/workspace/flutter_output" \
-  formproto-protobuf-compiler-image \
-  /workspace/compile_proto.sh
-
