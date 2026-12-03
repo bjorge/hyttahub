@@ -389,6 +389,15 @@ func seedInitialServiceData(app core.App, appIds []string, adminEmail string) er
 	return nil
 }
 
+// appendEventAttempts bounds the retries when a server-side event's version
+// is taken by a concurrent client write.
+const appendEventAttempts = 5
+
+// beforeAppendInsert, if set, runs between reading the latest version and
+// inserting a server-side event. Tests use it to simulate a client write
+// winning the race for that version.
+var beforeAppendInsert func(colName string, idValue string, version int, attempt int)
+
 func registerAppHooks(app core.App) {
 
 	app.OnServe().Bind(&hook.Handler[*core.ServeEvent]{
@@ -582,7 +591,7 @@ func registerAppHooks(app core.App) {
 		siteId := e.Record.GetString(FieldSiteId)
 		email := e.Record.GetString(FieldDocId)
 
-		saveGenericEvent := func(targetColName string, idField string, idValue string, version int, base64Payload string, eventType string) {
+		saveGenericEvent := func(targetColName string, idField string, idValue string, version int, base64Payload string, eventType string) error {
 			col, _ := app.FindCollectionByNameOrId(targetColName)
 			if col != nil {
 				record := core.NewRecord(col)
@@ -594,8 +603,38 @@ func registerAppHooks(app core.App) {
 				record.Set(FieldTimeStamp, time.Now().UTC().Format("2006-01-02 15:04:05.000Z"))
 				if err := app.Save(record); err != nil {
 					log.Printf("[hyttahub] ERROR saving %s: %v", targetColName, err)
+					return err
 				}
+				return nil
 			}
+			return fmt.Errorf("collection %s not found", targetColName)
+		}
+
+		// appendEvent writes an event at latest+1. Clients write to the same
+		// collections concurrently, so the version read here may be taken by
+		// the time we insert (the unique (app, id, v) index rejects it). Re-read
+		// and retry rather than silently dropping the event.
+		appendEvent := func(targetColName string, idField string, idValue string, eventType string, build func(version int) ([]byte, error)) {
+			for attempt := 1; attempt <= appendEventAttempts; attempt++ {
+				lastRecords, _ := app.FindRecordsByFilter(targetColName, "app = {:app} && "+idField+" = {:id}", "-v", 1, 0, dbx.Params{"app": appId, "id": idValue})
+				version := 1
+				if len(lastRecords) > 0 {
+					version = lastRecords[0].GetInt(FieldVersion) + 1
+				}
+				payload, err := build(version)
+				if err != nil {
+					log.Printf("[hyttahub] ERROR encoding %s: %v", eventType, err)
+					return
+				}
+				if beforeAppendInsert != nil {
+					beforeAppendInsert(targetColName, idValue, version, attempt)
+				}
+				if saveGenericEvent(targetColName, idField, idValue, version, base64.StdEncoding.EncodeToString(payload), eventType) == nil {
+					return
+				}
+				log.Printf("[hyttahub] %s at v%d failed (attempt %d/%d); retrying", eventType, version, attempt, appendEventAttempts)
+			}
+			log.Printf("[hyttahub] ERROR giving up on %s for %s", eventType, idValue)
 		}
 
 		// Handle MarkForDeletion
@@ -607,54 +646,32 @@ func registerAppHooks(app core.App) {
 					memberId := e.Record.GetInt(FieldUserId)
 					switch mInfo.DeleteReason {
 					case models.MarkForDeletion_memberLeftSite:
-						lastRecords, _ := app.FindRecordsByFilter(ColSiteEvents, "app = {:app} && siteId = {:siteId}", "-v", 1, 0, dbx.Params{"app": appId, "siteId": siteId})
-						newVersion := 1
-						if len(lastRecords) > 0 {
-							newVersion = lastRecords[0].GetInt(FieldVersion) + 1
-						}
-						siteEvent := &models.SiteEvent{
-							Version: int32(newVersion), Author: int32(mInfo.Author),
-							EventType: &models.SiteEvent_LeaveSite_{LeaveSite: &models.SiteEvent_LeaveSite{MemberId: int32(memberId)}},
-						}
-						eBytes, _ := proto.Marshal(siteEvent)
-						saveGenericEvent(ColSiteEvents, FieldSiteId, siteId, newVersion, base64.StdEncoding.EncodeToString(eBytes), "Site-Leave")
-
-						lastAccRecords, _ := app.FindRecordsByFilter(ColAccountEvents, "app = {:app} && accountId = {:accountId}", "-v", 1, 0, dbx.Params{"app": appId, "accountId": email})
-						newAccVersion := 1
-						if len(lastAccRecords) > 0 {
-							newAccVersion = lastAccRecords[0].GetInt(FieldVersion) + 1
-						}
-						accEvent := &models.AccountEvent{
-							Version:   int32(newAccVersion),
-							EventType: &models.AccountEvent_LeaveSite{LeaveSite: siteId},
-						}
-						aeBytes, _ := proto.Marshal(accEvent)
-						saveGenericEvent(ColAccountEvents, FieldAccountId, email, newAccVersion, base64.StdEncoding.EncodeToString(aeBytes), "Account-Leave")
+						appendEvent(ColSiteEvents, FieldSiteId, siteId, "Site-Leave", func(v int) ([]byte, error) {
+							return proto.Marshal(&models.SiteEvent{
+								Version: int32(v), Author: int32(mInfo.Author),
+								EventType: &models.SiteEvent_LeaveSite_{LeaveSite: &models.SiteEvent_LeaveSite{MemberId: int32(memberId)}},
+							})
+						})
+						appendEvent(ColAccountEvents, FieldAccountId, email, "Account-Leave", func(v int) ([]byte, error) {
+							return proto.Marshal(&models.AccountEvent{
+								Version:   int32(v),
+								EventType: &models.AccountEvent_LeaveSite{LeaveSite: siteId},
+							})
+						})
 
 					case models.MarkForDeletion_memberRemovedFromSite:
-						lastRecords, _ := app.FindRecordsByFilter(ColSiteEvents, "app = {:app} && siteId = {:siteId}", "-v", 1, 0, dbx.Params{"app": appId, "siteId": siteId})
-						newVersion := 1
-						if len(lastRecords) > 0 {
-							newVersion = lastRecords[0].GetInt(FieldVersion) + 1
-						}
-						siteEvent := &models.SiteEvent{
-							Version: int32(newVersion), Author: int32(mInfo.Author),
-							EventType: &models.SiteEvent_RemoveMember_{RemoveMember: &models.SiteEvent_RemoveMember{MemberId: int32(memberId)}},
-						}
-						eBytes, _ := proto.Marshal(siteEvent)
-						saveGenericEvent(ColSiteEvents, FieldSiteId, siteId, newVersion, base64.StdEncoding.EncodeToString(eBytes), "Site-Remove")
-
-						lastAccRecords, _ := app.FindRecordsByFilter(ColAccountEvents, "app = {:app} && accountId = {:accountId}", "-v", 1, 0, dbx.Params{"app": appId, "accountId": email})
-						newAccVersion := 1
-						if len(lastAccRecords) > 0 {
-							newAccVersion = lastAccRecords[0].GetInt(FieldVersion) + 1
-						}
-						accEvent := &models.AccountEvent{
-							Version:   int32(newAccVersion),
-							EventType: &models.AccountEvent_RemoveSite{RemoveSite: siteId},
-						}
-						aeBytes, _ := proto.Marshal(accEvent)
-						saveGenericEvent(ColAccountEvents, FieldAccountId, email, newAccVersion, base64.StdEncoding.EncodeToString(aeBytes), "Account-Remove")
+						appendEvent(ColSiteEvents, FieldSiteId, siteId, "Site-Remove", func(v int) ([]byte, error) {
+							return proto.Marshal(&models.SiteEvent{
+								Version: int32(v), Author: int32(mInfo.Author),
+								EventType: &models.SiteEvent_RemoveMember_{RemoveMember: &models.SiteEvent_RemoveMember{MemberId: int32(memberId)}},
+							})
+						})
+						appendEvent(ColAccountEvents, FieldAccountId, email, "Account-Remove", func(v int) ([]byte, error) {
+							return proto.Marshal(&models.AccountEvent{
+								Version:   int32(v),
+								EventType: &models.AccountEvent_RemoveSite{RemoveSite: siteId},
+							})
+						})
 					}
 				}
 			}
