@@ -207,7 +207,31 @@ void main() {
       expect(find.text('Claim victory'), findsNothing);
     });
 
-    InactivityTimerState claimable() => InactivityTimerState(
+    testWidgets('expired for the mover: expiredMoverChild replaces the child', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        app(
+          InactivityTimerBanner(
+            bloc: bloc,
+            onClaim: claims.add,
+            expiredMoverChild: const Text('opponent may claim'),
+            child: const Text('actions'),
+          ),
+        ),
+      );
+      expect(find.text('opponent may claim'), findsNothing);
+
+      bloc.force(
+        InactivityTimerState(phase: InactivityTimerState_Phase.PHASE_EXPIRED),
+      );
+      await tester.pump();
+      expect(find.text('0:00'), findsOneWidget);
+      expect(find.text('opponent may claim'), findsOneWidget);
+      expect(find.text('actions'), findsNothing);
+    });
+
+    InactivityTimerState claimable() =>InactivityTimerState(
       phase: InactivityTimerState_Phase.PHASE_EXPIRED,
       isWaitingOnOther: true,
       canClaim: true,

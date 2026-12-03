@@ -10,8 +10,10 @@ import 'package:hyttahub/l10n/intl_localizations.dart';
 /// * hidden — shows [child] unchanged;
 /// * counting — a timer badge next to [child];
 /// * expired, for the player whose turn it is — a red `0:00` badge next to
-///   [child]. Their controls stay: replacing them would leave no way to end
-///   the turn, and so no event to restart the clock;
+///   [expiredMoverChild], or [child] if none is given. Keep the controls
+///   there if the turn needs them: replacing them would leave no way to end
+///   the turn, and so no event to restart the clock. A board whose moves are
+///   made elsewhere (e.g. by tapping a card) can show a warning instead;
 /// * expired, for the waiting player — a "Claim victory" button that opens a
 ///   confirmation dialog (keep waiting / claim / cancel).
 ///
@@ -22,6 +24,7 @@ class InactivityTimerBanner extends StatelessWidget {
     super.key,
     required this.child,
     required this.onClaim,
+    this.expiredMoverChild,
     this.bloc,
     this.opponentName = '',
     this.countingColor = Colors.amber,
@@ -35,6 +38,10 @@ class InactivityTimerBanner extends StatelessWidget {
 
   final Widget child;
   final void Function(int waitedMs) onClaim;
+
+  /// Shown instead of [child] next to the expired badge, for the player
+  /// whose turn it is.
+  final Widget? expiredMoverChild;
   final InactivityTimerBloc? bloc;
   final String opponentName;
   final Color countingColor;
@@ -72,6 +79,7 @@ class InactivityTimerBanner extends StatelessWidget {
               formatSeconds(0),
               expiredColor,
               expiredTextColor,
+              content: expiredMoverChild,
             );
           default:
             return child;
@@ -85,8 +93,9 @@ class InactivityTimerBanner extends StatelessWidget {
     IconData icon,
     String text,
     Color border,
-    Color foreground,
-  ) {
+    Color foreground, {
+    Widget? content,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
@@ -118,7 +127,7 @@ class InactivityTimerBanner extends StatelessWidget {
           ),
         ),
         SizedBox(width: spacing),
-        Flexible(child: child),
+        Flexible(child: content ?? child),
       ],
     );
   }
