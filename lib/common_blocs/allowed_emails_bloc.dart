@@ -5,6 +5,7 @@ import 'package:hyttahub/collection_paths.dart';
 import 'package:hyttahub/proto/allowed_emails_bloc.pb.dart';
 import 'package:hyttahub/hyttahub_options.dart';
 import 'package:hyttahub/storage/hyttahub_storage_factory.dart';
+import 'package:hyttahub/storage/realtime_listener_service.dart';
 import 'package:hyttahub/proto/hyttahub_implementation.pb.dart';
 
 class AllowedEmailsBloc
@@ -30,7 +31,7 @@ class AllowedEmailsBloc
       );
 
       await emit.onEach<Map<String, Map<String, dynamic>>>(
-        storage.listenCollection(collectionPath),
+        RealtimeListenerService.of(storage).watchCollection(collectionPath),
         onData: (collection) {
           final Map<String, AllowedEmailsBlocState_UserInfo> emails = {};
           for (final entry in collection.entries) {

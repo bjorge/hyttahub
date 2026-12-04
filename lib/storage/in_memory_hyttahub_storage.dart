@@ -419,6 +419,9 @@ class InMemoryHyttaHubStorage implements BaseHyttaHubStorage {
     // Nothing to reconnect: updates come from an in-process stream.
   }
 
+  @override
+  Future<CollectionProbeResult?> probeCollection(String path) async => null;
+
   /// Updates come from an in-process stream: nothing can go stale.
   @override
   bool get needsLivenessProbe => false;

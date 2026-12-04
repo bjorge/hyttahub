@@ -1,7 +1,7 @@
 // Copyright (c) 2026 bjorge
 //
-// One realtime subscription per event log, shared by every bloc that
-// replays it. See OPTIMISTIC_REPLAY.md, Part 2, and REALTIME.md.
+// One realtime subscription per event log or collection, shared by every
+// registrant. See OPTIMISTIC_REPLAY.md, Part 2, and REALTIME.md.
 
 import 'dart:async';
 
@@ -16,7 +16,15 @@ abstract class EventStreamRegistration {
   Future<void> cancel();
 }
 
-/// Shares realtime event streams between the blocs of one storage.
+/// A registrant's handle on a shared collection stream.
+abstract class CollectionStreamRegistration {
+  /// Stops delivery to this registrant. The last registrant on a path
+  /// closes the underlying storage stream.
+  Future<void> cancel();
+}
+
+/// Shares realtime event and collection streams between the registrants of
+/// one storage.
 ///
 /// Several blocs replay the same log: `SiteReplayBloc` and an app's replay
 /// bloc both follow a site's `site_events`. Each used to open its own
@@ -35,6 +43,10 @@ abstract class EventStreamRegistration {
 /// - [highestKnownVersion] is the highest version any registrant has
 ///   reached or the wire has carried, for writers that allocate versions.
 ///
+/// Mutable collections ([registerCollectionStream]) are shared the same
+/// way: one [BaseHyttaHubStorage.listenCollection] per path, its latest
+/// snapshot cached for late registrants.
+///
 /// **Healthcheck.** For storages that report
 /// [BaseHyttaHubStorage.needsLivenessProbe], one scheduler probes every open
 /// log every `probeInterval` (the shortest any registrant asked for),
@@ -50,6 +62,14 @@ abstract class EventStreamRegistration {
 ///   than [staleAge], or the same version recovered on two consecutive
 ///   ticks.
 ///
+/// A collection stream is probed only if a registrant asked for it (a
+/// `probeInterval`), and only when quiet, with one
+/// [BaseHyttaHubStorage.probeCollection]. The count and newest `t` are
+/// compared with the snapshot; drift counts as stale, and so reconnects
+/// (which re-seeds the snapshot), when the newer `t` is older than
+/// [staleAge] or the drift was already there on the previous tick. A
+/// deletion has no `t`, so it takes the second tick.
+///
 /// One instance per storage object ([of]).
 class RealtimeListenerService {
   RealtimeListenerService._(this.storage);
@@ -64,6 +84,7 @@ class RealtimeListenerService {
       _services[storage] ??= RealtimeListenerService._(storage);
 
   final Map<String, _SharedEventStream> _eventStreams = {};
+  final Map<String, _SharedCollectionStream> _collectionStreams = {};
 
   /// How old a recovered event must be (by its `t`) to count as missed
   /// rather than still in flight.
@@ -119,6 +140,66 @@ class RealtimeListenerService {
     return _EventStreamRegistration(this, key, registrant);
   }
 
+  /// Registers for the mutable collection at [path].
+  ///
+  /// [onSnapshot] receives the whole collection, keyed by document id, on
+  /// every change. A registrant joining an open path gets the cached
+  /// snapshot straight away (in a microtask), rather than waiting for the
+  /// next change. Each registrant gets its own copy of the outer map.
+  ///
+  /// [probeInterval] opts the collection into the healthcheck (see the
+  /// class doc). Only ask for it where every write refreshes `t`.
+  CollectionStreamRegistration registerCollectionStream(
+    String path, {
+    required void Function(Map<String, Map<String, dynamic>> snapshot)
+    onSnapshot,
+    void Function(Object error, StackTrace stackTrace)? onError,
+    Duration? probeInterval,
+  }) {
+    final registrant = _CollectionRegistrant(
+      onSnapshot: onSnapshot,
+      onError: onError,
+      probeInterval: probeInterval,
+    );
+    final existing = _collectionStreams[path];
+    if (existing != null) {
+      existing.join(registrant);
+    } else {
+      final shared = _SharedCollectionStream(
+        service: this,
+        path: path,
+        first: registrant,
+      );
+      _collectionStreams[path] = shared;
+      shared.start();
+    }
+    _scheduleProbe();
+    return _CollectionStreamRegistration(this, path, registrant);
+  }
+
+  /// [registerCollectionStream] as a stream, for consumers built around
+  /// one (`emit.onEach`, a widget's subscription). It registers on listen
+  /// and cancels with the subscription; each listen is its own registrant.
+  Stream<Map<String, Map<String, dynamic>>> watchCollection(
+    String path, {
+    Duration? probeInterval,
+  }) {
+    late StreamController<Map<String, Map<String, dynamic>>> controller;
+    CollectionStreamRegistration? registration;
+    controller = StreamController<Map<String, Map<String, dynamic>>>(
+      onListen: () {
+        registration = registerCollectionStream(
+          path,
+          onSnapshot: controller.add,
+          onError: controller.addError,
+          probeInterval: probeInterval,
+        );
+      },
+      onCancel: () => registration?.cancel(),
+    );
+    return controller.stream;
+  }
+
   /// The highest version known for [path]: the furthest any registrant has
   /// processed, or the highest the wire has carried. Null when nothing is
   /// registered on [path].
@@ -135,6 +216,22 @@ class RealtimeListenerService {
   /// Number of shared storage streams currently open (for tests and logs).
   @visibleForTesting
   int get openEventStreamCount => _eventStreams.length;
+
+  /// Number of shared collection streams currently open.
+  @visibleForTesting
+  int get openCollectionStreamCount => _collectionStreams.length;
+
+  Future<void> _unregisterCollection(
+    String path,
+    _CollectionRegistrant registrant,
+  ) async {
+    final shared = _collectionStreams[path];
+    if (shared == null) return;
+    final last = shared.leave(registrant);
+    if (last) _collectionStreams.remove(path);
+    _scheduleProbe();
+    if (last) await shared.close();
+  }
 
   Future<void> _unregister(String key, _EventRegistrant registrant) async {
     final shared = _eventStreams[key];
@@ -158,6 +255,10 @@ class RealtimeListenerService {
         final i = r.probeInterval;
         if (i != null && (shortest == null || i < shortest)) shortest = i;
       }
+    }
+    for (final shared in _collectionStreams.values) {
+      final i = shared.probeInterval;
+      if (i != null && (shortest == null || i < shortest)) shortest = i;
     }
     return shortest;
   }
@@ -209,9 +310,15 @@ class RealtimeListenerService {
           )
           .add(shared);
     }
-    if (groups.isEmpty) return;
 
     var reconnect = false;
+    final collectionChecks = <Future<bool>>[
+      for (final shared in _collectionStreams.values)
+        if (shared.probeInterval != null &&
+            now.difference(shared.lastActivity) >= interval)
+          shared.probe(now),
+    ];
+
     for (final streams in groups.values) {
       final cursors = <String, int>{};
       final byPath = <String, List<_SharedEventStream>>{};
@@ -239,10 +346,13 @@ class RealtimeListenerService {
         }
       }
     }
+    for (final stale in await Future.wait(collectionChecks)) {
+      if (stale) reconnect = true;
+    }
 
     if (reconnect) {
       if (kDebugMode) {
-        print('[Realtime] probe found missed events: reconnecting');
+        print('[Realtime] probe found the transport stale: reconnecting');
       }
       try {
         await storage.reconnectRealtime();
@@ -461,6 +571,163 @@ class _SharedEventStream {
 
   /// Removes [registrant]; true when it was the last one.
   bool leave(_EventRegistrant registrant) {
+    _registrants.remove(registrant);
+    return _registrants.isEmpty;
+  }
+
+  Future<void> close() async {
+    _closed = true;
+    await _subscription?.cancel();
+    _subscription = null;
+  }
+}
+
+class _CollectionRegistrant {
+  _CollectionRegistrant({
+    required this.onSnapshot,
+    required this.onError,
+    required this.probeInterval,
+  });
+
+  final void Function(Map<String, Map<String, dynamic>> snapshot) onSnapshot;
+  final void Function(Object error, StackTrace stackTrace)? onError;
+  final Duration? probeInterval;
+}
+
+class _CollectionStreamRegistration implements CollectionStreamRegistration {
+  _CollectionStreamRegistration(this._service, this._path, this._registrant);
+
+  final RealtimeListenerService _service;
+  final String _path;
+  final _CollectionRegistrant _registrant;
+  bool _cancelled = false;
+
+  @override
+  Future<void> cancel() async {
+    if (_cancelled) return;
+    _cancelled = true;
+    await _service._unregisterCollection(_path, _registrant);
+  }
+}
+
+class _SharedCollectionStream {
+  _SharedCollectionStream({
+    required this.service,
+    required this.path,
+    required _CollectionRegistrant first,
+  }) {
+    _registrants.add(first);
+  }
+
+  final RealtimeListenerService service;
+  final String path;
+
+  final List<_CollectionRegistrant> _registrants = [];
+  StreamSubscription<Map<String, Map<String, dynamic>>>? _subscription;
+  Map<String, Map<String, dynamic>>? _snapshot;
+  bool _closed = false;
+
+  /// When the collection last delivered a snapshot (or started).
+  DateTime lastActivity = RealtimeListenerService.clock();
+
+  /// Watermarks of the current snapshot, for the probe.
+  int _knownCount = 0;
+  DateTime? _maxTimestamp;
+
+  /// Whether the previous probe saw drift.
+  bool _drifted = false;
+
+  /// The shortest interval a registrant of this path asked for; null when
+  /// none wants it probed.
+  Duration? get probeInterval {
+    Duration? shortest;
+    for (final r in _registrants) {
+      final i = r.probeInterval;
+      if (i != null && (shortest == null || i < shortest)) shortest = i;
+    }
+    return shortest;
+  }
+
+  void start() {
+    _subscription = service.storage
+        .listenCollection(path)
+        .listen(_dispatch, onError: _dispatchError);
+  }
+
+  void _dispatch(Map<String, Map<String, dynamic>> snapshot) {
+    if (_closed) return;
+    _snapshot = snapshot;
+    lastActivity = RealtimeListenerService.clock();
+    _knownCount = snapshot.length;
+    _maxTimestamp = null;
+    for (final doc in snapshot.values) {
+      final t = _SharedEventStream._timestampOf(doc);
+      if (t != null && (_maxTimestamp == null || t.isAfter(_maxTimestamp!))) {
+        _maxTimestamp = t;
+      }
+    }
+    _drifted = false;
+    for (final r in List.of(_registrants)) {
+      if (_registrants.contains(r)) r.onSnapshot(Map.of(snapshot));
+    }
+  }
+
+  void _dispatchError(Object error, StackTrace stackTrace) {
+    if (_closed) return;
+    for (final r in List.of(_registrants)) {
+      r.onError?.call(error, stackTrace);
+    }
+  }
+
+  /// Adds a registrant, handing it the cached snapshot if there is one.
+  void join(_CollectionRegistrant registrant) {
+    _registrants.add(registrant);
+    if (_snapshot == null) return;
+    scheduleMicrotask(() {
+      final snapshot = _snapshot;
+      if (_closed || snapshot == null || !_registrants.contains(registrant)) {
+        return;
+      }
+      registrant.onSnapshot(Map.of(snapshot));
+    });
+  }
+
+  /// One healthcheck read. True when the drift shows the transport is
+  /// stale (see [RealtimeListenerService]).
+  Future<bool> probe(DateTime now) async {
+    // Nothing to compare against until the first snapshot.
+    if (_snapshot == null) return false;
+    final CollectionProbeResult? result;
+    try {
+      result = await service.storage.probeCollection(path);
+    } catch (e) {
+      if (kDebugMode) print('[Realtime] collection probe failed on $path: $e');
+      return false;
+    }
+    if (result == null || _closed) return false;
+    final latest = result.latest;
+    final newer = latest != null &&
+        (_maxTimestamp == null || latest.isAfter(_maxTimestamp!));
+    final drift = newer || result.count != _knownCount;
+    if (!drift) {
+      _drifted = false;
+      return false;
+    }
+    final stale = _drifted ||
+        (newer && now.difference(latest) > RealtimeListenerService.staleAge);
+    _drifted = true;
+    if (kDebugMode) {
+      print(
+        '[Realtime] collection probe drift on $path: count '
+        '${result.count} vs $_knownCount, newest $latest vs $_maxTimestamp'
+        '${stale ? ' (stale)' : ''}',
+      );
+    }
+    return stale;
+  }
+
+  /// Removes [registrant]; true when it was the last one.
+  bool leave(_CollectionRegistrant registrant) {
     _registrants.remove(registrant);
     return _registrants.isEmpty;
   }

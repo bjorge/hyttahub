@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyttahub/collection_paths.dart';
+import 'package:hyttahub/storage/base_hyttahub_storage.dart';
 import 'package:hyttahub/storage/in_memory_hyttahub_storage.dart';
 import 'package:hyttahub/storage/realtime_listener_service.dart';
 
@@ -12,6 +13,13 @@ class _SpyStorage extends InMemoryHyttaHubStorage {
   int listens = 0;
   int Function()? lastCursor;
   int reads = 0;
+  int collectionListens = 0;
+
+  @override
+  Stream<Map<String, Map<String, dynamic>>> listenCollection(String path) {
+    collectionListens++;
+    return super.listenCollection(path);
+  }
 
   @override
   Stream<Map<int, String>> listenEvents(
@@ -75,6 +83,28 @@ class _ProbedStorage extends _SpyStorage {
 
   @override
   Future<void> reconnectRealtime() async => reconnects++;
+
+  int collectionProbes = 0;
+
+  /// What a metadata `GET` would see: the stored count and newest `t`.
+  @override
+  Future<CollectionProbeResult?> probeCollection(String path) async {
+    collectionProbes++;
+    final docs = data[path]?.values ?? const <Map<String, dynamic>>[];
+    DateTime? latest;
+    for (final doc in docs) {
+      final t = DateTime.tryParse('${doc[docTimeStamp]}');
+      if (t != null && (latest == null || t.isAfter(latest))) latest = t;
+    }
+    return CollectionProbeResult(count: docs.length, latest: latest);
+  }
+
+  /// Writes a document without notifying listeners: a missed SSE update.
+  void slipDoc(String path, String id, DateTime t) {
+    data.putIfAbsent(path, () => {})[id] = {
+      docTimeStamp: t.toIso8601String(),
+    };
+  }
 
   /// Writes an event without notifying listeners: a missed SSE message.
   void slip(String path, int v, DateTime t) {
@@ -439,6 +469,178 @@ void main() {
       await plainSvc.probeNow();
       expect(plain.reads, 0);
       await f.registration.cancel();
+    });
+  });
+
+  group('collection streams', () {
+    const usersPath = 'hyttahub/app/sites/s1/site_users';
+    late _SpyStorage storage;
+    late RealtimeListenerService svc;
+
+    setUp(() {
+      storage = _SpyStorage();
+      svc = RealtimeListenerService.of(storage);
+    });
+
+    Future<void> putUser(String email, int id) =>
+        storage.setDocument(usersPath, email, {docUserId: id});
+
+    test('registrants share one storage stream and both get updates',
+        () async {
+      await putUser('a@x', 1);
+      final a = <Map<String, Map<String, dynamic>>>[];
+      final b = <Map<String, Map<String, dynamic>>>[];
+      final ra = svc.registerCollectionStream(usersPath, onSnapshot: a.add);
+      await pumpEventQueue();
+      final rb = svc.registerCollectionStream(usersPath, onSnapshot: b.add);
+      await pumpEventQueue();
+
+      expect(storage.collectionListens, 1);
+      expect(svc.openCollectionStreamCount, 1);
+      expect(a.single.keys, ['a@x']);
+      expect(b.single.keys, ['a@x'], reason: 'late joiner gets the cache');
+
+      await putUser('b@x', 2);
+      await pumpEventQueue();
+      expect(a.last.keys, unorderedEquals(['a@x', 'b@x']));
+      expect(b.last.keys, unorderedEquals(['a@x', 'b@x']));
+
+      await ra.cancel();
+      expect(svc.openCollectionStreamCount, 1);
+      await rb.cancel();
+      expect(svc.openCollectionStreamCount, 0);
+    });
+
+    test('each registrant gets its own copy of the snapshot', () async {
+      await putUser('a@x', 1);
+      final a = <Map<String, Map<String, dynamic>>>[];
+      final b = <Map<String, Map<String, dynamic>>>[];
+      final ra = svc.registerCollectionStream(usersPath, onSnapshot: a.add);
+      final rb = svc.registerCollectionStream(usersPath, onSnapshot: b.add);
+      await pumpEventQueue();
+      a.last.remove('a@x');
+      expect(b.last.keys, ['a@x']);
+      await ra.cancel();
+      await rb.cancel();
+    });
+
+    test('watchCollection registers on listen and cancels with it', () async {
+      await putUser('a@x', 1);
+      final seen = <Map<String, Map<String, dynamic>>>[];
+      final stream = svc.watchCollection(usersPath);
+      expect(svc.openCollectionStreamCount, 0, reason: 'lazy until listened');
+
+      final sub = stream.listen(seen.add);
+      await pumpEventQueue();
+      expect(svc.openCollectionStreamCount, 1);
+      expect(seen.single.keys, ['a@x']);
+
+      await sub.cancel();
+      expect(svc.openCollectionStreamCount, 0);
+    });
+  });
+
+  group('collection healthcheck', () {
+    const statesPath = 'hyttahub/app/game_states';
+    const interval = Duration(seconds: 13);
+    late _ProbedStorage probed;
+    late RealtimeListenerService svc;
+    late DateTime now;
+
+    setUp(() {
+      probed = _ProbedStorage();
+      svc = RealtimeListenerService.of(probed);
+      now = DateTime.utc(2026, 12, 3, 12);
+      RealtimeListenerService.clock = () => now;
+    });
+
+    tearDown(() {
+      RealtimeListenerService.clock = DateTime.now;
+    });
+
+    Future<CollectionStreamRegistration> watch({bool probe = true}) async {
+      probed.slipDoc(statesPath, 'g1', now);
+      final r = svc.registerCollectionStream(
+        statesPath,
+        onSnapshot: (_) {},
+        probeInterval: probe ? interval : null,
+      );
+      await pumpEventQueue();
+      return r;
+    }
+
+    test('a collection nobody asked to probe is not probed', () async {
+      final r = await watch(probe: false);
+      now = now.add(interval);
+      await svc.probeNow();
+      expect(probed.collectionProbes, 0);
+      await r.cancel();
+    });
+
+    test('in sync: probed, no reconnect', () async {
+      final r = await watch();
+      now = now.add(interval);
+      await svc.probeNow();
+      expect(probed.collectionProbes, 1);
+      expect(probed.reconnects, 0);
+      await r.cancel();
+    });
+
+    test('an active collection is not probed', () async {
+      final r = await watch();
+      now = now.add(interval - const Duration(seconds: 1));
+      await svc.probeNow();
+      expect(probed.collectionProbes, 0);
+      await r.cancel();
+    });
+
+    test('a missed old update reconnects on the first tick', () async {
+      final r = await watch();
+      now = now.add(interval);
+      probed.slipDoc(statesPath, 'g2', now.subtract(const Duration(seconds: 9)));
+      await svc.probeNow();
+      expect(probed.reconnects, 1);
+      await r.cancel();
+    });
+
+    test('a fresh update waits a tick before reconnecting', () async {
+      final r = await watch();
+      now = now.add(interval);
+      probed.slipDoc(statesPath, 'g2', now);
+      await svc.probeNow();
+      expect(probed.reconnects, 0, reason: 'probably still in flight');
+      now = now.add(interval);
+      await svc.probeNow();
+      expect(probed.reconnects, 1);
+      await r.cancel();
+    });
+
+    test('a missed deletion reconnects on the second tick', () async {
+      final r = await watch();
+      probed.data[statesPath]!.remove('g1');
+      now = now.add(interval);
+      await svc.probeNow();
+      expect(probed.reconnects, 0);
+      now = now.add(interval);
+      await svc.probeNow();
+      expect(probed.reconnects, 1);
+      await r.cancel();
+    });
+
+    test('a delivered snapshot clears the drift', () async {
+      final r = await watch();
+      now = now.add(interval);
+      probed.slipDoc(statesPath, 'g2', now);
+      await svc.probeNow();
+      // The update arrives after all.
+      await probed.setDocument(statesPath, 'g2', {
+        docTimeStamp: now.toIso8601String(),
+      });
+      await pumpEventQueue();
+      now = now.add(interval);
+      await svc.probeNow();
+      expect(probed.reconnects, 0);
+      await r.cancel();
     });
   });
 }

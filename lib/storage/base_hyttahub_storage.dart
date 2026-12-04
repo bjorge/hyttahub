@@ -16,6 +16,18 @@ class VersionFilter {
   final int version;
 }
 
+/// What [BaseHyttaHubStorage.probeCollection] saw: how many records the
+/// collection holds and the newest `t` among them.
+class CollectionProbeResult {
+  const CollectionProbeResult({required this.count, this.latest});
+
+  final int count;
+
+  /// The newest record's `t`; null for an empty collection or one without
+  /// timestamps.
+  final DateTime? latest;
+}
+
 abstract class BaseHyttaHubStorage {
   Future<Map<String, dynamic>?> getDocument(String path, String docId);
 
@@ -77,6 +89,15 @@ abstract class BaseHyttaHubStorage {
     Map<String, int> cursors, {
     required String versionField,
   });
+
+  /// A cheap metadata read of the collection at [path]: its record count and
+  /// newest `t`, for the healthcheck of a collection stream that asked for
+  /// one. Null where the backend has no such read or no need for it (only
+  /// storages with [needsLivenessProbe] are ever asked).
+  ///
+  /// Only meaningful for collections whose every write refreshes `t`: an
+  /// update that leaves `t` alone is invisible to the probe.
+  Future<CollectionProbeResult?> probeCollection(String path);
 
   /// Re-establishes the realtime transport, re-seeding every active
   /// [listenCollection] and [listenEvents] stream on this backend.

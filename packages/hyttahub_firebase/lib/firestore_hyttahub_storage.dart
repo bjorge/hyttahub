@@ -86,6 +86,9 @@ class FirestoreHyttaHubStorage implements BaseHyttaHubStorage {
     // so there is no transport for the caller to re-establish.
   }
 
+  @override
+  Future<CollectionProbeResult?> probeCollection(String path) async => null;
+
   /// The SDK resumes its own listeners: nothing to probe.
   @override
   bool get needsLivenessProbe => false;

@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:http/http.dart' as http;
 import 'package:hyttahub/storage/base_hyttahub_storage.dart';
+import 'package:hyttahub/collection_paths.dart' show docTimeStamp;
 
 /// Returns true if [s] is already a valid PocketBase collection name segment
 /// (only letters, digits, underscores — no encoding needed).
@@ -446,6 +447,29 @@ class PocketbaseHyttaHubStorage implements BaseHyttaHubStorage {
       );
     }
     return result;
+  }
+
+  /// One `GET` for a single record's `id,t`, newest first: `totalItems` is
+  /// the count, and the record's `t` the newest timestamp.
+  @override
+  Future<CollectionProbeResult?> probeCollection(String path) async {
+    final info = PathInfo.parse(path);
+    final result = await _client
+        .collection(info.collection)
+        .getList(
+          page: 1,
+          perPage: 1,
+          sort: '-$docTimeStamp',
+          filter: info.filter,
+          fields: 'id,$docTimeStamp',
+        );
+    DateTime? latest;
+    if (result.items.isNotEmpty) {
+      latest = DateTime.tryParse(
+        result.items.first.getStringValue(docTimeStamp),
+      );
+    }
+    return CollectionProbeResult(count: result.totalItems, latest: latest);
   }
 
   @override

@@ -153,6 +153,31 @@ one `getCollection(newerThan: its cursor)`, because the shared stream will not
 seed again until a reconnect. Look for `[Realtime] late joiner` in the debug
 log.
 
+### Shared collection streams
+
+Mutable collections (`site_users`, `service_users`, alacarte's
+`game_states`) go through `RealtimeListenerService.registerCollectionStream`,
+or `watchCollection` for code that wants a `Stream`. There is one
+`listenCollection` per path, and its latest snapshot is cached, so a second
+registrant gets it at once instead of waiting for the next change.
+`AllowedEmailsBloc` uses it, so `site_users` for an open site is one
+subscription however many widgets watch it.
+
+A collection is probed only if a registrant passes a `probeInterval`, and
+only while quiet. The probe is one `GET` with `perPage: 1, sort: -t,
+fields: id,t`. If the count or the newest `t` differs from the snapshot, the
+collection has drifted. Drift reconnects when the newer `t` is older than
+`staleAge`, or when the drift was already there on the previous tick. A
+deletion has no `t`, so it always takes the second tick.
+
+**Only probe a collection whose every write refreshes `t`.** An update
+that leaves `t` alone is invisible to the probe. alacarte probes
+`game_states`: clients cannot write it (its create, update and delete rules
+are null), and the server's site-event hook stamps `t` on every write. The
+idle-game cron only deletes, which the count catches. `site_users` is not
+probed, because every new member also appends an `AddMember` event to
+`site_events`, which is.
+
 ### Version allocation with multiple listeners
 
 Several blocs may replay the **same** collection — `SiteReplayBloc` and an
