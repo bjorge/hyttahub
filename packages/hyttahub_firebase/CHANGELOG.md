@@ -1,3 +1,11 @@
+## 0.3.0
+
+* **New Storage Members**: implements hyttahub 0.3.0's additions:
+    * `needsLivenessProbe` is false: the Firestore SDK resumes its own listeners;
+    * `fetchEventsNewerThanBatch` uses per-path reads;
+    * `probeCollection` returns null.
+* **Dependency Update**: upgraded the `hyttahub` dependency constraint to `^0.3.0`.
+
 ## 0.2.0
 
 * **Breaking: Storage Interface**: Implemented `reconnectRealtime()` as a no-op — the Firestore SDK owns its own connection and resumes its listeners, so there is no transport for a caller to re-establish. `listenEvents` takes an `int Function()` version cursor rather than an `int`.

@@ -1,3 +1,37 @@
+## 0.3.0
+
+*   **Breaking: Storage Interface**:
+    *   `BaseHyttaHubStorage` gained three members, so out-of-tree implementations must add them:
+        *   `needsLivenessProbe`: whether the realtime transport can go stale silently (true for PocketBase; false for in-memory, local and Firestore);
+        *   `fetchEventsNewerThanBatch`: reads several event logs at once; implementations without a batched read can delegate to the new top-level `fetchEventsNewerThanEach`;
+        *   `probeCollection`: a cheap count and newest-`t` read for a collection; return null where unsupported.
+    *   Existing `^0.2.x` constraints deliberately do not resolve to this release.
+*   **Optimistic Play** (`BaseOptimisticBloc`, `OptimisticAdapter`, `EventWriter`, `OptimisticReplayScope`):
+    *   A move is predicted and shown at once, then written, and confirmed when its echo arrives. A rejection, failed write, conflict or timeout rolls the predicted state back.
+    *   The effective state is always the authoritative replay with the pending moves folded on top, so the board needs only the optimistic bloc's stream.
+    *   Moves are written one at a time, in order, with versions allocated from everything known to exist: both replays, every listener on the log, and pending and abandoned writes. A write abandoned by the timeout never leaves a gap: queued moves are renumbered past it if it lands.
+    *   `EventWriter.readVersion` tells a failed write that actually landed, or lost its version to another event, from a genuine failure.
+    *   Per-move policy: predicted, or `awaitEcho` (validated but not shown until confirmed; used for bots and claims).
+    *   `SyncStatusIndicator` shows pending, confirmed and problem states.
+*   **Inactivity Timer** (`InactivityTimerBloc`, `InactivityTimerBinder`, `InactivityTimerBanner`):
+    *   A turn timer with idle, countdown and "keep waiting" phases. The app supplies the turn rules through a binder.
+    *   Durations default to 30 s, 30 s and 60 s, and can be set per input.
+    *   The bloc stays idle (no ticks or emissions) while the banner is hidden.
+    *   `InactivityTimerBanner` has an optional `expiredMoverChild`.
+    *   Strings are in every hyttahub locale.
+*   **Shared Realtime Listener** (`RealtimeListenerService`):
+    *   Event streams: one `listenEvents` per log per storage, shared by every replay bloc on it, from the lowest cursor among them. A late joiner gets a one-shot read above its own cursor. `highestKnownVersion(path)` feeds version allocation.
+    *   Collection streams: `registerCollectionStream` and `watchCollection` open one `listenCollection` per path, and hand the cached snapshot to later registrants. `AllowedEmailsBloc` uses it.
+    *   One batched healthcheck replaces every `BaseReplayBloc`'s resync timer. It runs only for storages that need it, skips logs active within the interval, reads the quiet ones in one batch, dispatches anything recovered, and reconnects at most once per tick, and only on evidence the transport is stale.
+    *   Collections are probed only if a registrant asks, by count and newest `t`.
+*   **Server-Side Event Appends**: the PocketBase emulator hook and the Firebase functions now retry `LeaveSite` and `RemoveMember` on a version clash instead of dropping or overwriting a client event.
+*   **TicTacToe**:
+    *   Adopts optimistic play, the inactivity timer with a claimable timeout win, and the shared listener.
+    *   The move handler enforces turn order.
+    *   Has a debug toggle for short timer durations.
+*   **Documentation**: `REALTIME.md` covers the shared streams, the healthcheck and the quiet-period rule.
+*   **Maintenance**: updated `protoc_plugin` to 25.1.0 and regenerated the protos. Added `fixnum` and `fake_async` dependencies.
+
 ## 0.2.2
 
 *   **Replay Ordering Fix**:

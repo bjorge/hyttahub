@@ -22,6 +22,8 @@ A serverless Flutter framework designed as a solid starting point for new casual
 -   **Event Sourcing Framework Replay on the Client**
     -   This eliminates the common practice of having separate models for UI forms, network marshalling, database storage, and business logic. This reduces boilerplate code and removes the need for app logic on the server side. Events are persisted on the client, significantly reducing service queries. Note: Backend logic (e.g., Cloud Functions or database hooks) is used to assist with cleanup upon account deletion.
     -   **Event and Replay Views:** Service, account, and site events (and their resulting replays) can be viewed directly in the UI, assisting with debugging without needing to access the backend services.
+    -   **Optimistic Play:** Moves show at once, are written in order, and are confirmed by their echo or rolled back. An optional inactivity timer handles a player who stops responding. See "Optimistic Play" below.
+    -   **Shared Realtime Listener:** One subscription per event log or collection, shared by every bloc that follows it, with one batched healthcheck for transports that can go stale.
     -   **Persistence-Agnostic:** The framework is designed to support various storage providers (e.g., Firebase, PocketBase) and allows switching between them at runtime. Built-in memory and local file storage are also supported out of the box.
 
 ## Usage
@@ -55,12 +57,36 @@ HyttaHub is persistence-agnostic and uses a dynamic registration system.
 
 Please see [PERSISTENCE.md](PERSISTENCE.md) for details on how to register and use multiple storage providers.
 
+### Optimistic Play
+
+`BaseOptimisticBloc` sits beside an app's replay bloc, rather than replacing
+it, and gives a board one state to render: the authoritative replay with the
+player's pending moves folded on top. An app supplies:
+
+-   an `OptimisticAdapter` per game: how to select the game from the replay
+    state, encode an event, and predict its result (`null` rejects it). Use
+    the same handler as the replay, so prediction and replay cannot
+    disagree;
+-   a small subclass of `BaseOptimisticBloc` that maps the replay state to
+    its adapter;
+-   optionally, an `InactivityTimerBinder` that turns the game's turn into
+    `InactivityTimerBloc` input.
+
+`OptimisticReplayScope` provides the site replay, the app replay, the
+optimistic bloc and, given a binder, the timer for one site. Boards submit
+moves with `submit(event)`, show `SyncStatusIndicator` and
+`InactivityTimerBanner`, and react to `meta.rollbackSeq` (e.g. a snackbar).
+Bots submit with `awaitEcho: true`. TicTacToe
+([`example/tictactoe`](example/tictactoe/)) is the worked example.
+
 ### Real-Time Event Delivery
 
 Replay depends on a contiguously versioned event log, so a single missing
 version stalls it. See [REALTIME.md](REALTIME.md) for the failure modes, how
 `gapTimeout` and `resyncInterval` interact, and how to tell a delivery gap from
-a genuinely missing version in storage.
+a genuinely missing version in storage. It also covers
+`RealtimeListenerService`: the shared event and collection streams, and the
+single batched healthcheck with its quiet-period rule.
 
 ## FAQ
 

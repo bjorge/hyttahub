@@ -1,3 +1,13 @@
+## 0.3.0
+
+* **New Storage Members**:
+    * `needsLivenessProbe` is true: SSE can go half-open without telling anyone, so hyttahub's `RealtimeListenerService` runs its healthcheck for this storage.
+    * `fetchEventsNewerThanBatch` reads many logs in one request per collection: an `app = … && ((siteId = "A" && v > 42) || …)` filter, up to 20 logs per request and 200 rows per page. It falls back to per-log reads when a page would truncate.
+    * `probeCollection` is a single `perPage=1, sort=-t, fields=id,t` request returning the record count and newest `t`.
+* **One Lifecycle Observer per Client**: the app-resume reconnect moved from each stream into `ClientRealtimeState`, so a resume triggers one reconnect.
+* **Emulator**: the server-side `LeaveSite`/`RemoveMember` hook retries on a version clash (with a race test) instead of dropping the event.
+* **Dependency Update**: upgraded the `hyttahub` dependency constraint to `^0.3.0`.
+
 ## 0.2.0
 
 * **Breaking: `reconnectRealtime()`**: `forceReconnect()` is now `reconnectRealtime()`, implementing the new `BaseHyttaHubStorage` member. `listenEvents` takes an `int Function()` version cursor rather than an `int`.
