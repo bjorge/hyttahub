@@ -85,6 +85,12 @@ class FakeWriter extends EventWriter {
 
   @override
   Future<void> reconnectRealtime() async => reconnects++;
+
+  /// What another listener on the log has seen.
+  int known = 0;
+
+  @override
+  int highestKnownVersion({required String siteId}) => known;
 }
 
 /// A move appends `append` to the game's text.
@@ -800,6 +806,18 @@ void main() {
         expect(h.text, 'om');
         expect(h.meta.status, SyncStatus.SYNC_STATUS_PENDING);
         expect(h.meta.rejectedSeq, 0);
+      });
+    });
+
+    test('a version another listener has seen is not reused', () {
+      run((h) {
+        h.foreign(1, 'o');
+        h.writer.known = 5; // e.g. the wire carried v5, no replay has it yet
+        h.submit('m');
+        expect(h.meta.pending.single.version, 6);
+        h.writer.known = 0;
+        h.submit('n');
+        expect(h.meta.pending.last.version, 7, reason: 'pending still counts');
       });
     });
 

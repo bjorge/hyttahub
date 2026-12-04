@@ -351,14 +351,17 @@ abstract class BaseOptimisticBloc<
 
   int _allocateVersion() {
     final highestPending = _pending.isEmpty ? 0 : _pending.last.version;
-    return [
-          _siteReplay.state.lastVersion,
-          _lastVersionOf(replayEventsMap(_appReplay.state)),
-          highestPending,
-          _abandonedFloor,
-        ].reduce(math.max) +
-        1;
+    return math.max(_highestKnownVersion(), highestPending) + 1;
   }
+
+  /// The highest version known to exist: both replays, every listener on
+  /// the log (via the writer), and [_abandonedFloor].
+  int _highestKnownVersion() => [
+    _siteReplay.state.lastVersion,
+    _lastVersionOf(replayEventsMap(_appReplay.state)),
+    writer.highestKnownVersion(siteId: siteId),
+    _abandonedFloor,
+  ].reduce(math.max);
 
   static int _lastVersionOf(Map<int, String> events) =>
       events.keys.fold(0, (p, e) => e > p ? e : p);
@@ -387,13 +390,7 @@ abstract class BaseOptimisticBloc<
   void _renumberQueued() {
     if (_pending.isEmpty || _pending.first.version > _abandonedFloor) return;
     assert(_pending.every((e) => !e.written));
-    var next =
-        [
-          _siteReplay.state.lastVersion,
-          _lastVersionOf(replayEventsMap(_appReplay.state)),
-          _abandonedFloor,
-        ].reduce(math.max) +
-        1;
+    var next = _highestKnownVersion() + 1;
     final remap = <int, int>{};
     for (final e in _pending) {
       remap[e.version] = next;

@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyttahub/collection_paths.dart';
+import 'package:hyttahub/common_blocs/event_writer.dart';
 import 'package:hyttahub/storage/base_hyttahub_storage.dart';
 import 'package:hyttahub/storage/in_memory_hyttahub_storage.dart';
 import 'package:hyttahub/storage/realtime_listener_service.dart';
@@ -642,5 +643,23 @@ void main() {
       expect(probed.reconnects, 0);
       await r.cancel();
     });
+  });
+
+  test('StorageEventWriter reports the service\'s highest known version',
+      () async {
+    final storage = _SpyStorage();
+    final writer = StorageEventWriter(storage: storage);
+    final path = collectionSiteEventsPath('s9');
+    expect(writer.highestKnownVersion(siteId: 's9'), 0, reason: 'no listener');
+
+    final f = _Follower(RealtimeListenerService.of(storage), path)..stalled = true;
+    f.start();
+    await pumpEventQueue();
+    await storage.put(path, 1);
+    await storage.put(path, 2);
+    await pumpEventQueue();
+    expect(f.cursor, 0, reason: 'the replay has not taken them');
+    expect(writer.highestKnownVersion(siteId: 's9'), 2);
+    await f.registration.cancel();
   });
 }

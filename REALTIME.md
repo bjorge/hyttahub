@@ -196,7 +196,10 @@ asymmetry is load-bearing:
   `lastVersion` freezes there.
 
 The consequence is that after a gap the site cursor runs ahead and the app
-cursor stalls. Taking the max routes around whichever one is stuck. Changing
+cursor stalls. Taking the max routes around whichever one is stuck. `BaseOptimisticBloc` also folds in
+`RealtimeListenerService.highestKnownVersion` (through
+`EventWriter.highestKnownVersion`), so a version any other listener on the
+log has reached, or the wire has carried, is never reused. Changing
 either policy means revisiting the allocation logic.
 
 ### Open items

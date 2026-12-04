@@ -6,6 +6,7 @@ import 'package:hyttahub/proto/common_blocs.pb.dart';
 import 'package:hyttahub/proto/hyttahub_implementation.pb.dart';
 import 'package:hyttahub/storage/base_hyttahub_storage.dart';
 import 'package:hyttahub/storage/hyttahub_storage_factory.dart';
+import 'package:hyttahub/storage/realtime_listener_service.dart';
 
 /// Writes one already-encoded `SiteEvent` to a site's event log.
 ///
@@ -34,6 +35,13 @@ abstract class EventWriter {
   /// after all; another event means the version was taken (backends reject a
   /// write over an existing event); nothing means it genuinely failed.
   Future<String?> readVersion({required String siteId, required int version});
+
+  /// The highest version of [siteId]'s event log this client knows exists,
+  /// beyond what the replay blocs passed to the optimistic bloc show: another
+  /// listener on the same log may be further along, or the wire may have
+  /// carried a version no replay has taken yet. Folded into version
+  /// allocation so a write does not collide with it. 0 when unknown.
+  int highestKnownVersion({required String siteId}) => 0;
 
   /// Asks the realtime transport to reconnect after an echo never arrived.
   /// A no-op for backends whose listeners heal themselves.
@@ -79,6 +87,15 @@ class StorageEventWriter extends EventWriter {
     final payload = doc?[docPayload];
     return payload is String ? payload : null;
   }
+
+  /// From the storage's [RealtimeListenerService]: the furthest any
+  /// registrant on the site's log has got, or the wire has carried.
+  @override
+  int highestKnownVersion({required String siteId}) =>
+      RealtimeListenerService.of(
+        storage,
+      ).highestKnownVersion(collectionSiteEventsPath(siteId)) ??
+      0;
 
   @override
   CommonSubmitBlocState_ErrorCode errorCodeFor(Object error) =>
