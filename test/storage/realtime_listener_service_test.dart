@@ -56,13 +56,48 @@ class _SpyStorage extends InMemoryHyttaHubStorage {
   });
 }
 
+/// Asks for the healthcheck, and records its batched reads and reconnects.
+class _ProbedStorage extends _SpyStorage {
+  final List<Map<String, int>> probes = [];
+  int reconnects = 0;
+
+  @override
+  bool get needsLivenessProbe => true;
+
+  @override
+  Future<Map<String, List<Map<String, dynamic>>>> fetchEventsNewerThanBatch(
+    Map<String, int> cursors, {
+    required String versionField,
+  }) {
+    probes.add(Map.of(cursors));
+    return super.fetchEventsNewerThanBatch(cursors, versionField: versionField);
+  }
+
+  @override
+  Future<void> reconnectRealtime() async => reconnects++;
+
+  /// Writes an event without notifying listeners: a missed SSE message.
+  void slip(String path, int v, DateTime t) {
+    data.putIfAbsent(path, () => {})['$v'] = {
+      docVersion: v,
+      docPayload: 'e$v',
+      docTimeStamp: t.toIso8601String(),
+    };
+  }
+}
+
 /// A registrant that processes everything it is given, like a replay bloc.
 class _Follower {
-  _Follower(this.service, this.path, {this.cursor = 0});
+  _Follower(this.service, this.path, {this.cursor = 0, this.probeInterval});
 
   final RealtimeListenerService service;
   final String path;
+  final Duration? probeInterval;
   int cursor;
+
+  /// While true, deliveries are recorded but the cursor stays put (a
+  /// replay stalled at a hole).
+  bool stalled = false;
   final List<Map<int, String>> batches = [];
   late final EventStreamRegistration registration;
 
@@ -72,8 +107,10 @@ class _Follower {
       versionField: docVersion,
       payloadField: docPayload,
       lastVersion: () => cursor,
+      probeInterval: probeInterval,
       onEvents: (events) {
         batches.add(events);
+        if (stalled) return;
         for (final v in events.keys) {
           if (v > cursor) cursor = v;
         }
@@ -265,5 +302,143 @@ void main() {
     expect(seen, [1]);
     expect(other.versions, [1, 2]);
     await other.registration.cancel();
+  });
+
+  group('healthcheck', () {
+    const interval = Duration(seconds: 13);
+    late _ProbedStorage probed;
+    late RealtimeListenerService svc;
+    late DateTime now;
+
+    setUp(() {
+      probed = _ProbedStorage();
+      svc = RealtimeListenerService.of(probed);
+      now = DateTime(2026, 12, 3, 12);
+      RealtimeListenerService.clock = () => now;
+    });
+
+    tearDown(() {
+      RealtimeListenerService.clock = DateTime.now;
+    });
+
+    Future<_Follower> follow(String path) async {
+      final f = _Follower(svc, path, probeInterval: interval).start();
+      await pumpEventQueue();
+      return f;
+    }
+
+    test('a missed old event is recovered and the transport reconnected',
+        () async {
+      final f = await follow(pathA);
+      now = now.add(interval);
+      probed.slip(pathA, 1, now.subtract(const Duration(seconds: 30)));
+
+      await svc.probeNow();
+      await pumpEventQueue();
+      expect(probed.probes, [
+        {pathA: 0},
+      ]);
+      expect(f.versions, [1]);
+      expect(probed.reconnects, 1);
+      await f.registration.cancel();
+    });
+
+    test('a fresh event is dispatched without a reconnect', () async {
+      final f = await follow(pathA);
+      now = now.add(interval);
+      probed.slip(pathA, 1, now.subtract(const Duration(seconds: 1)));
+
+      await svc.probeNow();
+      expect(f.versions, [1]);
+      expect(probed.reconnects, 0, reason: 'probably still in SSE flight');
+      await f.registration.cancel();
+    });
+
+    test('the same version recovered twice reconnects', () async {
+      final f = await follow(pathA);
+      f.stalled = true;
+      now = now.add(interval);
+      probed.slip(pathA, 1, now);
+
+      await svc.probeNow();
+      expect(probed.reconnects, 0);
+      now = now.add(interval);
+      await svc.probeNow();
+      expect(probed.reconnects, 1);
+      await f.registration.cancel();
+    });
+
+    test('a log active within the interval is not probed', () async {
+      final f = await follow(pathA);
+      now = now.add(interval - const Duration(seconds: 1));
+      await svc.probeNow();
+      expect(probed.probes, isEmpty, reason: 'just started: still quiet');
+
+      now = now.add(const Duration(seconds: 2));
+      await probed.put(pathA, 1); // live delivery restarts the quiet period
+      await pumpEventQueue();
+      await svc.probeNow();
+      expect(probed.probes, isEmpty);
+
+      now = now.add(interval);
+      await svc.probeNow();
+      expect(probed.probes, [
+        {pathA: 1},
+      ]);
+      await f.registration.cancel();
+    });
+
+    test('quiet logs are read in one batch, from their shared cursor',
+        () async {
+      final a1 = await follow(pathA);
+      final a2 = _Follower(svc, pathA, cursor: 4, probeInterval: interval)
+          .start();
+      final b = await follow(pathB);
+      await probed.put(pathB, 1);
+      await pumpEventQueue();
+      now = now.add(interval * 2);
+
+      await svc.probeNow();
+      expect(probed.probes, [
+        {pathA: 0, pathB: 1},
+      ]);
+      expect(probed.reconnects, 0, reason: 'nothing was missing');
+      for (final f in [a1, a2, b]) {
+        await f.registration.cancel();
+      }
+    });
+
+    test('the timer runs at the shortest interval and stops with the last '
+        'registrant', () async {
+      RealtimeListenerService.clock = DateTime.now;
+      final f = _Follower(
+        svc,
+        pathA,
+        probeInterval: const Duration(milliseconds: 40),
+      ).start();
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+      expect(probed.probes, isNotEmpty);
+
+      await f.registration.cancel();
+      final count = probed.probes.length;
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      expect(probed.probes.length, count);
+    });
+
+    test('no probe without an interval, or on a storage that needs none',
+        () async {
+      final noInterval = _Follower(svc, pathA).start();
+      now = now.add(interval);
+      await svc.probeNow();
+      expect(probed.probes, isEmpty);
+      await noInterval.registration.cancel();
+
+      final plain = _SpyStorage(); // in-memory: needsLivenessProbe false
+      final plainSvc = RealtimeListenerService.of(plain);
+      final f = _Follower(plainSvc, pathA, probeInterval: interval).start();
+      await plainSvc.probeNow();
+      expect(plain.reads, 0);
+      await f.registration.cancel();
+    });
   });
 }

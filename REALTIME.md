@@ -50,7 +50,7 @@ discontinuity and arms the gap timer (`base_replay_bloc.dart:246`).
 
 **2. Tail silence.** v9 was the last write and never arrived. The gap timer can
 *never* fire for this — there is no later event to reveal the hole. Only the
-periodic resync catches it. This is why both detectors exist; they are not
+periodic healthcheck catches it. This is why both detectors exist; they are not
 redundant.
 
 **3. Half-open connection.** The TCP connection is alive but carries nothing.
@@ -61,21 +61,47 @@ state, and server pings are explicitly discarded
 (`sse_client.dart:160` in the pocketbase SDK). A REST probe comparing the
 highest known version is the only available detector short of patching the SDK.
 
+### The healthcheck
+
+Tail silence and a half-open connection are caught by one periodic healthcheck
+in `RealtimeListenerService` (`_scheduleProbe` / `probeNow`,
+`realtime_listener_service.dart:167`, `:196`), not by a timer per bloc. Before
+0.2.x every `BaseReplayBloc` ran its own resync timer, so a client with five
+open logs made five probes and could reconnect the shared SSE connection five
+times in one interval.
+
+- **Who is probed.** Only storages with `needsLivenessProbe` — PocketBase.
+  Firestore's listeners and the in-memory storage cannot silently lose an
+  event, so they never start the timer.
+- **When.** The timer runs at the shortest `probeInterval` any registrant asked
+  for (`BaseReplayBloc` passes its resync interval) and stops with the last
+  registrant.
+- **What.** A log that delivered anything within the last interval is skipped:
+  it is evidently alive. The quiet ones are read together with
+  `fetchEventsNewerThanBatch`, each from its shared (minimum) cursor. On
+  PocketBase that is one request per collection for up to 20 logs, falling
+  back to per-log reads when a page would be truncated.
+- **Recovery.** Anything found is dispatched straight away, through the same
+  path as a live delivery, so it reaches every registrant.
+- **Reconnect.** At most once per tick, and only when the transport looks
+  genuinely stale: a recovered event whose `t` is older than `staleAge` (5 s),
+  or the same version recovered on two consecutive ticks. A young event is
+  probably still in flight over SSE and is not evidence of a dead connection.
+
 ### The timer race — read this before tuning either value
 
-`gapTimeout` and `resyncInterval` are in competition, and the obvious reasoning
-about their ordering is wrong.
+`gapTimeout` and the resync interval are still in competition, and the obvious
+reasoning about their ordering is wrong.
 
-- `_resetResyncTimer()` is called at the end of `_onNewEvents`
-  (`base_replay_bloc.dart:196`) — on **every** event batch. It cancels and
-  re-arms a fresh timer.
-- `_gapTimer ??= Timer(gapTimeout, ...)` (`:246`) — the `??=` means it is armed
-  **once** when the hole appears and keeps its original deadline.
+- The healthcheck skips any log that delivered within the last interval, so
+  during an active session the probe never looks at it.
+- `_gapTimer ??= Timer(gapTimeout, ...)` (`base_replay_bloc.dart:249`) — the
+  `??=` means it is armed **once** when the hole appears and keeps its
+  original deadline.
 
 So "my resync interval is shorter than my gap timeout, therefore the resync
 fires first" only holds when the stream is **idle**. During an active session
-every incoming event pushes the resync deadline out while the gap timer counts
-down steadily. The gap timer wins exactly when it matters least.
+the gap timer wins exactly when it matters least.
 
 Do not rely on the ordering. The robust protection is that `_handleGapTimeout`
 reads storage before it will skip anything (see below), which works regardless
@@ -85,17 +111,17 @@ of which timer wins.
 
 | Mechanism | Covers | Where |
 | --- | --- | --- |
-| Gap timer → storage read → skip only if genuinely absent | mid-sequence hole | `_handleGapTimeout` / `_fillGapFromStorage` (`:280`, `:308`) |
-| Periodic resync: probe highest version, fetch the difference, then `reconnectRealtime()` | tail silence, stale transport | `_resetResyncTimer` (`:535`) |
+| Gap timer → storage read → skip only if genuinely absent | mid-sequence hole | `_handleGapTimeout` / `_fillGapFromStorage` (`base_replay_bloc.dart:270`, `:311`) |
+| Healthcheck: batched read of quiet logs, dispatch, then at most one `reconnectRealtime()` | tail silence, stale transport | `RealtimeListenerService.probeNow` |
 | `reconnectRealtime()` tearing down the shared connection | half-open connection | storage implementation |
 | Server-side SSE keep-alive | half-open connection, at the source | server config, not this repo |
 
 `gapTimeout` defaults to one resync interval plus slack, read when the timer is
-armed so it tracks `HyttaHubOptions.resyncInterval` (`:111`). A gap timeout
-*shorter* than the resync interval silently pre-empts its own recovery: the
-skip advances `_lastVersion` past the hole, after which the resync's
-`latestVersion > _lastVersion` check can never fire and the event is lost with
-no error. That was the behaviour before 0.2.0.
+armed so it tracks `HyttaHubOptions.resyncInterval`. A gap timeout *shorter*
+than the resync interval silently pre-empts its own recovery: the skip
+advances `_lastVersion` past the hole, after which the healthcheck reads from
+past it and the event is lost with no error. That was the behaviour before
+0.2.0.
 
 ### Diagnosing a gap in production
 

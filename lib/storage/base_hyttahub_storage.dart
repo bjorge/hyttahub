@@ -56,6 +56,28 @@ abstract class BaseHyttaHubStorage {
     required String payloadField,
   });
 
+  /// Whether this backend's realtime streams need a periodic liveness probe.
+  ///
+  /// True where the transport can go stale without telling anyone
+  /// (PocketBase SSE: a half-open connection, see REALTIME.md). False where
+  /// there is nothing to repair: in-memory and local storage, and Firestore,
+  /// whose SDK resumes its own listeners and whose [reconnectRealtime] is a
+  /// no-op. `RealtimeListenerService` only schedules its healthcheck for
+  /// storages that say true.
+  bool get needsLivenessProbe;
+
+  /// Reads several event logs at once: for each path in [cursors], the
+  /// documents whose [versionField] is above that path's cursor.
+  ///
+  /// The healthcheck's read. Every path in [cursors] gets an entry, empty
+  /// when nothing is newer. Backends that can query several logs in one
+  /// request do so (PocketBase); the rest call [fetchEventsNewerThanEach].
+  /// As with [getCollection], callers re-check the version.
+  Future<Map<String, List<Map<String, dynamic>>>> fetchEventsNewerThanBatch(
+    Map<String, int> cursors, {
+    required String versionField,
+  });
+
   /// Re-establishes the realtime transport, re-seeding every active
   /// [listenCollection] and [listenEvents] stream on this backend.
   ///
@@ -97,6 +119,27 @@ abstract class BaseHyttaHubStorage {
   Future<List<String>> listFiles(String prefix);
 
   Future<void> deleteCollection(String path);
+}
+
+/// The default [BaseHyttaHubStorage.fetchEventsNewerThanBatch]: one
+/// [BaseHyttaHubStorage.getCollection] per path, in parallel.
+Future<Map<String, List<Map<String, dynamic>>>> fetchEventsNewerThanEach(
+  BaseHyttaHubStorage storage,
+  Map<String, int> cursors, {
+  required String versionField,
+}) async {
+  final entries = cursors.entries.toList();
+  final results = await Future.wait(
+    entries.map(
+      (e) => storage.getCollection(
+        e.key,
+        newerThan: VersionFilter(field: versionField, version: e.value),
+      ),
+    ),
+  );
+  return {
+    for (var i = 0; i < entries.length; i++) entries[i].key: results[i],
+  };
 }
 
 abstract class HyttaHubBatch {

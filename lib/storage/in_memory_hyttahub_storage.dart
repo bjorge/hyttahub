@@ -419,6 +419,16 @@ class InMemoryHyttaHubStorage implements BaseHyttaHubStorage {
     // Nothing to reconnect: updates come from an in-process stream.
   }
 
+  /// Updates come from an in-process stream: nothing can go stale.
+  @override
+  bool get needsLivenessProbe => false;
+
+  @override
+  Future<Map<String, List<Map<String, dynamic>>>> fetchEventsNewerThanBatch(
+    Map<String, int> cursors, {
+    required String versionField,
+  }) => fetchEventsNewerThanEach(this, cursors, versionField: versionField);
+
   @override
   Stream<Map<String, Map<String, dynamic>>> listenCollection(String path) {
     return updateController.stream

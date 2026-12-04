@@ -349,6 +349,105 @@ class PocketbaseHyttaHubStorage implements BaseHyttaHubStorage {
   @override
   Future<void> reconnectRealtime() => _realtimeState.forceReconnect();
 
+  /// SSE can go half-open without an error (REALTIME.md): probe it.
+  @override
+  bool get needsLivenessProbe => true;
+
+  /// Paths per probe request. Each adds one `(id && v > n)` clause to the
+  /// filter, which travels in the URL.
+  static const int probeChunkSize = 20;
+
+  /// Page size of a probe request. A healthy tick returns no items; a chunk
+  /// that fills the page falls back to per-path reads.
+  static const int probePageSize = 200;
+
+  /// One `GET` per flat table (and app) for up to [probeChunkSize] paths:
+  ///
+  ///     app = "…" && ((siteId = "A" && v > 42) || (siteId = "B" && v > 17))
+  ///
+  /// served by the unique `(app, parentId, v)` index. Paths that do not map
+  /// to a parent ID, and chunks that hit the page size, are read one by one.
+  @override
+  Future<Map<String, List<Map<String, dynamic>>>> fetchEventsNewerThanBatch(
+    Map<String, int> cursors, {
+    required String versionField,
+  }) async {
+    if (!_isSafeSegment(versionField)) {
+      throw ArgumentError.value(
+        versionField,
+        'versionField',
+        'must be a plain identifier to be used in a PocketBase filter',
+      );
+    }
+    final result = <String, List<Map<String, dynamic>>>{
+      for (final path in cursors.keys) path: <Map<String, dynamic>>[],
+    };
+    final singles = <String, int>{};
+    final groups = <String, List<_ProbeTarget>>{};
+    cursors.forEach((path, cursor) {
+      final target = _ProbeTarget.of(path, cursor);
+      if (target == null) {
+        singles[path] = cursor;
+      } else {
+        groups.putIfAbsent(target.groupKey, () => []).add(target);
+      }
+    });
+
+    for (final group in groups.values) {
+      for (var i = 0; i < group.length; i += probeChunkSize) {
+        final chunk = group.sublist(
+          i,
+          i + probeChunkSize > group.length ? group.length : i + probeChunkSize,
+        );
+        final info = chunk.first.info;
+        final clauses = chunk
+            .map(
+              (t) => '(${t.idField} = "${_esc(t.id)}" && '
+                  '$versionField > ${t.cursor})',
+            )
+            .join(' || ');
+        final filter = 'app = "${_esc(info.app)}" && ($clauses)';
+        try {
+          final page = await _client
+              .collection(info.collection)
+              .getList(
+                page: 1,
+                perPage: probePageSize,
+                filter: filter,
+                sort: '+$versionField',
+              );
+          if (page.totalItems > page.items.length) {
+            // More missed than one page holds: read those paths in full.
+            for (final t in chunk) {
+              singles[t.path] = t.cursor;
+            }
+            continue;
+          }
+          final byId = {for (final t in chunk) t.id: t};
+          for (final record in page.items) {
+            final doc = record.toJson();
+            final target = byId[doc[chunk.first.idField]];
+            if (target != null) result[target.path]!.add(doc);
+          }
+        } on ClientException catch (e) {
+          if (_isCollectionNotFound(e)) continue;
+          rethrow;
+        }
+      }
+    }
+
+    if (singles.isNotEmpty) {
+      result.addAll(
+        await fetchEventsNewerThanEach(
+          this,
+          singles,
+          versionField: versionField,
+        ),
+      );
+    }
+    return result;
+  }
+
   @override
   Stream<Map<String, Map<String, dynamic>>> listenCollection(String path) {
     final info = PathInfo.parse(path);
@@ -922,6 +1021,34 @@ class PocketbaseHyttaHubBatch implements HyttaHubBatch {
     }
     _operations.clear();
     await pbBatch.send();
+  }
+}
+
+/// One path in a batched probe: its flat table, the parent-ID field that
+/// singles it out there, and its cursor.
+class _ProbeTarget {
+  _ProbeTarget(this.path, this.info, this.idField, this.id, this.cursor);
+
+  final String path;
+  final PathInfo info;
+  final String idField;
+  final String id;
+  final int cursor;
+
+  /// Paths that share a table, an app and an ID field go in one request.
+  String get groupKey => '${info.collection}\u0000${info.app}\u0000$idField';
+
+  /// Null for a path with no parent ID (read on its own).
+  static _ProbeTarget? of(String path, int cursor) {
+    final info = PathInfo.parse(path);
+    final (String, String?) parent = info.siteId != null
+        ? ('siteId', info.siteId)
+        : info.accountId != null
+        ? ('accountId', info.accountId)
+        : ('serviceId', info.serviceId);
+    final id = parent.$2;
+    if (id == null) return null;
+    return _ProbeTarget(path, info, parent.$1, id, cursor);
   }
 }
 

@@ -86,6 +86,16 @@ class FirestoreHyttaHubStorage implements BaseHyttaHubStorage {
     // so there is no transport for the caller to re-establish.
   }
 
+  /// The SDK resumes its own listeners: nothing to probe.
+  @override
+  bool get needsLivenessProbe => false;
+
+  @override
+  Future<Map<String, List<Map<String, dynamic>>>> fetchEventsNewerThanBatch(
+    Map<String, int> cursors, {
+    required String versionField,
+  }) => fetchEventsNewerThanEach(this, cursors, versionField: versionField);
+
   @override
   Stream<Map<int, String>> listenEvents(
     String path, {

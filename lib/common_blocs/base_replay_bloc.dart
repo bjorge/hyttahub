@@ -58,11 +58,13 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
   /// and must not emit or move `_lastVersion`.
   int _generation = 0;
   Timer? _gapTimer;
-  Timer? _resyncTimer;
   Map<int, String> _hydratedEvents = {};
   S? _hydratedState;
   int _lastVersion = 0;
 
+  /// How often the storage's healthcheck probes this log while it is quiet
+  /// (see `RealtimeListenerService`); defaults to
+  /// [HyttaHubOptions.resyncInterval]. Also sets the default [gapTimeout].
   final Duration? resyncInterval;
   Duration? get _effectiveResyncInterval =>
       resyncInterval ?? HyttaHubOptions.resyncInterval;
@@ -195,7 +197,6 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
 
     _eventBuffer.addAll(eventsData);
     await _processBuffer(emit);
-    _resetResyncTimer();
   }
 
   /// Replays every contiguous run in the buffer, then arms or clears the gap
@@ -516,10 +517,13 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
           }
         },
         // Not surfaced as a state: it would only confuse the UI. The gap
-        // timer and the resync recover what an error loses.
+        // timer and the healthcheck recover what an error loses.
         onError: (_, _) {},
+        // The storage's single healthcheck replaces a timer per bloc: it
+        // probes this log when it has been quiet this long, and reconnects
+        // the transport if events went missing.
+        probeInterval: _effectiveResyncInterval,
       );
-      _resetResyncTimer();
     } catch (e) {
       CommonReplayStateEnum errorState = CommonReplayStateEnum.networkError;
       if (_storage.isPermissionDenied(e)) {
@@ -527,74 +531,6 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
       }
       emit(stateCopyWithStatus(state.deepCopy(), errorState)..freeze());
     }
-  }
-
-  void _resetResyncTimer() {
-    _resyncTimer?.cancel();
-    _resyncTimer = null;
-    final interval = _effectiveResyncInterval;
-    if (interval == null) return;
-
-    _resyncTimer = Timer(interval, () async {
-      if (isClosed) return;
-      final currentStatus = (state as dynamic).state;
-      if (currentStatus != CommonReplayStateEnum.listening) {
-        _resetResyncTimer();
-        return;
-      }
-
-      try {
-        final path = await getCollectionPath();
-        if (path != null && path.isNotEmpty) {
-          final latestDocs = await _storage.getCollection(
-            path,
-            orderBy: versionField,
-            descending: true,
-            limit: 1,
-            fields: [versionField],
-          );
-
-          if (latestDocs.isNotEmpty) {
-            final latestDoc = latestDocs.first;
-            final v = latestDoc[versionField];
-            final latestVersion = (v is num) ? v.toInt() : 0;
-
-            if (latestVersion > _lastVersion) {
-              if (kDebugMode) {
-                print(
-                  'BaseReplayBloc ($S): Auto-resync found missing events (latest v:$latestVersion > last v:$_lastVersion), catching up and reconnecting',
-                );
-              }
-
-              // Pull what we missed through the normal event path, so it is
-              // buffered, ordered and de-duplicated like anything else.
-              final missed = await _fetchEventsAbove(_lastVersion);
-              if (missed.isNotEmpty && !isClosed) {
-                add(
-                  CommonReplayBlocEvent(
-                    newEvents: CommonReplayBlocEvent_NewEvents(
-                      events: missed.entries,
-                    ),
-                  ),
-                );
-              }
-
-              // Events existing in storage that never arrived is the evidence
-              // that the realtime stream is stale. Ask for a fresh transport
-              // rather than cancelling and re-listening, which left the
-              // storage layer to infer the intent from the timing.
-              await _storage.reconnectRealtime();
-            }
-          }
-        }
-      } catch (e) {
-        // Silently ignore errors during background health check
-      } finally {
-        if (!isClosed) {
-          _resetResyncTimer();
-        }
-      }
-    });
   }
 
   Future<S> _runReplay(S currentState, Map<int, String> eventsData) async {
@@ -620,8 +556,6 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
 
   @override
   Future<void> close() async {
-    _resyncTimer?.cancel();
-    _resyncTimer = null;
     await _registration?.cancel();
     _registration = null;
     _gapTimer?.cancel();

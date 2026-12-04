@@ -828,10 +828,14 @@ void main() {
 
         final listensBefore = spy.listenEventsCount;
 
-        // Slip an event into storage without notifying the listener.
+        // Slip an event into storage without notifying the listener. It
+        // was written a while ago, so it was missed rather than in flight.
         spy.data.putIfAbsent(collectionPath, () => {})['2'] = {
           docVersion: 2,
           docPayload: 'event2',
+          docTimeStamp: DateTime.now()
+              .subtract(const Duration(seconds: 30))
+              .toIso8601String(),
         };
         await Future.delayed(const Duration(milliseconds: 250));
 
@@ -875,6 +879,10 @@ class _HeldReplay {
 class _ReconnectSpyStorage extends InMemoryHyttaHubStorage {
   int reconnectCount = 0;
   int listenEventsCount = 0;
+
+  /// Probed like PocketBase, so the healthcheck runs.
+  @override
+  bool get needsLivenessProbe => true;
 
   @override
   Future<void> reconnectRealtime() async {
