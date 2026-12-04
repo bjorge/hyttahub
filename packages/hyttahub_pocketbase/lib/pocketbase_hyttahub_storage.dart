@@ -488,27 +488,8 @@ class PocketbaseHyttaHubStorage implements BaseHyttaHubStorage {
     rtState.registerListener(restart: triggerSetup, refresh: refreshOnly);
     triggerSetup();
 
-    _StorageLifecycleObserver? observer;
-    try {
-      final binding = WidgetsBinding.instance;
-      observer = _StorageLifecycleObserver(() {
-        if (kDebugMode) {
-          print('[PB] App resumed, forcing full reconnect for ${info.collection}');
-        }
-        reconnectRealtime();
-      });
-      binding.addObserver(observer);
-    } catch (_) {
-      // Ignored if WidgetsBinding is not initialized (e.g. in unit tests)
-    }
-
     controller.onCancel = () async {
       rtState.unregisterListener(restart: triggerSetup, refresh: refreshOnly);
-      if (observer != null) {
-        try {
-          WidgetsBinding.instance.removeObserver(observer);
-        } catch (_) {}
-      }
       if (kDebugMode) {
         print('[PB] listenCollection cancel col=${info.collection} — calling unsubscribe');
       }
@@ -739,27 +720,8 @@ class PocketbaseHyttaHubStorage implements BaseHyttaHubStorage {
     rtState.registerListener(restart: triggerSetup, refresh: refreshOnly);
     triggerSetup();
 
-    _StorageLifecycleObserver? observer;
-    try {
-      final binding = WidgetsBinding.instance;
-      observer = _StorageLifecycleObserver(() {
-        if (kDebugMode) {
-          print('[PB] App resumed, forcing full reconnect for ${info.collection}');
-        }
-        reconnectRealtime();
-      });
-      binding.addObserver(observer);
-    } catch (_) {
-      // Ignored if WidgetsBinding is not initialized (e.g. in unit tests)
-    }
-
     controller.onCancel = () async {
       rtState.unregisterListener(restart: triggerSetup, refresh: refreshOnly);
-      if (observer != null) {
-        try {
-          WidgetsBinding.instance.removeObserver(observer);
-        } catch (_) {}
-      }
       if (kDebugMode) {
         print('[PB] listenEvents cancel col=${info.collection} — calling unsubscribe');
       }
@@ -988,6 +950,22 @@ class _StorageLifecycleObserver extends WidgetsBindingObserver {
 @visibleForTesting
 class ClientRealtimeState {
   ClientRealtimeState(this.client) {
+    // One observer per client: an app resume reconnects once, however many
+    // streams are open (it used to be one observer per stream, merged by
+    // [forceReconnect]).
+    try {
+      WidgetsBinding.instance.addObserver(
+        _StorageLifecycleObserver(() {
+          if (activeListeners.isEmpty) return;
+          if (kDebugMode) {
+            print('[PB] App resumed, forcing full reconnect');
+          }
+          forceReconnect();
+        }),
+      );
+    } catch (_) {
+      // No WidgetsBinding (e.g. in unit tests): nothing to observe.
+    }
     final prevOnDisconnect = client.realtime.onDisconnect;
     client.realtime.onDisconnect = (subscriptions) {
       prevOnDisconnect?.call(subscriptions);

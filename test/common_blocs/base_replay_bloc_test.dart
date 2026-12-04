@@ -752,6 +752,56 @@ void main() {
         await bloc.close();
       });
 
+      test('two blocs on one log share one storage stream', () async {
+        // SiteReplayBloc and an app replay bloc both follow site_events: one
+        // realtime subscription, fanned out by RealtimeListenerService.
+        final spy = _ReconnectSpyStorage();
+        await spy.setDocument(
+          collectionPath,
+          '1',
+          {docVersion: 1, docPayload: 'event1'},
+        );
+
+        final first = TestReplayBloc(
+          collectionPath,
+          storage: spy,
+          hydrateIsolateHandlerOverride: testHydrateIsolateHandler,
+        )..add(CommonReplayBlocEvent(listen: true));
+        await Future.delayed(const Duration(milliseconds: 50));
+        final second = TestReplayBloc(
+          collectionPath,
+          storage: spy,
+          hydrateIsolateHandlerOverride: testHydrateIsolateHandler,
+        )..add(CommonReplayBlocEvent(listen: true));
+        await Future.delayed(const Duration(milliseconds: 50));
+
+        expect(spy.listenEventsCount, 1);
+        // The second joined late and was seeded on its own.
+        expect(second.state.events, {1: 'event1'});
+
+        await spy.setDocument(
+          collectionPath,
+          '2',
+          {docVersion: 2, docPayload: 'event2'},
+        );
+        await Future.delayed(const Duration(milliseconds: 50));
+        expect(first.state.events, {1: 'event1', 2: 'event2'});
+        expect(second.state.events, {1: 'event1', 2: 'event2'});
+
+        // Closing one leaves the other listening on the same stream.
+        await first.close();
+        await spy.setDocument(
+          collectionPath,
+          '3',
+          {docVersion: 3, docPayload: 'event3'},
+        );
+        await Future.delayed(const Duration(milliseconds: 50));
+        expect(second.state.events.keys, [1, 2, 3]);
+        expect(spy.listenEventsCount, 1);
+
+        await second.close();
+      });
+
       test('auto-resync asks storage to reconnect instead of re-listening',
           () async {
         // Events in storage that never arrived are the evidence the realtime

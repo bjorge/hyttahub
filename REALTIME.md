@@ -115,6 +115,18 @@ curl -s 'http://<host>/api/collections/hyttahub_site_events/records?filter=(site
 
 If vN exists, it is delivery. If it does not, it is allocation.
 
+### Shared event streams
+
+Blocs do not call `listenEvents` themselves. `BaseReplayBloc` registers with
+`RealtimeListenerService.of(storage)` (`lib/storage/realtime_listener_service.dart`),
+which opens one `listenEvents` per path and fans it out. Its cursor is the
+**minimum** over the registrants, so a re-seed covers whoever is furthest
+behind, and each registrant is handed only versions above its own cursor. A
+bloc that registers on a path that is already open is seeded on its own with
+one `getCollection(newerThan: its cursor)`, because the shared stream will not
+seed again until a reconnect. Look for `[Realtime] late joiner` in the debug
+log.
+
 ### Version allocation with multiple listeners
 
 Several blocs may replay the **same** collection — `SiteReplayBloc` and an
@@ -142,7 +154,9 @@ either policy means revisiting the allocation logic.
   something — a last-message timestamp or a ping callback. Until then the
   data-level REST probe is a proxy, not a liveness check.
 - `registerListener` runs at stream construction rather than at `onListen`, so
-  a stream created and never listened to stays registered.
+  a stream created and never listened to stays registered. In practice every
+  event stream is now opened by `RealtimeListenerService`, which listens at
+  once, so this no longer bites.
 - `reconnectRealtime()` is a no-op in one case: once the SDK has flagged the
   connection dead it clears `clientId`, and `unsubscribe()` then returns
   without tearing down the socket. Recovery there falls back to `SseClient`'s

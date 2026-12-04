@@ -9,6 +9,7 @@ import 'package:hyttahub/proto/common_blocs.pb.dart';
 import 'package:hyttahub/proto/hyttahub_implementation.pb.dart';
 import 'package:hyttahub/storage/base_hyttahub_storage.dart';
 import 'package:hyttahub/storage/hyttahub_storage_factory.dart';
+import 'package:hyttahub/storage/realtime_listener_service.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:flutter/foundation.dart'; // For compute()
 import 'package:protobuf/protobuf.dart'; // For GeneratedMessageneratedMessage
@@ -66,7 +67,8 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
   Duration? get _effectiveResyncInterval =>
       resyncInterval ?? HyttaHubOptions.resyncInterval;
 
-  StreamSubscription? _subscription;
+  /// This bloc's place on the shared event stream for its path.
+  EventStreamRegistration? _registration;
   final S _initialState;
   BaseHyttaHubStorage? _storageOverride;
   BaseHyttaHubStorage get _storage =>
@@ -353,8 +355,8 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
   Future<void> _onListenForEvents(bool listen, Emitter<S> emit) async {
     _generation++;
     try {
-      await _subscription?.cancel();
-      _subscription = null;
+      await _registration?.cancel();
+      _registration = null;
 
       if (!listen) {
         // turn off listening, and update hydrated events in case
@@ -491,37 +493,32 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
       // find the last cached version
       _lastVersion = _hydratedEvents.keys.fold<int>(0, (p, e) => e > p ? e : p);
 
-      // Setup listener for subsequent changes
-      _subscription = _storage
-          .listenEvents(
-            path,
-            // Read on every seed and re-seed, so a reconnect picks up from
-            // what has actually been processed rather than from a snapshot
-            // of where we were when the stream was created.
-            lastVersion: () => _lastVersion,
-            versionField: versionField,
-            payloadField: payloadField,
-          )
-          .listen(
-            (eventsData) {
-              if (eventsData.isNotEmpty) {
-                if (!isClosed) {
-                  add(
-                    CommonReplayBlocEvent(
-                      newEvents: CommonReplayBlocEvent_NewEvents(
-                        events: eventsData.entries,
-                      ),
-                    ),
-                  );
-                }
-              }
-            },
-            onError: (error) {
-              if (!isClosed) {
-                // do not emit an error state here, as it would be confusing to the UI, and might cause an exception
-              }
-            },
-          );
+      // Follow the log through the storage's shared stream for this path:
+      // other blocs replaying the same log (SiteReplayBloc and an app's
+      // replay bloc on site_events) share one realtime subscription.
+      _registration = RealtimeListenerService.of(_storage).registerEventStream(
+        path,
+        versionField: versionField,
+        payloadField: payloadField,
+        // Read on every seed, re-seed and delivery, so a reconnect picks up
+        // from what has actually been processed rather than from a snapshot
+        // of where we were when the stream was created.
+        lastVersion: () => _lastVersion,
+        onEvents: (eventsData) {
+          if (eventsData.isNotEmpty && !isClosed) {
+            add(
+              CommonReplayBlocEvent(
+                newEvents: CommonReplayBlocEvent_NewEvents(
+                  events: eventsData.entries,
+                ),
+              ),
+            );
+          }
+        },
+        // Not surfaced as a state: it would only confuse the UI. The gap
+        // timer and the resync recover what an error loses.
+        onError: (_, _) {},
+      );
       _resetResyncTimer();
     } catch (e) {
       CommonReplayStateEnum errorState = CommonReplayStateEnum.networkError;
@@ -625,7 +622,8 @@ abstract class BaseReplayBloc<S extends GeneratedMessage>
   Future<void> close() async {
     _resyncTimer?.cancel();
     _resyncTimer = null;
-    await _subscription?.cancel();
+    await _registration?.cancel();
+    _registration = null;
     _gapTimer?.cancel();
     return await super.close();
   }
