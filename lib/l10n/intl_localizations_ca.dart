@@ -763,4 +763,34 @@ class HyttaHubLocalizationsCa extends HyttaHubLocalizations {
   @override
   String get inactivityDialogBodyUnnamed =>
       'Continuar esperant el teu oponent o reclamar la victòria ara?';
+
+  @override
+  String get loginOtpInstructions =>
+      'Introdueix la teva adreça electrònica per rebre una contrasenya d\'un sol ús.';
+
+  @override
+  String loginOtpSentMessage(String email) {
+    return 'Si $email està autoritzat, s\'ha enviat una contrasenya d\'un sol ús al teu correu.';
+  }
+
+  @override
+  String get loginOtpVerifyTitle => 'Introdueix la contrasenya d\'un sol ús';
+
+  @override
+  String loginOtpEnterCodePrompt(String email) {
+    return 'Introdueix la contrasenya d\'un sol ús enviada a $email.';
+  }
+
+  @override
+  String get loginOtpCodeLabel => 'Contrasenya d\'un sol ús';
+
+  @override
+  String get loginOtpCodeEmptyError =>
+      'La contrasenya d\'un sol ús no pot estar buida.';
+
+  @override
+  String get loginOtpResendButton => 'Torna a enviar el codi';
+
+  @override
+  String get loginOtpUseDifferentEmailButton => 'Utilitza un altre correu';
 }

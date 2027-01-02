@@ -23,7 +23,7 @@ void registerPersistence() {
     authBuilder: () => FirebaseHyttaHubAuth(),
   ));
 
-  // Register a PocketBase implementation
+  // Register a PocketBase implementation (email + password)
   final pb = PocketBase('http://127.0.0.1:8090');
   PersistenceRegistry.registerImplementation(HyttaHubImplementationDescriptor(
     id: 'pocketbase',
@@ -31,6 +31,24 @@ void registerPersistence() {
     type: StorageEnum.cloud,
     storageBuilder: () => PocketbaseHyttaHubStorage(client: pb),
     authBuilder: () => PocketbaseHyttaHubAuth(client: pb),
+  ));
+
+  // Register a PocketBase OTP implementation (email-only one-time password)
+  // On web, pass createPocketbaseHttpClient + useCookieAuth: true for HttpOnly cookie persistence.
+  final pbOtp = PocketBase(
+    'http://127.0.0.1:8090',
+    httpClientFactory: createPocketbaseHttpClient,
+  );
+  PersistenceRegistry.registerImplementation(HyttaHubImplementationDescriptor(
+    id: 'pocketbase_otp',
+    name: 'PocketBase OTP (local)',
+    type: StorageEnum.cloud,
+    authMode: AuthModeEnum.otp,
+    storageBuilder: () => PocketbaseHyttaHubStorage(client: pbOtp),
+    authBuilder: () => PocketbaseHyttaHubAuth(
+      client: pbOtp,
+      useCookieAuth: kIsWeb,
+    ),
   ));
 
   // Register built-in providers (Memory/Local) to make them selectable in the UI

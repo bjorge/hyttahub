@@ -22,6 +22,8 @@ export enum AuthState {
   submittingRemoveAccountRequest = 6,
   /** loginSuccess - (login success) */
   loginSuccess = 7,
+  /** submittingOtpRequest - (requesting one-time password) */
+  submittingOtpRequest = 8,
   /** authenticated - final states (show/push a screen) */
   authenticated = 10,
   /** unauthenticated - (logged out) */
@@ -31,6 +33,8 @@ export enum AuthState {
   emailVerificationSent = 13,
   /** forgottenPasswordEmailSent - (password reset email sent) */
   forgottenPasswordEmailSent = 14,
+  /** otpCodeSent - (one-time password email requested; awaiting code) */
+  otpCodeSent = 15,
   UNRECOGNIZED = -1,
 }
 
@@ -60,6 +64,9 @@ export function authStateFromJSON(object: any): AuthState {
     case 7:
     case "loginSuccess":
       return AuthState.loginSuccess;
+    case 8:
+    case "submittingOtpRequest":
+      return AuthState.submittingOtpRequest;
     case 10:
     case "authenticated":
       return AuthState.authenticated;
@@ -75,6 +82,9 @@ export function authStateFromJSON(object: any): AuthState {
     case 14:
     case "forgottenPasswordEmailSent":
       return AuthState.forgottenPasswordEmailSent;
+    case 15:
+    case "otpCodeSent":
+      return AuthState.otpCodeSent;
     case -1:
     case "UNRECOGNIZED":
     default:
@@ -100,6 +110,8 @@ export function authStateToJSON(object: AuthState): string {
       return "submittingRemoveAccountRequest";
     case AuthState.loginSuccess:
       return "loginSuccess";
+    case AuthState.submittingOtpRequest:
+      return "submittingOtpRequest";
     case AuthState.authenticated:
       return "authenticated";
     case AuthState.unauthenticated:
@@ -110,6 +122,8 @@ export function authStateToJSON(object: AuthState): string {
       return "emailVerificationSent";
     case AuthState.forgottenPasswordEmailSent:
       return "forgottenPasswordEmailSent";
+    case AuthState.otpCodeSent:
+      return "otpCodeSent";
     case AuthState.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";
@@ -122,6 +136,8 @@ export interface AuthBlocState {
   errorMessage: string;
   isServiceAdmin: boolean;
   uid: string;
+  otpId: string;
+  otpPending: boolean;
 }
 
 export interface AuthBlocEvent {
@@ -131,6 +147,9 @@ export interface AuthBlocEvent {
   logout?: AuthBlocEvent_Logout | undefined;
   startup?: AuthBlocEvent_AppStartup | undefined;
   removeAccount?: AuthBlocEvent_RemoveAccount | undefined;
+  otpRequest?: AuthBlocEvent_OtpRequest | undefined;
+  otpVerify?: AuthBlocEvent_OtpVerify | undefined;
+  otpCancel?: AuthBlocEvent_OtpCancel | undefined;
 }
 
 export interface AuthBlocEvent_AppStartup {
@@ -165,8 +184,24 @@ export interface AuthBlocEvent_Logout {
 export interface AuthBlocEvent_RemoveAccount {
 }
 
+export interface AuthBlocEvent_OtpRequest {
+  email: string;
+  language: string;
+  serviceAdmin: boolean;
+}
+
+export interface AuthBlocEvent_OtpVerify {
+  email: string;
+  otpId: string;
+  code: string;
+  serviceAdmin: boolean;
+}
+
+export interface AuthBlocEvent_OtpCancel {
+}
+
 function createBaseAuthBlocState(): AuthBlocState {
-  return { authState: 0, email: "", errorMessage: "", isServiceAdmin: false, uid: "" };
+  return { authState: 0, email: "", errorMessage: "", isServiceAdmin: false, uid: "", otpId: "", otpPending: false };
 }
 
 export const AuthBlocState = {
@@ -185,6 +220,12 @@ export const AuthBlocState = {
     }
     if (message.uid !== "") {
       writer.uint32(42).string(message.uid);
+    }
+    if (message.otpId !== "") {
+      writer.uint32(50).string(message.otpId);
+    }
+    if (message.otpPending !== false) {
+      writer.uint32(56).bool(message.otpPending);
     }
     return writer;
   },
@@ -231,6 +272,20 @@ export const AuthBlocState = {
 
           message.uid = reader.string();
           continue;
+        case 6:
+          if (tag !== 50) {
+            break;
+          }
+
+          message.otpId = reader.string();
+          continue;
+        case 7:
+          if (tag !== 56) {
+            break;
+          }
+
+          message.otpPending = reader.bool();
+          continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -247,6 +302,8 @@ export const AuthBlocState = {
       errorMessage: isSet(object.errorMessage) ? globalThis.String(object.errorMessage) : "",
       isServiceAdmin: isSet(object.isServiceAdmin) ? globalThis.Boolean(object.isServiceAdmin) : false,
       uid: isSet(object.uid) ? globalThis.String(object.uid) : "",
+      otpId: isSet(object.otpId) ? globalThis.String(object.otpId) : "",
+      otpPending: isSet(object.otpPending) ? globalThis.Boolean(object.otpPending) : false,
     };
   },
 
@@ -267,6 +324,12 @@ export const AuthBlocState = {
     if (message.uid !== "") {
       obj.uid = message.uid;
     }
+    if (message.otpId !== "") {
+      obj.otpId = message.otpId;
+    }
+    if (message.otpPending !== false) {
+      obj.otpPending = message.otpPending;
+    }
     return obj;
   },
 
@@ -280,6 +343,8 @@ export const AuthBlocState = {
     message.errorMessage = object.errorMessage ?? "";
     message.isServiceAdmin = object.isServiceAdmin ?? false;
     message.uid = object.uid ?? "";
+    message.otpId = object.otpId ?? "";
+    message.otpPending = object.otpPending ?? false;
     return message;
   },
 };
@@ -292,6 +357,9 @@ function createBaseAuthBlocEvent(): AuthBlocEvent {
     logout: undefined,
     startup: undefined,
     removeAccount: undefined,
+    otpRequest: undefined,
+    otpVerify: undefined,
+    otpCancel: undefined,
   };
 }
 
@@ -314,6 +382,15 @@ export const AuthBlocEvent = {
     }
     if (message.removeAccount !== undefined) {
       AuthBlocEvent_RemoveAccount.encode(message.removeAccount, writer.uint32(50).fork()).ldelim();
+    }
+    if (message.otpRequest !== undefined) {
+      AuthBlocEvent_OtpRequest.encode(message.otpRequest, writer.uint32(58).fork()).ldelim();
+    }
+    if (message.otpVerify !== undefined) {
+      AuthBlocEvent_OtpVerify.encode(message.otpVerify, writer.uint32(66).fork()).ldelim();
+    }
+    if (message.otpCancel !== undefined) {
+      AuthBlocEvent_OtpCancel.encode(message.otpCancel, writer.uint32(74).fork()).ldelim();
     }
     return writer;
   },
@@ -367,6 +444,27 @@ export const AuthBlocEvent = {
 
           message.removeAccount = AuthBlocEvent_RemoveAccount.decode(reader, reader.uint32());
           continue;
+        case 7:
+          if (tag !== 58) {
+            break;
+          }
+
+          message.otpRequest = AuthBlocEvent_OtpRequest.decode(reader, reader.uint32());
+          continue;
+        case 8:
+          if (tag !== 66) {
+            break;
+          }
+
+          message.otpVerify = AuthBlocEvent_OtpVerify.decode(reader, reader.uint32());
+          continue;
+        case 9:
+          if (tag !== 74) {
+            break;
+          }
+
+          message.otpCancel = AuthBlocEvent_OtpCancel.decode(reader, reader.uint32());
+          continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -388,6 +486,9 @@ export const AuthBlocEvent = {
       removeAccount: isSet(object.removeAccount)
         ? AuthBlocEvent_RemoveAccount.fromJSON(object.removeAccount)
         : undefined,
+      otpRequest: isSet(object.otpRequest) ? AuthBlocEvent_OtpRequest.fromJSON(object.otpRequest) : undefined,
+      otpVerify: isSet(object.otpVerify) ? AuthBlocEvent_OtpVerify.fromJSON(object.otpVerify) : undefined,
+      otpCancel: isSet(object.otpCancel) ? AuthBlocEvent_OtpCancel.fromJSON(object.otpCancel) : undefined,
     };
   },
 
@@ -410,6 +511,15 @@ export const AuthBlocEvent = {
     }
     if (message.removeAccount !== undefined) {
       obj.removeAccount = AuthBlocEvent_RemoveAccount.toJSON(message.removeAccount);
+    }
+    if (message.otpRequest !== undefined) {
+      obj.otpRequest = AuthBlocEvent_OtpRequest.toJSON(message.otpRequest);
+    }
+    if (message.otpVerify !== undefined) {
+      obj.otpVerify = AuthBlocEvent_OtpVerify.toJSON(message.otpVerify);
+    }
+    if (message.otpCancel !== undefined) {
+      obj.otpCancel = AuthBlocEvent_OtpCancel.toJSON(message.otpCancel);
     }
     return obj;
   },
@@ -436,6 +546,15 @@ export const AuthBlocEvent = {
       : undefined;
     message.removeAccount = (object.removeAccount !== undefined && object.removeAccount !== null)
       ? AuthBlocEvent_RemoveAccount.fromPartial(object.removeAccount)
+      : undefined;
+    message.otpRequest = (object.otpRequest !== undefined && object.otpRequest !== null)
+      ? AuthBlocEvent_OtpRequest.fromPartial(object.otpRequest)
+      : undefined;
+    message.otpVerify = (object.otpVerify !== undefined && object.otpVerify !== null)
+      ? AuthBlocEvent_OtpVerify.fromPartial(object.otpVerify)
+      : undefined;
+    message.otpCancel = (object.otpCancel !== undefined && object.otpCancel !== null)
+      ? AuthBlocEvent_OtpCancel.fromPartial(object.otpCancel)
       : undefined;
     return message;
   },
@@ -882,6 +1001,242 @@ export const AuthBlocEvent_RemoveAccount = {
   },
   fromPartial<I extends Exact<DeepPartial<AuthBlocEvent_RemoveAccount>, I>>(_: I): AuthBlocEvent_RemoveAccount {
     const message = createBaseAuthBlocEvent_RemoveAccount();
+    return message;
+  },
+};
+
+function createBaseAuthBlocEvent_OtpRequest(): AuthBlocEvent_OtpRequest {
+  return { email: "", language: "", serviceAdmin: false };
+}
+
+export const AuthBlocEvent_OtpRequest = {
+  encode(message: AuthBlocEvent_OtpRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.email !== "") {
+      writer.uint32(10).string(message.email);
+    }
+    if (message.language !== "") {
+      writer.uint32(18).string(message.language);
+    }
+    if (message.serviceAdmin !== false) {
+      writer.uint32(24).bool(message.serviceAdmin);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): AuthBlocEvent_OtpRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAuthBlocEvent_OtpRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.email = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.language = reader.string();
+          continue;
+        case 3:
+          if (tag !== 24) {
+            break;
+          }
+
+          message.serviceAdmin = reader.bool();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AuthBlocEvent_OtpRequest {
+    return {
+      email: isSet(object.email) ? globalThis.String(object.email) : "",
+      language: isSet(object.language) ? globalThis.String(object.language) : "",
+      serviceAdmin: isSet(object.serviceAdmin) ? globalThis.Boolean(object.serviceAdmin) : false,
+    };
+  },
+
+  toJSON(message: AuthBlocEvent_OtpRequest): unknown {
+    const obj: any = {};
+    if (message.email !== "") {
+      obj.email = message.email;
+    }
+    if (message.language !== "") {
+      obj.language = message.language;
+    }
+    if (message.serviceAdmin !== false) {
+      obj.serviceAdmin = message.serviceAdmin;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AuthBlocEvent_OtpRequest>, I>>(base?: I): AuthBlocEvent_OtpRequest {
+    return AuthBlocEvent_OtpRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AuthBlocEvent_OtpRequest>, I>>(object: I): AuthBlocEvent_OtpRequest {
+    const message = createBaseAuthBlocEvent_OtpRequest();
+    message.email = object.email ?? "";
+    message.language = object.language ?? "";
+    message.serviceAdmin = object.serviceAdmin ?? false;
+    return message;
+  },
+};
+
+function createBaseAuthBlocEvent_OtpVerify(): AuthBlocEvent_OtpVerify {
+  return { email: "", otpId: "", code: "", serviceAdmin: false };
+}
+
+export const AuthBlocEvent_OtpVerify = {
+  encode(message: AuthBlocEvent_OtpVerify, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.email !== "") {
+      writer.uint32(10).string(message.email);
+    }
+    if (message.otpId !== "") {
+      writer.uint32(18).string(message.otpId);
+    }
+    if (message.code !== "") {
+      writer.uint32(26).string(message.code);
+    }
+    if (message.serviceAdmin !== false) {
+      writer.uint32(32).bool(message.serviceAdmin);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): AuthBlocEvent_OtpVerify {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAuthBlocEvent_OtpVerify();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.email = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.otpId = reader.string();
+          continue;
+        case 3:
+          if (tag !== 26) {
+            break;
+          }
+
+          message.code = reader.string();
+          continue;
+        case 4:
+          if (tag !== 32) {
+            break;
+          }
+
+          message.serviceAdmin = reader.bool();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AuthBlocEvent_OtpVerify {
+    return {
+      email: isSet(object.email) ? globalThis.String(object.email) : "",
+      otpId: isSet(object.otpId) ? globalThis.String(object.otpId) : "",
+      code: isSet(object.code) ? globalThis.String(object.code) : "",
+      serviceAdmin: isSet(object.serviceAdmin) ? globalThis.Boolean(object.serviceAdmin) : false,
+    };
+  },
+
+  toJSON(message: AuthBlocEvent_OtpVerify): unknown {
+    const obj: any = {};
+    if (message.email !== "") {
+      obj.email = message.email;
+    }
+    if (message.otpId !== "") {
+      obj.otpId = message.otpId;
+    }
+    if (message.code !== "") {
+      obj.code = message.code;
+    }
+    if (message.serviceAdmin !== false) {
+      obj.serviceAdmin = message.serviceAdmin;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AuthBlocEvent_OtpVerify>, I>>(base?: I): AuthBlocEvent_OtpVerify {
+    return AuthBlocEvent_OtpVerify.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AuthBlocEvent_OtpVerify>, I>>(object: I): AuthBlocEvent_OtpVerify {
+    const message = createBaseAuthBlocEvent_OtpVerify();
+    message.email = object.email ?? "";
+    message.otpId = object.otpId ?? "";
+    message.code = object.code ?? "";
+    message.serviceAdmin = object.serviceAdmin ?? false;
+    return message;
+  },
+};
+
+function createBaseAuthBlocEvent_OtpCancel(): AuthBlocEvent_OtpCancel {
+  return {};
+}
+
+export const AuthBlocEvent_OtpCancel = {
+  encode(_: AuthBlocEvent_OtpCancel, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): AuthBlocEvent_OtpCancel {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAuthBlocEvent_OtpCancel();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): AuthBlocEvent_OtpCancel {
+    return {};
+  },
+
+  toJSON(_: AuthBlocEvent_OtpCancel): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AuthBlocEvent_OtpCancel>, I>>(base?: I): AuthBlocEvent_OtpCancel {
+    return AuthBlocEvent_OtpCancel.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AuthBlocEvent_OtpCancel>, I>>(_: I): AuthBlocEvent_OtpCancel {
+    const message = createBaseAuthBlocEvent_OtpCancel();
     return message;
   },
 };

@@ -30,6 +30,9 @@ import (
 
 var allowSelfJoin = false
 var allowAnonymous = false
+var otpOnly = false
+var disableSignup = false
+var corsOrigins = ""
 var rulesFilePath = ""
 var seedApps []string
 var seedUser = ""
@@ -167,6 +170,24 @@ func main() {
 		os.Getenv("SEED_USER"),
 		"Email of the initial service admin user to seed (or set SEED_USER env var)",
 	)
+	app.RootCmd.PersistentFlags().BoolVar(
+		&otpOnly,
+		"otp-only",
+		os.Getenv("OTP_ONLY") == "1" || os.Getenv("OTP_ONLY") == "true",
+		"Disable password auth on users collection and enforce OTP-only login (or set OTP_ONLY env var)",
+	)
+	app.RootCmd.PersistentFlags().BoolVar(
+		&disableSignup,
+		"disable-signup",
+		os.Getenv("DISABLE_SIGNUP") == "1" || os.Getenv("DISABLE_SIGNUP") == "true",
+		"Disable public account creation on users collection (or set DISABLE_SIGNUP env var)",
+	)
+	app.RootCmd.PersistentFlags().StringVar(
+		&corsOrigins,
+		"cors-origins",
+		os.Getenv("CORS_ORIGINS"),
+		"Comma-separated origins allowed for credentialed CORS requests (or set CORS_ORIGINS env var)",
+	)
 
 	log.Printf("[hyttahub] Starting PocketBase Emulator (Flat Schema)...")
 
@@ -175,9 +196,18 @@ func main() {
 	})
 
 	registerAppHooks(app)
+	registerAuthHooks(app)
+	registerDevMailerHook(app)
 
 	app.OnServe().Bind(&hook.Handler[*core.ServeEvent]{
 		Func: func(se *core.ServeEvent) error {
+			if err := configureMailerFromEnv(se.App); err != nil {
+				log.Printf("[hyttahub] Warning: mailer configuration error: %v", err)
+			}
+			if err := configureUsersAuthMode(se.App, otpOnly, disableSignup); err != nil {
+				log.Printf("[hyttahub] Warning: failed to configure users auth mode: %v", err)
+			}
+			registerAuthRoutes(se)
 			if err := seedInitialServiceData(app, seedApps, seedUser); err != nil {
 				log.Printf("[hyttahub] Warning: failed to seed initial service data: %v", err)
 			}
@@ -291,6 +321,7 @@ func seedInitialServiceData(app core.App, appIds []string, adminEmail string) er
 			newUser := core.NewRecord(usersCol)
 			newUser.SetEmail(adminEmail)
 			newUser.SetPassword("Admin1234!")
+			newUser.SetVerified(true)
 			if err := app.Save(newUser); err != nil {
 				log.Printf("[hyttahub] Warning: failed to seed user %s: %v", adminEmail, err)
 			} else {

@@ -27,11 +27,13 @@ const AuthState$json = {
     {'1': 'submittingSignOutRequest', '2': 5},
     {'1': 'submittingRemoveAccountRequest', '2': 6},
     {'1': 'loginSuccess', '2': 7},
+    {'1': 'submittingOtpRequest', '2': 8},
     {'1': 'authenticated', '2': 10},
     {'1': 'unauthenticated', '2': 11},
     {'1': 'authenticationError', '2': 12},
     {'1': 'emailVerificationSent', '2': 13},
     {'1': 'forgottenPasswordEmailSent', '2': 14},
+    {'1': 'otpCodeSent', '2': 15},
   ],
 };
 
@@ -41,9 +43,10 @@ final $typed_data.Uint8List authStateDescriptor = $convert.base64Decode(
     'dpc3RlcmluZxACEiYKInN1Ym1pdHRpbmdFbWFpbFZlcmlmaWNhdGlvblJlcXVlc3QQAxImCiJz'
     'dWJtaXR0aW5nRm9yZ290dGVuUGFzc3dvcmRSZXF1ZXN0EAQSHAoYc3VibWl0dGluZ1NpZ25PdX'
     'RSZXF1ZXN0EAUSIgoec3VibWl0dGluZ1JlbW92ZUFjY291bnRSZXF1ZXN0EAYSEAoMbG9naW5T'
-    'dWNjZXNzEAcSEQoNYXV0aGVudGljYXRlZBAKEhMKD3VuYXV0aGVudGljYXRlZBALEhcKE2F1dG'
-    'hlbnRpY2F0aW9uRXJyb3IQDBIZChVlbWFpbFZlcmlmaWNhdGlvblNlbnQQDRIeChpmb3Jnb3R0'
-    'ZW5QYXNzd29yZEVtYWlsU2VudBAO');
+    'dWNjZXNzEAcSGAoUc3VibWl0dGluZ090cFJlcXVlc3QQCBIRCg1hdXRoZW50aWNhdGVkEAoSEw'
+    'oPdW5hdXRoZW50aWNhdGVkEAsSFwoTYXV0aGVudGljYXRpb25FcnJvchAMEhkKFWVtYWlsVmVy'
+    'aWZpY2F0aW9uU2VudBANEh4KGmZvcmdvdHRlblBhc3N3b3JkRW1haWxTZW50EA4SDwoLb3RwQ2'
+    '9kZVNlbnQQDw==');
 
 @$core.Deprecated('Use authBlocStateDescriptor instead')
 const AuthBlocState$json = {
@@ -61,6 +64,8 @@ const AuthBlocState$json = {
     {'1': 'errorMessage', '3': 3, '4': 1, '5': 9, '10': 'errorMessage'},
     {'1': 'isServiceAdmin', '3': 4, '4': 1, '5': 8, '10': 'isServiceAdmin'},
     {'1': 'uid', '3': 5, '4': 1, '5': 9, '10': 'uid'},
+    {'1': 'otpId', '3': 6, '4': 1, '5': 9, '10': 'otpId'},
+    {'1': 'otpPending', '3': 7, '4': 1, '5': 8, '10': 'otpPending'},
   ],
 };
 
@@ -69,7 +74,8 @@ final $typed_data.Uint8List authBlocStateDescriptor = $convert.base64Decode(
     'Cg1BdXRoQmxvY1N0YXRlEigKCWF1dGhTdGF0ZRgBIAEoDjIKLkF1dGhTdGF0ZVIJYXV0aFN0YX'
     'RlEhQKBWVtYWlsGAIgASgJUgVlbWFpbBIiCgxlcnJvck1lc3NhZ2UYAyABKAlSDGVycm9yTWVz'
     'c2FnZRImCg5pc1NlcnZpY2VBZG1pbhgEIAEoCFIOaXNTZXJ2aWNlQWRtaW4SEAoDdWlkGAUgAS'
-    'gJUgN1aWQ=');
+    'gJUgN1aWQSFAoFb3RwSWQYBiABKAlSBW90cElkEh4KCm90cFBlbmRpbmcYByABKAhSCm90cFBl'
+    'bmRpbmc=');
 
 @$core.Deprecated('Use authBlocEventDescriptor instead')
 const AuthBlocEvent$json = {
@@ -129,6 +135,33 @@ const AuthBlocEvent$json = {
       '9': 0,
       '10': 'removeAccount'
     },
+    {
+      '1': 'otpRequest',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.AuthBlocEvent.OtpRequest',
+      '9': 0,
+      '10': 'otpRequest'
+    },
+    {
+      '1': 'otpVerify',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.AuthBlocEvent.OtpVerify',
+      '9': 0,
+      '10': 'otpVerify'
+    },
+    {
+      '1': 'otpCancel',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.AuthBlocEvent.OtpCancel',
+      '9': 0,
+      '10': 'otpCancel'
+    },
   ],
   '3': [
     AuthBlocEvent_AppStartup$json,
@@ -136,7 +169,10 @@ const AuthBlocEvent$json = {
     AuthBlocEvent_EmailSignup$json,
     AuthBlocEvent_EmailForgotPassword$json,
     AuthBlocEvent_Logout$json,
-    AuthBlocEvent_RemoveAccount$json
+    AuthBlocEvent_RemoveAccount$json,
+    AuthBlocEvent_OtpRequest$json,
+    AuthBlocEvent_OtpVerify$json,
+    AuthBlocEvent_OtpCancel$json
   ],
   '8': [
     {'1': 'eventType'},
@@ -191,6 +227,32 @@ const AuthBlocEvent_RemoveAccount$json = {
   '1': 'RemoveAccount',
 };
 
+@$core.Deprecated('Use authBlocEventDescriptor instead')
+const AuthBlocEvent_OtpRequest$json = {
+  '1': 'OtpRequest',
+  '2': [
+    {'1': 'email', '3': 1, '4': 1, '5': 9, '10': 'email'},
+    {'1': 'language', '3': 2, '4': 1, '5': 9, '10': 'language'},
+    {'1': 'serviceAdmin', '3': 3, '4': 1, '5': 8, '10': 'serviceAdmin'},
+  ],
+};
+
+@$core.Deprecated('Use authBlocEventDescriptor instead')
+const AuthBlocEvent_OtpVerify$json = {
+  '1': 'OtpVerify',
+  '2': [
+    {'1': 'email', '3': 1, '4': 1, '5': 9, '10': 'email'},
+    {'1': 'otpId', '3': 2, '4': 1, '5': 9, '10': 'otpId'},
+    {'1': 'code', '3': 3, '4': 1, '5': 9, '10': 'code'},
+    {'1': 'serviceAdmin', '3': 4, '4': 1, '5': 8, '10': 'serviceAdmin'},
+  ],
+};
+
+@$core.Deprecated('Use authBlocEventDescriptor instead')
+const AuthBlocEvent_OtpCancel$json = {
+  '1': 'OtpCancel',
+};
+
 /// Descriptor for `AuthBlocEvent`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List authBlocEventDescriptor = $convert.base64Decode(
     'Cg1BdXRoQmxvY0V2ZW50EjsKCmVtYWlsTG9naW4YASABKAsyGS5BdXRoQmxvY0V2ZW50LkVtYW'
@@ -200,12 +262,19 @@ final $typed_data.Uint8List authBlocEventDescriptor = $convert.base64Decode(
     'c3N3b3JkEi8KBmxvZ291dBgEIAEoCzIVLkF1dGhCbG9jRXZlbnQuTG9nb3V0SABSBmxvZ291dB'
     'I1CgdzdGFydHVwGAUgASgLMhkuQXV0aEJsb2NFdmVudC5BcHBTdGFydHVwSABSB3N0YXJ0dXAS'
     'RAoNcmVtb3ZlQWNjb3VudBgGIAEoCzIcLkF1dGhCbG9jRXZlbnQuUmVtb3ZlQWNjb3VudEgAUg'
-    '1yZW1vdmVBY2NvdW50GgwKCkFwcFN0YXJ0dXAafgoKRW1haWxMb2dpbhIUCgVlbWFpbBgBIAEo'
-    'CVIFZW1haWwSGgoIcGFzc3dvcmQYAiABKAlSCHBhc3N3b3JkEhoKCGxhbmd1YWdlGAMgASgJUg'
-    'hsYW5ndWFnZRIiCgxzZXJ2aWNlQWRtaW4YBCABKAhSDHNlcnZpY2VBZG1pbhrLAQoLRW1haWxT'
-    'aWdudXASFAoFZW1haWwYASABKAlSBWVtYWlsEhoKCHBhc3N3b3JkGAIgASgJUghwYXNzd29yZB'
-    'IiCgx0ZXJtc1ZlcnNpb24YBCABKAVSDHRlcm1zVmVyc2lvbhImCg5wcml2YWN5VmVyc2lvbhgG'
-    'IAEoBVIOcHJpdmFjeVZlcnNpb24SGgoIbGFuZ3VhZ2UYByABKAlSCGxhbmd1YWdlEiIKDHNlcn'
-    'ZpY2VBZG1pbhgIIAEoCFIMc2VydmljZUFkbWluGkcKE0VtYWlsRm9yZ290UGFzc3dvcmQSFAoF'
-    'ZW1haWwYASABKAlSBWVtYWlsEhoKCGxhbmd1YWdlGAIgASgJUghsYW5ndWFnZRoICgZMb2dvdX'
-    'QaDwoNUmVtb3ZlQWNjb3VudEILCglldmVudFR5cGU=');
+    '1yZW1vdmVBY2NvdW50EjsKCm90cFJlcXVlc3QYByABKAsyGS5BdXRoQmxvY0V2ZW50Lk90cFJl'
+    'cXVlc3RIAFIKb3RwUmVxdWVzdBI4CglvdHBWZXJpZnkYCCABKAsyGC5BdXRoQmxvY0V2ZW50Lk'
+    '90cFZlcmlmeUgAUglvdHBWZXJpZnkSOAoJb3RwQ2FuY2VsGAkgASgLMhguQXV0aEJsb2NFdmVu'
+    'dC5PdHBDYW5jZWxIAFIJb3RwQ2FuY2VsGgwKCkFwcFN0YXJ0dXAafgoKRW1haWxMb2dpbhIUCg'
+    'VlbWFpbBgBIAEoCVIFZW1haWwSGgoIcGFzc3dvcmQYAiABKAlSCHBhc3N3b3JkEhoKCGxhbmd1'
+    'YWdlGAMgASgJUghsYW5ndWFnZRIiCgxzZXJ2aWNlQWRtaW4YBCABKAhSDHNlcnZpY2VBZG1pbh'
+    'rLAQoLRW1haWxTaWdudXASFAoFZW1haWwYASABKAlSBWVtYWlsEhoKCHBhc3N3b3JkGAIgASgJ'
+    'UghwYXNzd29yZBIiCgx0ZXJtc1ZlcnNpb24YBCABKAVSDHRlcm1zVmVyc2lvbhImCg5wcml2YW'
+    'N5VmVyc2lvbhgGIAEoBVIOcHJpdmFjeVZlcnNpb24SGgoIbGFuZ3VhZ2UYByABKAlSCGxhbmd1'
+    'YWdlEiIKDHNlcnZpY2VBZG1pbhgIIAEoCFIMc2VydmljZUFkbWluGkcKE0VtYWlsRm9yZ290UG'
+    'Fzc3dvcmQSFAoFZW1haWwYASABKAlSBWVtYWlsEhoKCGxhbmd1YWdlGAIgASgJUghsYW5ndWFn'
+    'ZRoICgZMb2dvdXQaDwoNUmVtb3ZlQWNjb3VudBpiCgpPdHBSZXF1ZXN0EhQKBWVtYWlsGAEgAS'
+    'gJUgVlbWFpbBIaCghsYW5ndWFnZRgCIAEoCVIIbGFuZ3VhZ2USIgoMc2VydmljZUFkbWluGAMg'
+    'ASgIUgxzZXJ2aWNlQWRtaW4abwoJT3RwVmVyaWZ5EhQKBWVtYWlsGAEgASgJUgVlbWFpbBIUCg'
+    'VvdHBJZBgCIAEoCVIFb3RwSWQSEgoEY29kZRgDIAEoCVIEY29kZRIiCgxzZXJ2aWNlQWRtaW4Y'
+    'BCABKAhSDHNlcnZpY2VBZG1pbhoLCglPdHBDYW5jZWxCCwoJZXZlbnRUeXBl');

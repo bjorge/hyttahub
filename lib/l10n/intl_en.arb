@@ -383,5 +383,27 @@
       }
     }
   },
-  "inactivityDialogBodyUnnamed": "Keep waiting for your opponent, or claim the victory now?"
+  "inactivityDialogBodyUnnamed": "Keep waiting for your opponent, or claim the victory now?",
+  "loginOtpInstructions": "Enter your email address to receive a one-time password.",
+  "loginOtpSentMessage": "If {email} is authorized, a one-time password has been sent to your email.",
+  "@loginOtpSentMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "loginOtpVerifyTitle": "Enter One-Time Password",
+  "loginOtpEnterCodePrompt": "Enter the one-time password sent to {email}.",
+  "@loginOtpEnterCodePrompt": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "loginOtpCodeLabel": "One-Time Password",
+  "loginOtpCodeEmptyError": "One-time password cannot be empty.",
+  "loginOtpResendButton": "Resend Code",
+  "loginOtpUseDifferentEmailButton": "Use Different Email"
 }

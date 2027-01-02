@@ -355,5 +355,13 @@
   "inactivityKeepWaiting": "Continua ad aspettare (+{seconds}s)",
   "inactivityDialogTitle": "L'avversario ha esaurito il tempo",
   "inactivityDialogBody": "Aspettare ancora {name} o reclamare subito la vittoria?",
-  "inactivityDialogBodyUnnamed": "Aspettare ancora l'avversario o reclamare subito la vittoria?"
+  "inactivityDialogBodyUnnamed": "Aspettare ancora l'avversario o reclamare subito la vittoria?",
+  "loginOtpInstructions": "Inserisci il tuo indirizzo email per ricevere una password monouso.",
+  "loginOtpSentMessage": "Se {email} è autorizzato, una password monouso è stata inviata alla tua email.",
+  "loginOtpVerifyTitle": "Inserisci la password monouso",
+  "loginOtpEnterCodePrompt": "Inserisci la password monouso inviata a {email}.",
+  "loginOtpCodeLabel": "Password monouso",
+  "loginOtpCodeEmptyError": "La password monouso non può essere vuota.",
+  "loginOtpResendButton": "Invia di nuovo il codice",
+  "loginOtpUseDifferentEmailButton": "Usa un'altra email"
 }

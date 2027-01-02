@@ -45,6 +45,12 @@ Password: Admin1234!
    - Creates the default dev superuser (`admin@dev.local` / `Admin1234!`) for the Admin UI (`/_/`)
    - Creates the `users` auth collection (required by `PocketbaseHyttaHubAuth`)
    - Enables PocketBase Batch API mode (`settings.Batch.Enabled = true`, max 50 requests, 3s timeout)
+   - Enables OTP authentication on the `users` collection (`col.OTP.Enabled = true`) while keeping password auth enabled by default for local dev
+
+2. **Auth cookies & mailer** (`auth.go`, `mailer.go`):
+   - Sets an `HttpOnly; SameSite=Lax` `pb_auth` cookie on `users` auth/refresh, loads `e.Auth` from it on `/api/` requests, and exposes `GET /api/auth/me` and `POST /api/auth/logout` (so browser sessions survive Safari ITP site-data eviction).
+   - Enables credentialed CORS (`Access-Control-Allow-Credentials: true`) automatically for loopback origins (`localhost`/`127.0.0.1`) in `--dev` mode and for any origins listed in `CORS_ORIGINS`.
+   - In `--dev` mode without `SMTP_HOST`, intercepts outgoing mail and logs `[hyttahub] [DEV MAIL]` (including the OTP code) to the container console while keeping the OTP valid. When `SMTP_HOST` is set, configures SMTP from `SMTP_*` env vars.
 
 2. **Schema setup** (`main.go` -> `migrate()`) ensures the 7 flat collections and their indexes/rules exist:
    - `hyttahub_site_events`, `hyttahub_site_users`, `hyttahub_site_files`
@@ -92,6 +98,11 @@ To enable anonymous users and self-joining (required for the TicTacToe anonymous
 | `--rules-file`      | `RULES_FILE`       | Path to custom JSON collection API rules file (defaults to `rules.json`).   |
 | `--seed-apps`       | `SEED_APPS`        | Comma-separated list of app IDs to initialize with service user and event records on startup. |
 | `--seed-user`       | `SEED_USER`        | Email of the initial user/service admin to create and assign (`u: 1`) for each seeded app.    |
+| `--otp-only`        | `OTP_ONLY`         | Disables password auth on `users` and enforces OTP-only login (recommended for OTP-only production). |
+| `--disable-signup`  | `DISABLE_SIGNUP`   | Disables public account creation on `users` (`CreateRule = nil`) so only pre-seeded users can log in. |
+| `--cors-origins`    | `CORS_ORIGINS`     | Comma-separated origins allowed for credentialed (`HttpOnly` cookie) CORS requests. |
+| *(env only)*        | `AUTH_COOKIE_DOMAIN` | Optional `Domain` attribute for the `pb_auth` cookie (e.g., `.example.com` for sibling subdomains). |
+| *(env only)*        | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_TLS`, `SMTP_AUTH_METHOD`, `SMTP_SENDER_ADDRESS`, `SMTP_SENDER_NAME` | Configures SMTP mail delivery (in `--dev` without `SMTP_HOST`, OTP codes are logged to console under `[DEV MAIL]`). |
 
 ### Security Rules Configuration (`rules.json`)
 

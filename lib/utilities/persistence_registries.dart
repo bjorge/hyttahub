@@ -10,6 +10,7 @@ class HyttaHubImplementationDescriptor {
   final String id;
   final String name;
   final StorageEnum type;
+  final AuthModeEnum authMode;
   final BaseHyttaHubStorage Function()? storageBuilder;
   final BaseHyttaHubAuth Function()? authBuilder;
 
@@ -17,6 +18,7 @@ class HyttaHubImplementationDescriptor {
     required this.id,
     required this.name,
     required this.type,
+    this.authMode = AuthModeEnum.password,
     this.storageBuilder,
     this.authBuilder,
   });

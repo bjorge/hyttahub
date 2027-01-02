@@ -25,6 +25,7 @@ class PlatformCubit extends HydratedCubit<String> {
     if (HyttaHubOptions.implementation != null) {
       HyttaHubOptions.implementation!.storage = descriptor.type;
       HyttaHubOptions.implementation!.implementationId = implementationId;
+      HyttaHubOptions.implementation!.authMode = descriptor.authMode;
     }
 
     HyttaHubAuthFactory.clear();
@@ -65,6 +66,7 @@ class PlatformCubit extends HydratedCubit<String> {
       if (HyttaHubOptions.implementation != null) {
         HyttaHubOptions.implementation!.storage = storage;
         HyttaHubOptions.implementation!.implementationId = storage.name;
+        HyttaHubOptions.implementation!.authMode = AuthModeEnum.password;
       }
       emit(storage.name);
     }

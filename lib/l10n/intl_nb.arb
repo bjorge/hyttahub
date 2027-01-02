@@ -355,5 +355,13 @@
   "inactivityKeepWaiting": "Vent videre (+{seconds}s)",
   "inactivityDialogTitle": "Motstanderen er tom for tid",
   "inactivityDialogBody": "Vente videre på {name}, eller kreve seieren nå?",
-  "inactivityDialogBodyUnnamed": "Vente videre på motstanderen, eller kreve seieren nå?"
+  "inactivityDialogBodyUnnamed": "Vente videre på motstanderen, eller kreve seieren nå?",
+  "loginOtpInstructions": "Skriv inn e-postadressen din for å motta et engangspassord.",
+  "loginOtpSentMessage": "Hvis {email} er autorisert, er et engangspassord sendt til e-posten din.",
+  "loginOtpVerifyTitle": "Skriv inn engangspassord",
+  "loginOtpEnterCodePrompt": "Skriv inn engangspassordet som ble sendt til {email}.",
+  "loginOtpCodeLabel": "Engangspassord",
+  "loginOtpCodeEmptyError": "Engangspassordet kan ikke være tomt.",
+  "loginOtpResendButton": "Send kode på nytt",
+  "loginOtpUseDifferentEmailButton": "Bruk en annen e-post"
 }

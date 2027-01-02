@@ -355,5 +355,13 @@
   "inactivityKeepWaiting": "Blijven wachten (+{seconds}s)",
   "inactivityDialogTitle": "Tegenstander is door de tijd heen",
   "inactivityDialogBody": "Blijven wachten op {name}, of de overwinning nu opeisen?",
-  "inactivityDialogBodyUnnamed": "Blijven wachten op je tegenstander, of de overwinning nu opeisen?"
+  "inactivityDialogBodyUnnamed": "Blijven wachten op je tegenstander, of de overwinning nu opeisen?",
+  "loginOtpInstructions": "Voer je e-mailadres in om een eenmalig wachtwoord te ontvangen.",
+  "loginOtpSentMessage": "Als {email} is geautoriseerd, is er een eenmalig wachtwoord naar je e-mail verzonden.",
+  "loginOtpVerifyTitle": "Voer eenmalig wachtwoord in",
+  "loginOtpEnterCodePrompt": "Voer het eenmalige wachtwoord in dat naar {email} is verzonden.",
+  "loginOtpCodeLabel": "Eenmalig wachtwoord",
+  "loginOtpCodeEmptyError": "Het eenmalige wachtwoord mag niet leeg zijn.",
+  "loginOtpResendButton": "Code opnieuw verzenden",
+  "loginOtpUseDifferentEmailButton": "Ander e-mailadres gebruiken"
 }

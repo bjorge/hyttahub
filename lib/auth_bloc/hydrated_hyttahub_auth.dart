@@ -73,6 +73,16 @@ class HydratedHyttaHubAuth implements BaseHyttaHubAuth {
   @override
   Future<void> sendEmailVerification() async {
   }
+
+  @override
+  Future<String> requestOtp(String email) {
+    throw UnsupportedError('OTP authentication is not supported by HydratedHyttaHubAuth');
+  }
+
+  @override
+  Future<HyttaHubAuthUser?> signInWithOtp(String otpId, String code) {
+    throw UnsupportedError('OTP authentication is not supported by HydratedHyttaHubAuth');
+  }
   
   Future<void> _persistUser(HyttaHubAuthUser user) async {
     final storage = HyttaHubStorageFactory.getStorage(StorageEnum.local);

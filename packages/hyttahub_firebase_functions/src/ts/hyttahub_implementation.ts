@@ -48,6 +48,39 @@ export function storageEnumToJSON(object: StorageEnum): string {
   }
 }
 
+export enum AuthModeEnum {
+  password = 0,
+  otp = 1,
+  UNRECOGNIZED = -1,
+}
+
+export function authModeEnumFromJSON(object: any): AuthModeEnum {
+  switch (object) {
+    case 0:
+    case "password":
+      return AuthModeEnum.password;
+    case 1:
+    case "otp":
+      return AuthModeEnum.otp;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return AuthModeEnum.UNRECOGNIZED;
+  }
+}
+
+export function authModeEnumToJSON(object: AuthModeEnum): string {
+  switch (object) {
+    case AuthModeEnum.password:
+      return "password";
+    case AuthModeEnum.otp:
+      return "otp";
+    case AuthModeEnum.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
 export interface HyttaHubImplementation {
   storage: StorageEnum;
   appBuildNumber: number;
@@ -56,6 +89,7 @@ export interface HyttaHubImplementation {
   disableCloudCache: boolean;
   implementationId: string;
   useIsolates: boolean;
+  authMode: AuthModeEnum;
 }
 
 function createBaseHyttaHubImplementation(): HyttaHubImplementation {
@@ -67,6 +101,7 @@ function createBaseHyttaHubImplementation(): HyttaHubImplementation {
     disableCloudCache: false,
     implementationId: "",
     useIsolates: false,
+    authMode: 0,
   };
 }
 
@@ -92,6 +127,9 @@ export const HyttaHubImplementation = {
     }
     if (message.useIsolates !== false) {
       writer.uint32(56).bool(message.useIsolates);
+    }
+    if (message.authMode !== 0) {
+      writer.uint32(64).int32(message.authMode);
     }
     return writer;
   },
@@ -152,6 +190,13 @@ export const HyttaHubImplementation = {
 
           message.useIsolates = reader.bool();
           continue;
+        case 8:
+          if (tag !== 64) {
+            break;
+          }
+
+          message.authMode = reader.int32() as any;
+          continue;
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -170,6 +215,7 @@ export const HyttaHubImplementation = {
       disableCloudCache: isSet(object.disableCloudCache) ? globalThis.Boolean(object.disableCloudCache) : false,
       implementationId: isSet(object.implementationId) ? globalThis.String(object.implementationId) : "",
       useIsolates: isSet(object.useIsolates) ? globalThis.Boolean(object.useIsolates) : false,
+      authMode: isSet(object.authMode) ? authModeEnumFromJSON(object.authMode) : 0,
     };
   },
 
@@ -196,6 +242,9 @@ export const HyttaHubImplementation = {
     if (message.useIsolates !== false) {
       obj.useIsolates = message.useIsolates;
     }
+    if (message.authMode !== 0) {
+      obj.authMode = authModeEnumToJSON(message.authMode);
+    }
     return obj;
   },
 
@@ -211,6 +260,7 @@ export const HyttaHubImplementation = {
     message.disableCloudCache = object.disableCloudCache ?? false;
     message.implementationId = object.implementationId ?? "";
     message.useIsolates = object.useIsolates ?? false;
+    message.authMode = object.authMode ?? 0;
     return message;
   },
 };

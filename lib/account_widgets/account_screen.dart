@@ -11,10 +11,12 @@ import 'package:hyttahub/account_widgets/update_terms_form.dart';
 import 'package:hyttahub/auth_bloc/auth_bloc.dart';
 import 'package:hyttahub/common_blocs/base_submit_bloc.dart';
 import 'package:hyttahub/common_widgets/layout.dart';
+import 'package:hyttahub/hyttahub_options.dart';
 import 'package:hyttahub/l10n/intl_localizations.dart';
 import 'package:hyttahub/proto/account_events.pb.dart';
 import 'package:hyttahub/proto/auth_bloc.pb.dart';
 import 'package:hyttahub/proto/common_blocs.pb.dart';
+import 'package:hyttahub/proto/hyttahub_implementation.pb.dart';
 import 'package:hyttahub/routes/hyttahub_routes.dart';
 import 'package:hyttahub/service_blocs/service_replay_bloc.dart';
 import 'package:hyttahub/site_widgets/site_name_widget.dart';
@@ -100,13 +102,15 @@ class _AccountInitializingWidgetState extends State<AccountInitializingWidget> {
   @override
   Widget build(BuildContext context) {
     final serviceState = context.read<ServiceReplayBloc>().state;
+    final isOtpMode =
+        HyttaHubOptions.implementation?.authMode == AuthModeEnum.otp;
     final accountEvent = SubmitAccountEvent(
       event: AccountEvent(
         version: 1,
         initialEvent: AccountEvent_InitialEvent(
           terms: AccountEvent_Terms(
-            termsVersion: serviceState.termsVersion,
-            policyVersion: serviceState.privacyVersion,
+            termsVersion: isOtpMode ? 0 : serviceState.termsVersion,
+            policyVersion: isOtpMode ? 0 : serviceState.privacyVersion,
           ),
           instance:
               generateId(), // generate a unique instance id for this account

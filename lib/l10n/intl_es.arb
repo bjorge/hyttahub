@@ -356,5 +356,13 @@
   "inactivityKeepWaiting": "Seguir esperando (+{seconds}s)",
   "inactivityDialogTitle": "El oponente se quedó sin tiempo",
   "inactivityDialogBody": "¿Seguir esperando a {name} o reclamar la victoria ahora?",
-  "inactivityDialogBodyUnnamed": "¿Seguir esperando a tu oponente o reclamar la victoria ahora?"
+  "inactivityDialogBodyUnnamed": "¿Seguir esperando a tu oponente o reclamar la victoria ahora?",
+  "loginOtpInstructions": "Introduce tu dirección de correo electrónico para recibir una contraseña de un solo uso.",
+  "loginOtpSentMessage": "Si {email} está autorizado, se ha enviado una contraseña de un solo uso a tu correo.",
+  "loginOtpVerifyTitle": "Introducir contraseña de un solo uso",
+  "loginOtpEnterCodePrompt": "Introduce la contraseña de un solo uso enviada a {email}.",
+  "loginOtpCodeLabel": "Contraseña de un solo uso",
+  "loginOtpCodeEmptyError": "La contraseña de un solo uso no puede estar vacía.",
+  "loginOtpResendButton": "Reenviar código",
+  "loginOtpUseDifferentEmailButton": "Usar otro correo"
 }

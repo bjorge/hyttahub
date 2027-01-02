@@ -56,4 +56,14 @@ class FirebaseHyttaHubAuth implements BaseHyttaHubAuth {
   Future<void> sendEmailVerification() async {
     await _auth.currentUser?.sendEmailVerification();
   }
+
+  @override
+  Future<String> requestOtp(String email) {
+    throw UnsupportedError('OTP authentication is not supported by FirebaseHyttaHubAuth');
+  }
+
+  @override
+  Future<HyttaHubAuthUser?> signInWithOtp(String otpId, String code) {
+    throw UnsupportedError('OTP authentication is not supported by FirebaseHyttaHubAuth');
+  }
 }

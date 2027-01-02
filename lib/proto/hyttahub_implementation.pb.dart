@@ -29,6 +29,7 @@ class HyttaHubImplementation extends $pb.GeneratedMessage {
     $core.bool? disableCloudCache,
     $core.String? implementationId,
     $core.bool? useIsolates,
+    AuthModeEnum? authMode,
   }) {
     final result = HyttaHubImplementation._();
     if (storage != null) result.storage = storage;
@@ -39,6 +40,7 @@ class HyttaHubImplementation extends $pb.GeneratedMessage {
     if (disableCloudCache != null) result.disableCloudCache = disableCloudCache;
     if (implementationId != null) result.implementationId = implementationId;
     if (useIsolates != null) result.useIsolates = useIsolates;
+    if (authMode != null) result.authMode = authMode;
     return result;
   }
 
@@ -64,6 +66,8 @@ class HyttaHubImplementation extends $pb.GeneratedMessage {
     ..aOB(5, _omitFieldNames ? '' : 'disableCloudCache')
     ..aOS(6, _omitFieldNames ? '' : 'implementationId')
     ..aOB(7, _omitFieldNames ? '' : 'useIsolates', protoName: 'useIsolates')
+    ..aE<AuthModeEnum>(8, _omitFieldNames ? '' : 'authMode',
+        enumValues: AuthModeEnum.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -152,6 +156,15 @@ class HyttaHubImplementation extends $pb.GeneratedMessage {
   $core.bool hasUseIsolates() => $_has(6);
   @$pb.TagNumber(7)
   void clearUseIsolates() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  AuthModeEnum get authMode => $_getN(7);
+  @$pb.TagNumber(8)
+  set authMode(AuthModeEnum value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAuthMode() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAuthMode() => $_clearField(8);
 }
 
 const $core.bool _omitFieldNames =

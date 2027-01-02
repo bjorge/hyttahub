@@ -29,6 +29,19 @@ const StorageEnum$json = {
 final $typed_data.Uint8List storageEnumDescriptor = $convert.base64Decode(
     'CgtTdG9yYWdlRW51bRIJCgVjbG91ZBAAEgoKBm1lbW9yeRABEgkKBWxvY2FsEAI=');
 
+@$core.Deprecated('Use authModeEnumDescriptor instead')
+const AuthModeEnum$json = {
+  '1': 'AuthModeEnum',
+  '2': [
+    {'1': 'password', '2': 0},
+    {'1': 'otp', '2': 1},
+  ],
+};
+
+/// Descriptor for `AuthModeEnum`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List authModeEnumDescriptor = $convert
+    .base64Decode('CgxBdXRoTW9kZUVudW0SDAoIcGFzc3dvcmQQABIHCgNvdHAQAQ==');
+
 @$core.Deprecated('Use hyttaHubImplementationDescriptor instead')
 const HyttaHubImplementation$json = {
   '1': 'HyttaHubImplementation',
@@ -65,6 +78,14 @@ const HyttaHubImplementation$json = {
       '10': 'implementationId'
     },
     {'1': 'useIsolates', '3': 7, '4': 1, '5': 8, '10': 'useIsolates'},
+    {
+      '1': 'auth_mode',
+      '3': 8,
+      '4': 1,
+      '5': 14,
+      '6': '.AuthModeEnum',
+      '10': 'authMode'
+    },
   ],
 };
 
@@ -75,4 +96,5 @@ final $typed_data.Uint8List hyttaHubImplementationDescriptor = $convert.base64De
     'SWQYAyABKAlSBWFwcElkEjAKE2Nsb3VkUm9vdENvbGxlY3Rpb24YBCABKAlSE2Nsb3VkUm9vdE'
     'NvbGxlY3Rpb24SLgoTZGlzYWJsZV9jbG91ZF9jYWNoZRgFIAEoCFIRZGlzYWJsZUNsb3VkQ2Fj'
     'aGUSKwoRaW1wbGVtZW50YXRpb25faWQYBiABKAlSEGltcGxlbWVudGF0aW9uSWQSIAoLdXNlSX'
-    'NvbGF0ZXMYByABKAhSC3VzZUlzb2xhdGVz');
+    'NvbGF0ZXMYByABKAhSC3VzZUlzb2xhdGVzEioKCWF1dGhfbW9kZRgIIAEoDjINLkF1dGhNb2Rl'
+    'RW51bVIIYXV0aE1vZGU=');

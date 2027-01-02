@@ -760,4 +760,34 @@ class HyttaHubLocalizationsIt extends HyttaHubLocalizations {
   @override
   String get inactivityDialogBodyUnnamed =>
       'Aspettare ancora l\'avversario o reclamare subito la vittoria?';
+
+  @override
+  String get loginOtpInstructions =>
+      'Inserisci il tuo indirizzo email per ricevere una password monouso.';
+
+  @override
+  String loginOtpSentMessage(String email) {
+    return 'Se $email è autorizzato, una password monouso è stata inviata alla tua email.';
+  }
+
+  @override
+  String get loginOtpVerifyTitle => 'Inserisci la password monouso';
+
+  @override
+  String loginOtpEnterCodePrompt(String email) {
+    return 'Inserisci la password monouso inviata a $email.';
+  }
+
+  @override
+  String get loginOtpCodeLabel => 'Password monouso';
+
+  @override
+  String get loginOtpCodeEmptyError =>
+      'La password monouso non può essere vuota.';
+
+  @override
+  String get loginOtpResendButton => 'Invia di nuovo il codice';
+
+  @override
+  String get loginOtpUseDifferentEmailButton => 'Usa un\'altra email';
 }

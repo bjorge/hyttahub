@@ -49,4 +49,14 @@ class InMemoryHyttaHubAuth implements BaseHyttaHubAuth {
       );
     }
   }
+
+  @override
+  Future<String> requestOtp(String email) {
+    throw UnsupportedError('OTP authentication is not supported by InMemoryHyttaHubAuth');
+  }
+
+  @override
+  Future<HyttaHubAuthUser?> signInWithOtp(String otpId, String code) {
+    throw UnsupportedError('OTP authentication is not supported by InMemoryHyttaHubAuth');
+  }
 }

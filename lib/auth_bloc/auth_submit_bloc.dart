@@ -64,8 +64,11 @@ class AuthSubmitBloc extends BaseSubmitBloc<AuthBlocEvent> {
       );
     }
 
-    if (submitAuthEvent.hasEmailSignup() || submitAuthEvent.hasEmailLogin()) {
-      // Handle create account event
+    if (submitAuthEvent.hasEmailSignup() ||
+        submitAuthEvent.hasEmailLogin() ||
+        submitAuthEvent.hasOtpRequest() ||
+        submitAuthEvent.hasOtpVerify()) {
+      // Handle auth event
       authBloc.add(submitAuthEvent);
     }
 

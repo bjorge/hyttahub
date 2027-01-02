@@ -32,6 +32,8 @@ class AuthState extends $pb.ProtobufEnum {
       AuthState._(6, _omitEnumNames ? '' : 'submittingRemoveAccountRequest');
   static const AuthState loginSuccess =
       AuthState._(7, _omitEnumNames ? '' : 'loginSuccess');
+  static const AuthState submittingOtpRequest =
+      AuthState._(8, _omitEnumNames ? '' : 'submittingOtpRequest');
 
   /// final states (show/push a screen)
   static const AuthState authenticated =
@@ -44,6 +46,8 @@ class AuthState extends $pb.ProtobufEnum {
       AuthState._(13, _omitEnumNames ? '' : 'emailVerificationSent');
   static const AuthState forgottenPasswordEmailSent =
       AuthState._(14, _omitEnumNames ? '' : 'forgottenPasswordEmailSent');
+  static const AuthState otpCodeSent =
+      AuthState._(15, _omitEnumNames ? '' : 'otpCodeSent');
 
   static const $core.List<AuthState> values = <AuthState>[
     initializing,
@@ -54,15 +58,17 @@ class AuthState extends $pb.ProtobufEnum {
     submittingSignOutRequest,
     submittingRemoveAccountRequest,
     loginSuccess,
+    submittingOtpRequest,
     authenticated,
     unauthenticated,
     authenticationError,
     emailVerificationSent,
     forgottenPasswordEmailSent,
+    otpCodeSent,
   ];
 
   static final $core.List<AuthState?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 14);
+      $pb.ProtobufEnum.$_initByValueList(values, 15);
   static AuthState? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

@@ -40,6 +40,7 @@ class LandingPage extends StatelessWidget {
               'firebase',
               'local',
               'pocketbase',
+              'pocketbase_otp',
             ],
           ),
         ],

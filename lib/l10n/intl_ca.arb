@@ -355,5 +355,13 @@
   "inactivityKeepWaiting": "Continuar esperant (+{seconds}s)",
   "inactivityDialogTitle": "L'oponent s'ha quedat sense temps",
   "inactivityDialogBody": "Continuar esperant {name} o reclamar la victòria ara?",
-  "inactivityDialogBodyUnnamed": "Continuar esperant el teu oponent o reclamar la victòria ara?"
+  "inactivityDialogBodyUnnamed": "Continuar esperant el teu oponent o reclamar la victòria ara?",
+  "loginOtpInstructions": "Introdueix la teva adreça electrònica per rebre una contrasenya d'un sol ús.",
+  "loginOtpSentMessage": "Si {email} està autoritzat, s'ha enviat una contrasenya d'un sol ús al teu correu.",
+  "loginOtpVerifyTitle": "Introdueix la contrasenya d'un sol ús",
+  "loginOtpEnterCodePrompt": "Introdueix la contrasenya d'un sol ús enviada a {email}.",
+  "loginOtpCodeLabel": "Contrasenya d'un sol ús",
+  "loginOtpCodeEmptyError": "La contrasenya d'un sol ús no pot estar buida.",
+  "loginOtpResendButton": "Torna a enviar el codi",
+  "loginOtpUseDifferentEmailButton": "Utilitza un altre correu"
 }

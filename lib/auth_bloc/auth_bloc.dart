@@ -65,6 +65,8 @@ class AuthBloc extends Bloc<AuthBlocEvent, AuthBlocState> {
         startingState.authState = AuthState.initializing;
         startingState.clearEmail();
         startingState.clearUid();
+        startingState.clearOtpId();
+        startingState.otpPending = false;
         startingState.isServiceAdmin = _serviceLogin;
         _user = null;
 
@@ -117,6 +119,8 @@ Info: $e
         registeringState.authState = AuthState.registering;
         registeringState.isServiceAdmin = _serviceLogin;
         registeringState.clearEmail();
+        registeringState.clearOtpId();
+        registeringState.otpPending = false;
         registeringState.clearErrorMessage();
         _onErrorMessage = "";
         emit(registeringState..freeze());
@@ -149,6 +153,8 @@ Info: $e
         loggingInState.authState = AuthState.authenticating;
         loggingInState.isServiceAdmin = _serviceLogin;
         loggingInState.clearEmail();
+        loggingInState.clearOtpId();
+        loggingInState.otpPending = false;
         _user = null;
 
         loggingInState.clearErrorMessage();
@@ -188,6 +194,8 @@ Info: $e
         submittingForgottenPasswordRequest.authState =
             AuthState.submittingForgottenPasswordRequest;
         submittingForgottenPasswordRequest.clearEmail();
+        submittingForgottenPasswordRequest.clearOtpId();
+        submittingForgottenPasswordRequest.otpPending = false;
         _user = null;
 
         submittingForgottenPasswordRequest.clearErrorMessage();
@@ -250,6 +258,9 @@ Account removal complete.
         final unauthenticatedState = state.deepCopy();
         unauthenticatedState.authState = AuthState.unauthenticated;
         unauthenticatedState.clearEmail();
+        unauthenticatedState.clearUid();
+        unauthenticatedState.clearOtpId();
+        unauthenticatedState.otpPending = false;
         _user = null;
         unauthenticatedState.clearErrorMessage();
         _onErrorMessage = "";
@@ -289,6 +300,9 @@ Check your internet connection.
         final unauthenticated = state.deepCopy();
         unauthenticated.authState = AuthState.unauthenticated;
         unauthenticated.clearEmail();
+        unauthenticated.clearUid();
+        unauthenticated.clearOtpId();
+        unauthenticated.otpPending = false;
         _user = null;
         unauthenticated.clearErrorMessage();
         _onErrorMessage = "";
@@ -304,6 +318,90 @@ Info: $e
         emit(authErrorState..freeze());
         return;
       }
+    }
+
+    if (event.hasOtpRequest()) {
+      try {
+        final submittingOtpState = state.deepCopy();
+        submittingOtpState.authState = AuthState.submittingOtpRequest;
+        submittingOtpState.isServiceAdmin = _serviceLogin;
+        submittingOtpState.clearErrorMessage();
+        _onErrorMessage = '''
+Could not send one-time password. Please try again.
+''';
+        emit(submittingOtpState..freeze());
+
+        final otpId = await _auth.requestOtp(event.otpRequest.email);
+
+        final otpSentState = state.deepCopy();
+        otpSentState.authState = AuthState.otpCodeSent;
+        otpSentState.email = event.otpRequest.email;
+        otpSentState.otpId = otpId;
+        otpSentState.otpPending = true;
+        otpSentState.isServiceAdmin = _serviceLogin;
+        otpSentState.clearErrorMessage();
+        emit(otpSentState..freeze());
+      } catch (e) {
+        final authErrorState = state.deepCopy();
+        authErrorState.authState = AuthState.authenticationError;
+        authErrorState.errorMessage =
+            '''
+$_onErrorMessage\n
+Info: $e
+''';
+        emit(authErrorState..freeze());
+        return;
+      }
+    }
+
+    if (event.hasOtpVerify()) {
+      try {
+        final verifyingState = state.deepCopy();
+        verifyingState.authState = AuthState.authenticating;
+        verifyingState.isServiceAdmin = _serviceLogin;
+        if (event.otpVerify.email.isNotEmpty) {
+          verifyingState.email = event.otpVerify.email;
+        }
+        verifyingState.otpId = event.otpVerify.otpId;
+        verifyingState.otpPending = true;
+        verifyingState.clearErrorMessage();
+        _user = null;
+        _onErrorMessage = '''
+Invalid or expired one-time password. Please try again or request a new code.
+''';
+        emit(verifyingState..freeze());
+
+        final user = await _auth.signInWithOtp(
+          event.otpVerify.otpId,
+          event.otpVerify.code,
+        );
+
+        _user = user;
+        await _finishAuthentication(event, emit);
+      } catch (e) {
+        final authErrorState = state.deepCopy();
+        authErrorState.authState = AuthState.authenticationError;
+        authErrorState.errorMessage =
+            '''
+$_onErrorMessage\n
+Info: $e
+''';
+        emit(authErrorState..freeze());
+        return;
+      }
+    }
+
+    if (event.hasOtpCancel()) {
+      final unauthenticated = state.deepCopy();
+      unauthenticated.authState = AuthState.unauthenticated;
+      unauthenticated.clearEmail();
+      unauthenticated.clearUid();
+      unauthenticated.clearOtpId();
+      unauthenticated.otpPending = false;
+      unauthenticated.clearErrorMessage();
+      _user = null;
+      _onErrorMessage = "";
+      emit(unauthenticated..freeze());
     }
   }
 
@@ -341,6 +439,8 @@ Please also check that your internet connection is strong.''';
     loginSuccess.authState = AuthState.loginSuccess;
     loginSuccess.email = _user!.email;
     loginSuccess.uid = _user!.uid;
+    loginSuccess.clearOtpId();
+    loginSuccess.otpPending = false;
     emit(loginSuccess..freeze());
     await Future.delayed(const Duration(seconds: 1));
 

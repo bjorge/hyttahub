@@ -27,6 +27,8 @@ class AuthBlocState extends $pb.GeneratedMessage {
     $core.String? errorMessage,
     $core.bool? isServiceAdmin,
     $core.String? uid,
+    $core.String? otpId,
+    $core.bool? otpPending,
   }) {
     final result = AuthBlocState._();
     if (authState != null) result.authState = authState;
@@ -34,6 +36,8 @@ class AuthBlocState extends $pb.GeneratedMessage {
     if (errorMessage != null) result.errorMessage = errorMessage;
     if (isServiceAdmin != null) result.isServiceAdmin = isServiceAdmin;
     if (uid != null) result.uid = uid;
+    if (otpId != null) result.otpId = otpId;
+    if (otpPending != null) result.otpPending = otpPending;
     return result;
   }
 
@@ -56,6 +60,8 @@ class AuthBlocState extends $pb.GeneratedMessage {
     ..aOB(4, _omitFieldNames ? '' : 'isServiceAdmin',
         protoName: 'isServiceAdmin')
     ..aOS(5, _omitFieldNames ? '' : 'uid')
+    ..aOS(6, _omitFieldNames ? '' : 'otpId', protoName: 'otpId')
+    ..aOB(7, _omitFieldNames ? '' : 'otpPending', protoName: 'otpPending')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -124,6 +130,24 @@ class AuthBlocState extends $pb.GeneratedMessage {
   $core.bool hasUid() => $_has(4);
   @$pb.TagNumber(5)
   void clearUid() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get otpId => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set otpId($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasOtpId() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearOtpId() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get otpPending => $_getBF(6);
+  @$pb.TagNumber(7)
+  set otpPending($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasOtpPending() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearOtpPending() => $_clearField(7);
 }
 
 class AuthBlocEvent_AppStartup extends $pb.GeneratedMessage {
@@ -549,6 +573,225 @@ class AuthBlocEvent_RemoveAccount extends $pb.GeneratedMessage {
   static AuthBlocEvent_RemoveAccount? _defaultInstance;
 }
 
+class AuthBlocEvent_OtpRequest extends $pb.GeneratedMessage {
+  factory AuthBlocEvent_OtpRequest({
+    $core.String? email,
+    $core.String? language,
+    $core.bool? serviceAdmin,
+  }) {
+    final result = AuthBlocEvent_OtpRequest._();
+    if (email != null) result.email = email;
+    if (language != null) result.language = language;
+    if (serviceAdmin != null) result.serviceAdmin = serviceAdmin;
+    return result;
+  }
+
+  AuthBlocEvent_OtpRequest._();
+
+  factory AuthBlocEvent_OtpRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AuthBlocEvent_OtpRequest()..mergeFromBuffer(data, registry);
+  factory AuthBlocEvent_OtpRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AuthBlocEvent_OtpRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AuthBlocEvent.OtpRequest',
+      createEmptyInstance: AuthBlocEvent_OtpRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'email')
+    ..aOS(2, _omitFieldNames ? '' : 'language')
+    ..aOB(3, _omitFieldNames ? '' : 'serviceAdmin', protoName: 'serviceAdmin')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AuthBlocEvent_OtpRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AuthBlocEvent_OtpRequest copyWith(
+          void Function(AuthBlocEvent_OtpRequest) updates) =>
+      super.copyWith((message) => updates(message as AuthBlocEvent_OtpRequest))
+          as AuthBlocEvent_OtpRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AuthBlocEvent_OtpRequest() / AuthBlocEvent_OtpRequest.new instead')
+  static AuthBlocEvent_OtpRequest create() => AuthBlocEvent_OtpRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AuthBlocEvent_OtpRequest._();
+  @$core.override
+  AuthBlocEvent_OtpRequest createEmptyInstance() =>
+      AuthBlocEvent_OtpRequest._();
+  @$core.pragma('dart2js:noInline')
+  static AuthBlocEvent_OtpRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_OtpRequest>(
+          AuthBlocEvent_OtpRequest.$_createMessage);
+  static AuthBlocEvent_OtpRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get email => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set email($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEmail() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEmail() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get language => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set language($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLanguage() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLanguage() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get serviceAdmin => $_getBF(2);
+  @$pb.TagNumber(3)
+  set serviceAdmin($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasServiceAdmin() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearServiceAdmin() => $_clearField(3);
+}
+
+class AuthBlocEvent_OtpVerify extends $pb.GeneratedMessage {
+  factory AuthBlocEvent_OtpVerify({
+    $core.String? email,
+    $core.String? otpId,
+    $core.String? code,
+    $core.bool? serviceAdmin,
+  }) {
+    final result = AuthBlocEvent_OtpVerify._();
+    if (email != null) result.email = email;
+    if (otpId != null) result.otpId = otpId;
+    if (code != null) result.code = code;
+    if (serviceAdmin != null) result.serviceAdmin = serviceAdmin;
+    return result;
+  }
+
+  AuthBlocEvent_OtpVerify._();
+
+  factory AuthBlocEvent_OtpVerify.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AuthBlocEvent_OtpVerify()..mergeFromBuffer(data, registry);
+  factory AuthBlocEvent_OtpVerify.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AuthBlocEvent_OtpVerify()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AuthBlocEvent.OtpVerify',
+      createEmptyInstance: AuthBlocEvent_OtpVerify.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'email')
+    ..aOS(2, _omitFieldNames ? '' : 'otpId', protoName: 'otpId')
+    ..aOS(3, _omitFieldNames ? '' : 'code')
+    ..aOB(4, _omitFieldNames ? '' : 'serviceAdmin', protoName: 'serviceAdmin')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AuthBlocEvent_OtpVerify clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AuthBlocEvent_OtpVerify copyWith(
+          void Function(AuthBlocEvent_OtpVerify) updates) =>
+      super.copyWith((message) => updates(message as AuthBlocEvent_OtpVerify))
+          as AuthBlocEvent_OtpVerify;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AuthBlocEvent_OtpVerify() / AuthBlocEvent_OtpVerify.new instead')
+  static AuthBlocEvent_OtpVerify create() => AuthBlocEvent_OtpVerify._();
+  static $pb.GeneratedMessage $_createMessage() => AuthBlocEvent_OtpVerify._();
+  @$core.override
+  AuthBlocEvent_OtpVerify createEmptyInstance() => AuthBlocEvent_OtpVerify._();
+  @$core.pragma('dart2js:noInline')
+  static AuthBlocEvent_OtpVerify getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_OtpVerify>(
+          AuthBlocEvent_OtpVerify.$_createMessage);
+  static AuthBlocEvent_OtpVerify? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get email => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set email($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEmail() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEmail() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get otpId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set otpId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasOtpId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearOtpId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get code => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set code($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCode() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCode() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get serviceAdmin => $_getBF(3);
+  @$pb.TagNumber(4)
+  set serviceAdmin($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasServiceAdmin() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearServiceAdmin() => $_clearField(4);
+}
+
+class AuthBlocEvent_OtpCancel extends $pb.GeneratedMessage {
+  factory AuthBlocEvent_OtpCancel() => AuthBlocEvent_OtpCancel._();
+
+  AuthBlocEvent_OtpCancel._();
+
+  factory AuthBlocEvent_OtpCancel.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AuthBlocEvent_OtpCancel()..mergeFromBuffer(data, registry);
+  factory AuthBlocEvent_OtpCancel.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AuthBlocEvent_OtpCancel()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AuthBlocEvent.OtpCancel',
+      createEmptyInstance: AuthBlocEvent_OtpCancel.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AuthBlocEvent_OtpCancel clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AuthBlocEvent_OtpCancel copyWith(
+          void Function(AuthBlocEvent_OtpCancel) updates) =>
+      super.copyWith((message) => updates(message as AuthBlocEvent_OtpCancel))
+          as AuthBlocEvent_OtpCancel;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AuthBlocEvent_OtpCancel() / AuthBlocEvent_OtpCancel.new instead')
+  static AuthBlocEvent_OtpCancel create() => AuthBlocEvent_OtpCancel._();
+  static $pb.GeneratedMessage $_createMessage() => AuthBlocEvent_OtpCancel._();
+  @$core.override
+  AuthBlocEvent_OtpCancel createEmptyInstance() => AuthBlocEvent_OtpCancel._();
+  @$core.pragma('dart2js:noInline')
+  static AuthBlocEvent_OtpCancel getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AuthBlocEvent_OtpCancel>(
+          AuthBlocEvent_OtpCancel.$_createMessage);
+  static AuthBlocEvent_OtpCancel? _defaultInstance;
+}
+
 enum AuthBlocEvent_EventType {
   emailLogin,
   emailSignup,
@@ -556,6 +799,9 @@ enum AuthBlocEvent_EventType {
   logout,
   startup,
   removeAccount,
+  otpRequest,
+  otpVerify,
+  otpCancel,
   notSet
 }
 
@@ -567,6 +813,9 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
     AuthBlocEvent_Logout? logout,
     AuthBlocEvent_AppStartup? startup,
     AuthBlocEvent_RemoveAccount? removeAccount,
+    AuthBlocEvent_OtpRequest? otpRequest,
+    AuthBlocEvent_OtpVerify? otpVerify,
+    AuthBlocEvent_OtpCancel? otpCancel,
   }) {
     final result = AuthBlocEvent._();
     if (emailLogin != null) result.emailLogin = emailLogin;
@@ -576,6 +825,9 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
     if (logout != null) result.logout = logout;
     if (startup != null) result.startup = startup;
     if (removeAccount != null) result.removeAccount = removeAccount;
+    if (otpRequest != null) result.otpRequest = otpRequest;
+    if (otpVerify != null) result.otpVerify = otpVerify;
+    if (otpCancel != null) result.otpCancel = otpCancel;
     return result;
   }
 
@@ -596,12 +848,15 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
     4: AuthBlocEvent_EventType.logout,
     5: AuthBlocEvent_EventType.startup,
     6: AuthBlocEvent_EventType.removeAccount,
+    7: AuthBlocEvent_EventType.otpRequest,
+    8: AuthBlocEvent_EventType.otpVerify,
+    9: AuthBlocEvent_EventType.otpCancel,
     0: AuthBlocEvent_EventType.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AuthBlocEvent',
       createEmptyInstance: AuthBlocEvent.$_createMessage)
-    ..oo(0, [1, 2, 3, 4, 5, 6])
+    ..oo(0, [1, 2, 3, 4, 5, 6, 7, 8, 9])
     ..aOM<AuthBlocEvent_EmailLogin>(1, _omitFieldNames ? '' : 'emailLogin',
         protoName: 'emailLogin',
         subBuilder: AuthBlocEvent_EmailLogin.$_createMessage)
@@ -620,6 +875,15 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
         6, _omitFieldNames ? '' : 'removeAccount',
         protoName: 'removeAccount',
         subBuilder: AuthBlocEvent_RemoveAccount.$_createMessage)
+    ..aOM<AuthBlocEvent_OtpRequest>(7, _omitFieldNames ? '' : 'otpRequest',
+        protoName: 'otpRequest',
+        subBuilder: AuthBlocEvent_OtpRequest.$_createMessage)
+    ..aOM<AuthBlocEvent_OtpVerify>(8, _omitFieldNames ? '' : 'otpVerify',
+        protoName: 'otpVerify',
+        subBuilder: AuthBlocEvent_OtpVerify.$_createMessage)
+    ..aOM<AuthBlocEvent_OtpCancel>(9, _omitFieldNames ? '' : 'otpCancel',
+        protoName: 'otpCancel',
+        subBuilder: AuthBlocEvent_OtpCancel.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -650,6 +914,9 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   @$pb.TagNumber(5)
   @$pb.TagNumber(6)
+  @$pb.TagNumber(7)
+  @$pb.TagNumber(8)
+  @$pb.TagNumber(9)
   AuthBlocEvent_EventType whichEventType() =>
       _AuthBlocEvent_EventTypeByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
@@ -658,6 +925,9 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   @$pb.TagNumber(5)
   @$pb.TagNumber(6)
+  @$pb.TagNumber(7)
+  @$pb.TagNumber(8)
+  @$pb.TagNumber(9)
   void clearEventType() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -726,6 +996,39 @@ class AuthBlocEvent extends $pb.GeneratedMessage {
   void clearRemoveAccount() => $_clearField(6);
   @$pb.TagNumber(6)
   AuthBlocEvent_RemoveAccount ensureRemoveAccount() => $_ensure(5);
+
+  @$pb.TagNumber(7)
+  AuthBlocEvent_OtpRequest get otpRequest => $_getN(6);
+  @$pb.TagNumber(7)
+  set otpRequest(AuthBlocEvent_OtpRequest value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasOtpRequest() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearOtpRequest() => $_clearField(7);
+  @$pb.TagNumber(7)
+  AuthBlocEvent_OtpRequest ensureOtpRequest() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  AuthBlocEvent_OtpVerify get otpVerify => $_getN(7);
+  @$pb.TagNumber(8)
+  set otpVerify(AuthBlocEvent_OtpVerify value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasOtpVerify() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearOtpVerify() => $_clearField(8);
+  @$pb.TagNumber(8)
+  AuthBlocEvent_OtpVerify ensureOtpVerify() => $_ensure(7);
+
+  @$pb.TagNumber(9)
+  AuthBlocEvent_OtpCancel get otpCancel => $_getN(8);
+  @$pb.TagNumber(9)
+  set otpCancel(AuthBlocEvent_OtpCancel value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasOtpCancel() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearOtpCancel() => $_clearField(9);
+  @$pb.TagNumber(9)
+  AuthBlocEvent_OtpCancel ensureOtpCancel() => $_ensure(8);
 }
 
 const $core.bool _omitFieldNames =

@@ -355,5 +355,13 @@
   "inactivityKeepWaiting": "Continuar a aguardar (+{seconds}s)",
   "inactivityDialogTitle": "O adversário ficou sem tempo",
   "inactivityDialogBody": "Continuar a aguardar por {name} ou reclamar já a vitória?",
-  "inactivityDialogBodyUnnamed": "Continuar a aguardar pelo adversário ou reclamar já a vitória?"
+  "inactivityDialogBodyUnnamed": "Continuar a aguardar pelo adversário ou reclamar já a vitória?",
+  "loginOtpInstructions": "Introduza o seu endereço de e-mail para receber uma palavra-passe de uso único.",
+  "loginOtpSentMessage": "Se {email} estiver autorizado, foi enviada uma palavra-passe de uso único para o seu e-mail.",
+  "loginOtpVerifyTitle": "Introduzir palavra-passe de uso único",
+  "loginOtpEnterCodePrompt": "Introduza a palavra-passe de uso único enviada para {email}.",
+  "loginOtpCodeLabel": "Palavra-passe de uso único",
+  "loginOtpCodeEmptyError": "A palavra-passe de uso único não pode estar vazia.",
+  "loginOtpResendButton": "Reenviar código",
+  "loginOtpUseDifferentEmailButton": "Usar outro e-mail"
 }

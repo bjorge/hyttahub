@@ -11,6 +11,7 @@ import 'package:hyttahub/utilities/persistence_registries.dart';
 import 'package:hyttahub_firebase/firebase_hyttahub_auth.dart';
 
 import 'package:hyttahub_firebase/firestore_hyttahub_storage.dart';
+import 'package:hyttahub_pocketbase/pocketbase_http_client.dart';
 import 'package:hyttahub_pocketbase/pocketbase_hyttahub_auth.dart';
 
 import 'package:hyttahub_pocketbase/pocketbase_hyttahub_storage.dart';
@@ -38,10 +39,15 @@ int appBuildNumber = 80;
 /// Returns the base URL for the local PocketBase emulator,
 /// adapting to web, Android emulator, and native platforms.
 String _pocketbaseEmulatorUrl() {
-  if (kIsWeb) return 'http://localhost:8090';
+  if (kIsWeb) {
+    final host = Uri.base.host.isNotEmpty ? Uri.base.host : 'localhost';
+    return 'http://$host:8090';
+  }
   if (!kIsWeb && Platform.isAndroid) return 'http://10.0.2.2:8090';
   return 'http://127.0.0.1:8090';
 }
+
+const String _cloudRootCollection = 'tictactoe';
 
 void registerPersistence() {
   PersistenceRegistry.registerImplementation(HyttaHubImplementationDescriptor(
@@ -65,6 +71,38 @@ void registerPersistence() {
     storageBuilder: () => PocketbaseHyttaHubStorage(client: pb),
     authBuilder: () => PocketbaseHyttaHubAuth(client: pb),
 
+  ));
+
+  // PocketBase OTP local emulator — single email-only OTP auth.
+  // On web, uses HttpOnly pb_auth cookies via BrowserClient(withCredentials: true).
+  // On non-web platforms, persists auth state in HydratedBloc.storage.
+  const otpAuthStorageKey = 'pb_auth:$_cloudRootCollection:pocketbase_otp';
+  final pbOtp = kIsWeb
+      ? PocketBase(
+          _pocketbaseEmulatorUrl(),
+          httpClientFactory: createPocketbaseHttpClient,
+        )
+      : PocketBase(
+          _pocketbaseEmulatorUrl(),
+          authStore: AsyncAuthStore(
+            initial: HydratedBloc.storage.read(otpAuthStorageKey) as String?,
+            save: (data) => HydratedBloc.storage.write(otpAuthStorageKey, data),
+            clear: () => HydratedBloc.storage.delete(otpAuthStorageKey),
+          ),
+        );
+  PersistenceRegistry.registerImplementation(HyttaHubImplementationDescriptor(
+    id: 'pocketbase_otp',
+    name: 'PocketBase OTP (local)',
+    type: StorageEnum.cloud,
+    authMode: AuthModeEnum.otp,
+    storageBuilder: () => PocketbaseHyttaHubStorage(client: pbOtp),
+    authBuilder: () => PocketbaseHyttaHubAuth(
+      client: pbOtp,
+      useCookieAuth: kIsWeb,
+      isPersistedSessionPresent: kIsWeb
+          ? null
+          : () => HydratedBloc.storage.read(otpAuthStorageKey) != null,
+    ),
   ));
 
   PersistenceRegistry.registerImplementation(HyttaHubImplementationDescriptor(
@@ -106,7 +144,6 @@ void registerPersistence() {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  registerPersistence();
 
   HydratedBloc.storage = await HydratedStorage.build(
     storageDirectory:
@@ -115,7 +152,9 @@ Future<void> main() async {
             : HydratedStorageDirectory((await getTemporaryDirectory()).path),
   );
 
-  const cloudRootCollection = 'tictactoe';
+  registerPersistence();
+
+  const cloudRootCollection = _cloudRootCollection;
   final savedPlatform = HydratedBloc.storage.read('PlatformCubit:persistence:$cloudRootCollection');
   final implementationId = savedPlatform != null 
     ? savedPlatform['implementationId'] as String? ?? 'memory'
@@ -123,6 +162,7 @@ Future<void> main() async {
   
   final descriptor = PersistenceRegistry.getImplementation(implementationId);
   final storage = descriptor?.type ?? StorageEnum.memory;
+  final authMode = descriptor?.authMode ?? AuthModeEnum.password;
 
   HyttaHubOptions.appTitle = "Tic-Tac-Toe";
   HyttaHubOptions.appVersion = appVersion;
@@ -157,6 +197,7 @@ Future<void> main() async {
     implementation: HyttaHubImplementation(
       storage: storage,
       implementationId: implementationId,
+      authMode: authMode,
       appBuildNumber: appBuildNumber,
       appId: 'hyttahub.example.tictactoe',
       cloudRootCollection: cloudRootCollection,

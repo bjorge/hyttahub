@@ -754,4 +754,34 @@ class HyttaHubLocalizationsNl extends HyttaHubLocalizations {
   @override
   String get inactivityDialogBodyUnnamed =>
       'Blijven wachten op je tegenstander, of de overwinning nu opeisen?';
+
+  @override
+  String get loginOtpInstructions =>
+      'Voer je e-mailadres in om een eenmalig wachtwoord te ontvangen.';
+
+  @override
+  String loginOtpSentMessage(String email) {
+    return 'Als $email is geautoriseerd, is er een eenmalig wachtwoord naar je e-mail verzonden.';
+  }
+
+  @override
+  String get loginOtpVerifyTitle => 'Voer eenmalig wachtwoord in';
+
+  @override
+  String loginOtpEnterCodePrompt(String email) {
+    return 'Voer het eenmalige wachtwoord in dat naar $email is verzonden.';
+  }
+
+  @override
+  String get loginOtpCodeLabel => 'Eenmalig wachtwoord';
+
+  @override
+  String get loginOtpCodeEmptyError =>
+      'Het eenmalige wachtwoord mag niet leeg zijn.';
+
+  @override
+  String get loginOtpResendButton => 'Code opnieuw verzenden';
+
+  @override
+  String get loginOtpUseDifferentEmailButton => 'Ander e-mailadres gebruiken';
 }

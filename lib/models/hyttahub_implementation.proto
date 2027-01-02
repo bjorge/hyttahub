@@ -7,6 +7,11 @@ enum StorageEnum {
   local = 2;
 }
 
+enum AuthModeEnum {
+  password = 0;
+  otp = 1;
+}
+
 message HyttaHubImplementation {
   StorageEnum storage = 1;
   int32 appBuildNumber = 2;
@@ -15,4 +20,5 @@ message HyttaHubImplementation {
   bool disable_cloud_cache = 5;
   string implementation_id = 6;
   bool useIsolates = 7;
+  AuthModeEnum auth_mode = 8;
 }

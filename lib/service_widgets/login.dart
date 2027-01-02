@@ -1,16 +1,20 @@
 // Copyright (c) 2025 bjorge
 
+import 'package:hyttahub/hyttahub_options.dart';
 import 'package:hyttahub/preferences_cubits/login_cubit.dart';
 import 'package:hyttahub/auth_bloc/auth_bloc.dart';
 import 'package:hyttahub/auth_bloc/auth_submit_bloc.dart';
 import 'package:hyttahub/service_widgets/email_login_form.dart';
 import 'package:hyttahub/service_widgets/email_signup_form.dart';
+import 'package:hyttahub/service_widgets/otp_login_form.dart';
+import 'package:hyttahub/service_widgets/otp_verify_form.dart';
 import 'package:hyttahub/utilities/bloom_filter.dart';
 import 'package:hyttahub/common_widgets/common_form.dart';
 import 'package:hyttahub/common_widgets/layout.dart';
 import 'package:hyttahub/l10n/intl_localizations.dart';
 import 'package:hyttahub/proto/auth_bloc.pb.dart';
 import 'package:hyttahub/proto/common_blocs.pb.dart';
+import 'package:hyttahub/proto/hyttahub_implementation.pb.dart';
 import 'package:hyttahub/routes/hyttahub_routes.dart';
 import 'package:hyttahub/service_blocs/service_replay_bloc.dart';
 import 'package:flutter/foundation.dart';
@@ -68,6 +72,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     Text(localizations.loginGoToEmailVerifyEmailMessage),
                     durationSeconds: 20,
                   );
+                } else if (authState.authState == AuthState.otpCodeSent) {
+                  showCommonSnackBar(
+                    context,
+                    Text(localizations.loginOtpSentMessage(authState.email)),
+                    durationSeconds: 20,
+                  );
                 } else if (authState.authState ==
                     AuthState.authenticationError) {
                   showCommonSnackBar(
@@ -106,6 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     authState.authState !=
                         AuthState.forgottenPasswordEmailSent &&
                     authState.authState != AuthState.emailVerificationSent &&
+                    authState.authState != AuthState.otpCodeSent &&
                     authState.authState != AuthState.authenticationError) {
                   // Covers .authenticated (before navigation), .unknown, .authenticationError (which also shows a snackbar)
                   // This will be shown briefly for .authenticated before the listener navigates.
@@ -125,6 +136,26 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   );
                 } else {
+                  final isOtpMode =
+                      HyttaHubOptions.implementation?.authMode ==
+                      AuthModeEnum.otp;
+                  if (isOtpMode) {
+                    if (authState.authState == AuthState.otpCodeSent ||
+                        (authState.authState ==
+                                AuthState.authenticationError &&
+                            authState.otpPending)) {
+                      return OtpVerifyForm(
+                        email: authState.email,
+                        otpId: authState.otpId,
+                        serviceLogin: widget.serviceLogin,
+                      );
+                    }
+                    return OtpLoginForm(
+                      serviceLogin: widget.serviceLogin,
+                      serviceState: serviceState,
+                      emailValidator: emailError,
+                    );
+                  }
                   return BlocBuilder<CreateAccountCubit, bool>(
                     builder: (context, createAccount) {
                       if (createAccount) {
@@ -214,6 +245,9 @@ class EmailFormField
     if (payload.hasEmailLogin()) {
       return payload.emailLogin.email;
     }
+    if (payload.hasOtpRequest()) {
+      return payload.otpRequest.email;
+    }
     return payload.emailSignup.email;
   }
 
@@ -222,6 +256,10 @@ class EmailFormField
     if (originalPayload.hasEmailLogin()) {
       final copy = originalPayload.deepCopy();
       copy.emailLogin.email = newValue;
+      return copy;
+    } else if (originalPayload.hasOtpRequest()) {
+      final copy = originalPayload.deepCopy();
+      copy.otpRequest.email = newValue;
       return copy;
     } else {
       final copy = originalPayload.deepCopy();

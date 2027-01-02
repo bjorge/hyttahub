@@ -11,4 +11,13 @@ abstract class BaseHyttaHubAuth {
   Future<void> sendPasswordResetEmail(String email);
   Future<void> deleteAccount();
   Future<void> sendEmailVerification();
+
+  /// Requests a one-time password (OTP) to be sent to [email] and returns the
+  /// server-issued OTP identifier (which may be empty if the server hides
+  /// whether the email is registered).
+  Future<String> requestOtp(String email);
+
+  /// Authenticates using a previously requested [otpId] and the [code] entered
+  /// by the user.
+  Future<HyttaHubAuthUser?> signInWithOtp(String otpId, String code);
 }

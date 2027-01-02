@@ -752,4 +752,33 @@ class HyttaHubLocalizationsEn extends HyttaHubLocalizations {
   @override
   String get inactivityDialogBodyUnnamed =>
       'Keep waiting for your opponent, or claim the victory now?';
+
+  @override
+  String get loginOtpInstructions =>
+      'Enter your email address to receive a one-time password.';
+
+  @override
+  String loginOtpSentMessage(String email) {
+    return 'If $email is authorized, a one-time password has been sent to your email.';
+  }
+
+  @override
+  String get loginOtpVerifyTitle => 'Enter One-Time Password';
+
+  @override
+  String loginOtpEnterCodePrompt(String email) {
+    return 'Enter the one-time password sent to $email.';
+  }
+
+  @override
+  String get loginOtpCodeLabel => 'One-Time Password';
+
+  @override
+  String get loginOtpCodeEmptyError => 'One-time password cannot be empty.';
+
+  @override
+  String get loginOtpResendButton => 'Resend Code';
+
+  @override
+  String get loginOtpUseDifferentEmailButton => 'Use Different Email';
 }

@@ -1422,6 +1422,54 @@ abstract class HyttaHubLocalizations {
   /// In en, this message translates to:
   /// **'Keep waiting for your opponent, or claim the victory now?'**
   String get inactivityDialogBodyUnnamed;
+
+  /// No description provided for @loginOtpInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address to receive a one-time password.'**
+  String get loginOtpInstructions;
+
+  /// No description provided for @loginOtpSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'If {email} is authorized, a one-time password has been sent to your email.'**
+  String loginOtpSentMessage(String email);
+
+  /// No description provided for @loginOtpVerifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter One-Time Password'**
+  String get loginOtpVerifyTitle;
+
+  /// No description provided for @loginOtpEnterCodePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the one-time password sent to {email}.'**
+  String loginOtpEnterCodePrompt(String email);
+
+  /// No description provided for @loginOtpCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'One-Time Password'**
+  String get loginOtpCodeLabel;
+
+  /// No description provided for @loginOtpCodeEmptyError.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time password cannot be empty.'**
+  String get loginOtpCodeEmptyError;
+
+  /// No description provided for @loginOtpResendButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Code'**
+  String get loginOtpResendButton;
+
+  /// No description provided for @loginOtpUseDifferentEmailButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Different Email'**
+  String get loginOtpUseDifferentEmailButton;
 }
 
 class _HyttaHubLocalizationsDelegate

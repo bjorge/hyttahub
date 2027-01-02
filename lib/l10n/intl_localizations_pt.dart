@@ -755,4 +755,34 @@ class HyttaHubLocalizationsPt extends HyttaHubLocalizations {
   @override
   String get inactivityDialogBodyUnnamed =>
       'Continuar a aguardar pelo adversário ou reclamar já a vitória?';
+
+  @override
+  String get loginOtpInstructions =>
+      'Introduza o seu endereço de e-mail para receber uma palavra-passe de uso único.';
+
+  @override
+  String loginOtpSentMessage(String email) {
+    return 'Se $email estiver autorizado, foi enviada uma palavra-passe de uso único para o seu e-mail.';
+  }
+
+  @override
+  String get loginOtpVerifyTitle => 'Introduzir palavra-passe de uso único';
+
+  @override
+  String loginOtpEnterCodePrompt(String email) {
+    return 'Introduza a palavra-passe de uso único enviada para $email.';
+  }
+
+  @override
+  String get loginOtpCodeLabel => 'Palavra-passe de uso único';
+
+  @override
+  String get loginOtpCodeEmptyError =>
+      'A palavra-passe de uso único não pode estar vazia.';
+
+  @override
+  String get loginOtpResendButton => 'Reenviar código';
+
+  @override
+  String get loginOtpUseDifferentEmailButton => 'Usar outro e-mail';
 }

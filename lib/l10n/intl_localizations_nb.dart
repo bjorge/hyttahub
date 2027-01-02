@@ -755,4 +755,33 @@ class HyttaHubLocalizationsNb extends HyttaHubLocalizations {
   @override
   String get inactivityDialogBodyUnnamed =>
       'Vente videre på motstanderen, eller kreve seieren nå?';
+
+  @override
+  String get loginOtpInstructions =>
+      'Skriv inn e-postadressen din for å motta et engangspassord.';
+
+  @override
+  String loginOtpSentMessage(String email) {
+    return 'Hvis $email er autorisert, er et engangspassord sendt til e-posten din.';
+  }
+
+  @override
+  String get loginOtpVerifyTitle => 'Skriv inn engangspassord';
+
+  @override
+  String loginOtpEnterCodePrompt(String email) {
+    return 'Skriv inn engangspassordet som ble sendt til $email.';
+  }
+
+  @override
+  String get loginOtpCodeLabel => 'Engangspassord';
+
+  @override
+  String get loginOtpCodeEmptyError => 'Engangspassordet kan ikke være tomt.';
+
+  @override
+  String get loginOtpResendButton => 'Send kode på nytt';
+
+  @override
+  String get loginOtpUseDifferentEmailButton => 'Bruk en annen e-post';
 }

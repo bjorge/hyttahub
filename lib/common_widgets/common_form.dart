@@ -22,6 +22,8 @@ abstract class BaseTextFormField<
   final int? maxLines;
   final int? maxLength;
   final Widget? suffixIcon;
+  final TextInputType? keyboardType;
+  final Iterable<String>? autofillHints;
   final E Function({
     T? updatedPayload,
     required CommonSubmitBlocEvent submission,
@@ -36,6 +38,8 @@ abstract class BaseTextFormField<
     this.maxLines = 1,
     this.maxLength,
     this.suffixIcon,
+    this.keyboardType,
+    this.autofillHints,
     required this.eventFactory,
   });
 
@@ -104,6 +108,8 @@ class _BaseTextFormFieldState<
             maxLines: widget.maxLines,
             maxLength: widget.maxLength,
             obscureText: widget.obscureText ?? false,
+            keyboardType: widget.keyboardType,
+            autofillHints: widget.autofillHints,
             readOnly: readOnly,
             style: readOnly
                 ? Theme.of(

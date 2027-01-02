@@ -36,5 +36,24 @@ class StorageEnum extends $pb.ProtobufEnum {
   const StorageEnum._(super.value, super.name);
 }
 
+class AuthModeEnum extends $pb.ProtobufEnum {
+  static const AuthModeEnum password =
+      AuthModeEnum._(0, _omitEnumNames ? '' : 'password');
+  static const AuthModeEnum otp =
+      AuthModeEnum._(1, _omitEnumNames ? '' : 'otp');
+
+  static const $core.List<AuthModeEnum> values = <AuthModeEnum>[
+    password,
+    otp,
+  ];
+
+  static final $core.List<AuthModeEnum?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 1);
+  static AuthModeEnum? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const AuthModeEnum._(super.value, super.name);
+}
+
 const $core.bool _omitEnumNames =
     $core.bool.fromEnvironment('protobuf.omit_enum_names');

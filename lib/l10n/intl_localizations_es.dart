@@ -763,4 +763,34 @@ class HyttaHubLocalizationsEs extends HyttaHubLocalizations {
   @override
   String get inactivityDialogBodyUnnamed =>
       '¿Seguir esperando a tu oponente o reclamar la victoria ahora?';
+
+  @override
+  String get loginOtpInstructions =>
+      'Introduce tu dirección de correo electrónico para recibir una contraseña de un solo uso.';
+
+  @override
+  String loginOtpSentMessage(String email) {
+    return 'Si $email está autorizado, se ha enviado una contraseña de un solo uso a tu correo.';
+  }
+
+  @override
+  String get loginOtpVerifyTitle => 'Introducir contraseña de un solo uso';
+
+  @override
+  String loginOtpEnterCodePrompt(String email) {
+    return 'Introduce la contraseña de un solo uso enviada a $email.';
+  }
+
+  @override
+  String get loginOtpCodeLabel => 'Contraseña de un solo uso';
+
+  @override
+  String get loginOtpCodeEmptyError =>
+      'La contraseña de un solo uso no puede estar vacía.';
+
+  @override
+  String get loginOtpResendButton => 'Reenviar código';
+
+  @override
+  String get loginOtpUseDifferentEmailButton => 'Usar otro correo';
 }
